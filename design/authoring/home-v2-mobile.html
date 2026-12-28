@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FINAL DIRECTION — home · walker.sh · mobile 390×844</title>
+<style>
+:root{--bg:#0E0D0B;--surface:#151310;--surface-2:#1A1814;--border:#2A2722;--border-strong:#3A362E;--ink:#E8E4DC;--muted:#9A9487;--faint:#55524A;--accent:#E0A83C;--accent-dim:#B98A2F;--ok:#7FB069;--fail:#D4574F;--mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Archivo',var(--mono);--serif:'IBM Plex Serif',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+.canvas{width:390px;margin:0 auto;background:var(--bg)}
+.chip{font:600 10.5px/1 var(--mono);letter-spacing:0.1em;text-transform:uppercase;padding:5px 8px;border:1px solid var(--border-strong);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--ok);border-color:rgba(127,176,105,.5)}
+.chip.warn{color:var(--accent);border-color:rgba(224,168,60,.45)}
+.chip.fail{color:var(--fail);border-color:rgba(212,87,79,.5)}
+
+/* header: two-line, condensed */
+.hdr{border-bottom:1px solid var(--border)}
+.hdr-row1{display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 20px}
+.brand{font-family:var(--disp);font-weight:800;font-size:17px}
+.brand b{color:var(--accent)}
+.meta{font-size:10px;color:var(--faint);letter-spacing:0.08em;text-transform:uppercase}
+.paths{display:flex;gap:0;padding:10px 20px 12px 20px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);overflow:hidden;white-space:nowrap}
+.paths a{color:var(--muted);margin-right:10px}
+.paths a b{color:var(--accent);font-weight:600}
+.paths a.on{color:var(--ink)}
+.paths .sp{color:var(--faint);margin-right:10px}
+
+/* hero */
+.hero{padding:40px 20px 32px 20px;border-bottom:1px solid var(--border)}
+.hero-id{font:700 11px/1 var(--mono);letter-spacing:0.12em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+.masthead{font-family:var(--disp);font-weight:900;font-size:56px;line-height:1;letter-spacing:-0.03em;margin-bottom:20px}
+.masthead .sh{color:var(--accent)}
+.lede{font-size:15px;line-height:1.6;color:var(--muted);margin-bottom:22px}
+.lede b{color:var(--ink);font-weight:500}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap}
+
+/* man block stacks full width */
+.man{padding:20px 20px 14px 20px;border-bottom:1px solid var(--border)}
+.man .row{padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.man .row:last-child{border-bottom:none}
+.man .key{color:var(--accent);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;font-size:10.5px;margin-bottom:3px}
+.man .val i{color:var(--muted);font-style:italic}
+.man .dim{color:var(--faint)}
+
+/* sections compact */
+.sec{display:flex;align-items:baseline;justify-content:space-between;padding:26px 20px 14px 20px;border-bottom:1px solid var(--border)}
+.sec .no{font:700 10.5px/1 var(--mono);letter-spacing:0.14em;color:var(--faint);text-transform:uppercase}
+.sec .no b{color:var(--accent)}
+.sec .t{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-0.02em}
+.sec .more{font-size:11px;color:var(--muted)}
+
+/* tree rows wrap: name+status top, desc, metrics inline */
+.tree{border-bottom:1px solid var(--border)}
+.tree-row{padding:14px 20px;border-bottom:1px solid var(--border)}
+.tree-row:active{background:var(--surface)}
+.row-top{display:flex;align-items:center;gap:10px}
+.name{font-weight:600;font-size:14px}
+.name .path{color:var(--faint);font-weight:400}
+.row-top .st{margin-left:auto;display:flex;gap:6px}
+.desc{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.metrics{display:flex;gap:14px;margin-top:8px;font-size:11.5px;color:var(--faint)}
+.metrics b{color:var(--ink);font-weight:600}
+.metrics .sc b{color:var(--accent);font-weight:600}
+
+/* research */
+.res{padding:0 20px;border-bottom:1px solid var(--border)}
+.res-row{padding:14px 0;border-bottom:1px solid var(--border)}
+.res-row:last-child{border-bottom:none}
+.res-row .n{font-weight:600;font-size:13.5px}
+.res-row .d{font-size:12.5px;color:var(--muted);margin-top:4px}
+.res-row .s{display:flex;gap:6px;margin-top:8px}
+
+/* now */
+.nowbar{display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+.nowbar .lbl{font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-top:2px}
+.nowbar .items span{display:block;margin-bottom:4px}
+.nowbar .items b{color:var(--ink);font-weight:500}
+.nowbar .arrow{margin-left:auto;white-space:nowrap;font-size:11px}
+
+/* footer */
+.foot{padding:22px 20px 30px 20px;font-size:10.5px;color:var(--faint);line-height:2}
+.foot .l b{color:var(--muted);font-weight:600}
+.foot .r{display:flex;gap:14px;margin-top:6px}
+.foot .r a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <header class="hdr">
+    <div class="hdr-row1">
+      <div class="brand">walker<b>.sh</b></div>
+      <div class="meta">v1.0.0 · 2026-12-28</div>
+    </div>
+    <nav class="paths">
+      <span class="sp">~</span><a href="#"><b>walker.sh</b></a><span class="sp">/</span>
+      <a href="#">projects</a><span class="sp">/</span>
+      <a href="#">research</a><span class="sp">/</span>
+      <a href="#">about</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-id">WALKER(1) · USER COMMANDS</div>
+    <h1 class="masthead">walker<span class="sh">.sh</span></h1>
+    <p class="lede">Independent systems engineer. I build <b>sensing</b>, <b>simulation</b> and <b>learning</b> systems from the physics up — and I publish the measurements, including the failures.</p>
+    <div class="hero-chips">
+      <span class="chip ok">measured, not claimed</span>
+      <span class="chip warn">open source</span>
+      <span class="chip">agent-first</span>
+    </div>
+  </section>
+
+  <section class="man">
+    <div class="row"><div class="key">NAME</div><div class="val">walker.sh — home of an independent systems engineer</div></div>
+    <div class="row"><div class="key">SYNOPSIS</div><div class="val">build <i>from the physics up</i> · measure · publish <span class="dim">— including the walls</span></div></div>
+    <div class="row"><div class="key">FIELDS</div><div class="val">AI/ML · systems · embedded · simulation · security</div></div>
+  </section>
+
+  <div class="sec">
+    <div><div class="no"><b>01</b> / PORTFOLIO</div></div>
+    <div class="t">~/projects</div>
+    <a class="more" href="#">full →</a>
+  </div>
+
+  <div class="tree">
+    <div class="tree-row">
+      <div class="row-top"><div class="name"><span class="path">~/</span>ruview/</div><div class="st"><span class="chip ok">active</span></div></div>
+      <div class="desc">WiFi sensing → presence, vitals &amp; pose. No cameras.</div>
+      <div class="metrics"><span>tests <b>3,128</b></span><span class="sc">ADRs <b>322</b></span></div>
+    </div>
+    <div class="tree-row">
+      <div class="row-top"><div class="name"><span class="path">~/</span>orbis/</div><div class="st"><span class="chip ok">active</span></div></div>
+      <div class="desc">Earth-system model — own spectral dycore, Julia.</div>
+      <div class="metrics"><span>commits <b>255</b></span><span class="sc">ΔE <b>1e-14</b></span></div>
+    </div>
+    <div class="tree-row">
+      <div class="row-top"><div class="name"><span class="path">~/</span>anima/</div><div class="st"><span class="chip warn">frozen</span></div></div>
+      <div class="desc">Self-organizing spiking organism that forages.</div>
+      <div class="metrics"><span>tests <b>209</b></span><span class="sc">walls <b>2</b></span></div>
+    </div>
+    <div class="tree-row">
+      <div class="row-top"><div class="name"><span class="path">~/</span>tgp/</div><div class="st"><span class="chip ok">done</span></div></div>
+      <div class="desc">Judgment support — evidence-bounded, never recommends.</div>
+      <div class="metrics"><span>checks <b>1,898/1,898</b></span><span class="sc">claims <b>30,246</b></span></div>
+    </div>
+    <div class="tree-row">
+      <div class="row-top"><div class="name"><span class="path">~/</span>gate-isekai/</div><div class="st"><span class="chip ok">done</span></div></div>
+      <div class="desc">Exam-prep RPG — learning is the power system.</div>
+      <div class="metrics"><span>questions <b>7,107</b></span><span class="sc">concepts <b>3,891</b></span></div>
+    </div>
+    <div class="tree-row">
+      <div class="row-top"><div class="name"><span class="path">~/</span>aeroforge/</div><div class="st"><span class="chip ok">done</span></div></div>
+      <div class="desc">6-DOF quadrotor sim — physics → sensors → control → RL.</div>
+      <div class="metrics"><span>tests <b>136</b></span><span class="sc">RMSE <b>4 cm</b></span></div>
+    </div>
+    <div class="tree-row">
+      <div class="row-top"><div class="name"><span class="path">~/</span>kiss-os/</div><div class="st"><span class="chip fail">seed</span></div></div>
+      <div class="desc">Operating system from scratch — boot sector, minimal FS.</div>
+      <div class="metrics"><span>MBR <b>512 B</b></span><span class="sc"><b>asm</b></span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div><div class="no"><b>02</b> / RESEARCH</div></div>
+    <div class="t">Experiments</div>
+    <a class="more" href="#">all →</a>
+  </div>
+
+  <div class="res">
+    <div class="res-row">
+      <div class="n">skynet/</div>
+      <div class="d">ANIMA evolution campaign — falsified hypotheses filed.</div>
+      <div class="s"><span class="chip">pre-registered</span><span class="chip fail">2 falsified</span></div>
+    </div>
+    <div class="res-row">
+      <div class="n">echo-mini-re/</div>
+      <div class="d">Firmware RE — DSP bass mod, clean on hardware.</div>
+      <div class="s"><span class="chip ok">hw-verified</span></div>
+    </div>
+  </div>
+
+  <div class="nowbar">
+    <div class="lbl">now</div>
+    <div class="items">
+      <span><b>ORBiS</b> — M8, GPU path</span>
+      <span><b>RuView</b> — v3 release</span>
+    </div>
+    <div class="arrow">→ <b>/now</b></div>
+  </div>
+
+  <footer class="foot">
+    <div class="l"><b>walker.sh(1)</b> · build 2026-12-28 · webmcp: 16 tools</div>
+    <div class="r"><a href="#">github</a><a href="#">linkedin</a><a href="#">email</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

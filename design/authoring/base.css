@@ -1,0 +1,49 @@
+/* ============================================================
+   walker.sh — site base styles (design authoring, shared)
+   Direction: man(1) grammar, instrumented with real numbers.
+   ============================================================ */
+:root{
+  --bg:#0E0D0B; --surface:#151310; --surface-2:#1A1814;
+  --border:#2A2722; --border-strong:#3A362E;
+  --ink:#E8E4DC; --muted:#9A9487; --faint:#55524A;
+  --accent:#E0A83C; --accent-dim:#B98A2F; --ok:#7FB069; --fail:#D4574F;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --disp:'Archivo',var(--mono);
+  --serif:'IBM Plex Serif',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+.canvas{width:1440px;margin:0 auto;background:var(--bg)}
+
+/* path bar */
+.pathbar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 64px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.pathbar .p a{color:var(--muted);padding:0 6px}
+.pathbar .p a b{color:var(--accent);font-weight:600}
+.pathbar .p a.on{color:var(--ink)}
+.pathbar .p a:hover{color:var(--accent)}
+.pathbar .p .sp{color:var(--faint)}
+.pathbar .meta{color:var(--faint);font-size:12px;letter-spacing:0.08em;text-transform:uppercase}
+.pathbar .meta b{color:var(--accent);font-weight:600}
+
+/* chips */
+.chip{font:600 11px/1 var(--mono);letter-spacing:0.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--border-strong);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--ok);border-color:rgba(127,176,105,.5)}
+.chip.warn{color:var(--accent);border-color:rgba(224,168,60,.45)}
+.chip.fail{color:var(--fail);border-color:rgba(212,87,79,.5)}
+.chip .n{font-weight:400;color:var(--faint)}
+
+/* section head */
+.sec{display:flex;align-items:baseline;justify-content:space-between;padding:44px 64px 20px 64px;border-bottom:1px solid var(--border)}
+.sec .no{font:700 12px/1 var(--mono);letter-spacing:0.14em;color:var(--faint);text-transform:uppercase}
+.sec .no b{color:var(--accent);font-weight:700}
+.sec .t{font-family:var(--disp);font-weight:800;font-size:34px;letter-spacing:-0.02em}
+.sec .more{font-size:13px;color:var(--muted);border-bottom:1px solid var(--border-strong);padding-bottom:2px}
+.sec .more:hover{color:var(--accent);border-color:var(--accent)}
+
+/* footer */
+.foot{padding:28px 64px 40px 64px;font-size:12px;color:var(--faint);display:flex;justify-content:space-between;align-items:baseline}
+.foot .l b{color:var(--muted);font-weight:600}
+.foot .r{display:flex;gap:20px}
+.foot .r a{color:var(--muted)}
+.foot .r a:hover{color:var(--accent)}

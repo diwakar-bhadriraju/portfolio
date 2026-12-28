@@ -1,0 +1,61 @@
+/* walker.sh tokens — canonical port of design/design-system/tokens.css (frozen 2026-12-29) */
+:root {
+  /* color */
+  --bg: #0e0d0b;
+  --surface: #151310;
+  --surface-2: #1a1814;
+  --border: #2a2722;
+  --border-strong: #3a362e;
+  --ink: #e8e4dc;
+  --muted: #9a9487;
+  --faint: #55524a;
+  --accent: #e0a83c;
+  --accent-dim: #b98a2f;
+  --ok: #7fb069;
+  --fail: #d4574f;
+
+  /* type */
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Archivo Variable", var(--font-mono);
+  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-19: 19px;
+  --fs-22: 22px;
+  --fs-26: 26px;
+  --fs-34: 34px;
+  --fs-64: 64px;
+  --fs-mast: clamp(56px, 12vw, 124px);
+
+  /* space */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+  --s6: 64px;
+  --gutter: clamp(20px, 5vw, 64px);
+
+  /* structure */
+  --rule: 1px solid var(--border);
+  --rule-strong: 1px solid var(--border-strong);
+  --maxw: 1440px;
+  --nav-h: 56px;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

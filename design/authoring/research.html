@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FINAL — research · walker.sh · 1440</title>
+<style>
+/* base (shared) */
+:root{--bg:#0E0D0B;--surface:#151310;--surface-2:#1A1814;--border:#2A2722;--border-strong:#3A362E;--ink:#E8E4DC;--muted:#9A9487;--faint:#55524A;--accent:#E0A83C;--accent-dim:#B98A2F;--ok:#7FB069;--fail:#D4574F;--mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Archivo',var(--mono);--serif:'IBM Plex Serif',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+.canvas{width:1440px;margin:0 auto;background:var(--bg)}
+.pathbar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 64px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.pathbar .p a{color:var(--muted);padding:0 6px}
+.pathbar .p a b{color:var(--accent);font-weight:600}
+.pathbar .p a.on{color:var(--ink)}
+.pathbar .p a:hover{color:var(--accent)}
+.pathbar .p .sp{color:var(--faint)}
+.pathbar .meta{color:var(--faint);font-size:12px;letter-spacing:0.08em;text-transform:uppercase}
+.pathbar .meta b{color:var(--accent);font-weight:600}
+.chip{font:600 11px/1 var(--mono);letter-spacing:0.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--border-strong);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--ok);border-color:rgba(127,176,105,.5)}
+.chip.warn{color:var(--accent);border-color:rgba(224,168,60,.45)}
+.chip.fail{color:var(--fail);border-color:rgba(212,87,79,.5)}
+.foot{padding:28px 64px 40px 64px;font-size:12px;color:var(--faint);display:flex;justify-content:space-between;align-items:baseline}
+.foot .l b{color:var(--muted);font-weight:600}
+.foot .r{display:flex;gap:20px}
+.foot .r a{color:var(--muted)}
+.foot .r a:hover{color:var(--accent)}
+
+/* page: research */
+.crumb{padding:28px 64px 0 64px;font-size:12px;color:var(--faint)}
+.crumb a{color:var(--muted)}
+.pagehead{padding:36px 64px 32px 64px;border-bottom:1px solid var(--border)}
+.pagehead .title{font-family:var(--disp);font-weight:900;font-size:64px;letter-spacing:-0.03em;line-height:1}
+.pagehead .title .sh{color:var(--accent)}
+.pagehead .sub{font-size:14px;color:var(--muted);margin-top:14px;max-width:680px}
+.exp{padding:0 64px}
+.exp-row{padding:30px 0;border-bottom:1px solid var(--border)}
+.exp-top{display:flex;align-items:baseline;gap:20px}
+.exp-top .et{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:-0.01em}
+.exp-top .tags{margin-left:auto;display:flex;gap:8px}
+.exp .lead{font-size:13.5px;color:var(--muted);margin-top:12px;max-width:860px;line-height:1.7}
+.exp .lead b{color:var(--ink);font-weight:500}
+.finds{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);margin-top:16px}
+.fnd{padding:13px 18px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);font-size:12.5px}
+.fnd:nth-child(2n){border-right:none}
+.fnd:nth-child(n+3){border-bottom:none}
+.fnd .fk{font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:5px}
+.fnd .fv{color:var(--muted);line-height:1.6}
+.fnd .fv b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <nav class="pathbar">
+    <div class="p">
+      <span class="sp">~</span><a href="#">walker.sh</a><span class="sp">/</span>
+      <a href="#">projects</a><span class="sp">/</span>
+      <a class="on" href="#"><b>research</b></a><span class="sp">/</span>
+      <a href="#">experience</a><span class="sp">/</span>
+      <a href="#">about</a><span class="sp">/</span>
+      <a href="#">now</a>
+    </div>
+    <div class="meta">v1.0.0 · build 2026-12-28</div>
+  </nav>
+
+  <div class="crumb"><a href="#">~</a> / research</div>
+
+  <header class="pagehead">
+    <h1 class="title">~/research<span class="sh">…</span></h1>
+    <p class="sub">Experiments, investigations, and papers. Hypothesis first, measurement second, verdict published — including the falsifications.</p>
+  </header>
+
+  <section class="exp">
+    <div class="exp-row">
+      <div class="exp-top">
+        <div class="et">skynet/ — the ANIMA evolution campaign</div>
+        <div class="tags"><span class="chip">pre-registered</span><span class="chip fail">2 falsified</span></div>
+      </div>
+      <p class="lead">Follow-up research on <b>anima</b>, the spiking organism: can evolutionary pressure escape its measured walls? Characterizing the internal-band saturation and the fitness economy with controlled experiments.</p>
+      <div class="finds">
+        <div class="fnd"><div class="fk">hypothesis A</div><div class="fv">"Metabolic bonus" lifts fitness — <b>FALSIFIED</b>: the +40 gain was a scoring artefact, not behaviour. Withdrawn on record.</div></div>
+        <div class="fnd"><div class="fk">hypothesis B</div><div class="fv">"Basin archive" re-entry — <b>HELD</b>: deterministic-basin proof, reproduction stable across robustness ladder L1–L5.</div></div>
+        <div class="fnd"><div class="fk">conclusion</div><div class="fv">Only structural task changes move the deterministic attractor; energy-window changes are arithmetic (run #67 dose-response, suite 209/0, identity green).</div></div>
+        <div class="fnd"><div class="fk">method</div><div class="fv">md5 determinism gates · 15-commit evidence log · every claim pre-registered before it runs.</div></div>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-top">
+        <div class="et">echo-mini-re/ — firmware reverse engineering</div>
+        <div class="tags"><span class="chip">thumbv7m</span><span class="chip ok">hw-verified</span></div>
+      </div>
+      <p class="lead">FiiO Echo Mini DAP: map the Rockchip RKnanoC firmware image, then patch it — a <b>one-pole bass shelf (α=1/128)</b> spliced into the DSP chain, an EQ-screen toggle at a single byte, and a custom boot splash. Verified on hardware: bass audible, clean, no clipping at −12 dB.</p>
+      <div class="finds">
+        <div class="fnd"><div class="fk">method</div><div class="fv">Ghidra import + Capstone disassembly + Unicorn emulation; address model <b>corrected after a probe series was invalidated on record</b>.</div></div>
+        <div class="fnd"><div class="fk">patch size</div><div class="fv">42-byte EQ-slot replacement · byte-exact splice with sha256 verification loop.</div></div>
+        <div class="fnd"><div class="fk">overflow discipline</div><div class="fv">|s| ≤ 2²³ before «8 — saturation handled, not assumed.</div></div>
+        <div class="fnd"><div class="fk">releases</div><div class="fv">-BASS.IMG / -BYPASS.IMG images, V4X-FINAL artifacts, boot splash frames.</div></div>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-top">
+        <div class="et">papers/ — white papers &amp; living records</div>
+        <div class="tags"><span class="chip">2 docs</span><span class="chip">1 journal draft</span></div>
+      </div>
+      <p class="lead">Research artifacts written the same way the code is written: <b>measurements first</b>.</p>
+      <div class="finds">
+        <div class="fnd"><div class="fk">anima white paper</div><div class="fv">Friendly, from-the-start: every idea, the wins, the honest failures, and the two measured walls — with a re-run appendix.</div></div>
+        <div class="fnd"><div class="fk">ORBiS living record</div><div class="fv">255 commits, <b>31 retractions filed</b> — the failure ledger is part of the model's provenance.</div></div>
+        <div class="fnd"><div class="fk">journal draft</div><div class="fv">"Emergent organization and the architectural limits of persistent learning" (LaTeX, tectonic).</div></div>
+        <div class="fnd"><div class="fk">benchmark honesty</div><div class="fv">RuView PROOF.md: every claim graded MEASURED vs CLAIMED — SOTA table included only where numbers exist.</div></div>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-top">
+        <div class="et">mom6-build/ — a big model on a laptop</div>
+        <div class="tags"><span class="chip">NOAA-GFDL</span><span class="chip warn">clone + build</span></div>
+      </div>
+      <p class="lead"><b>Honest label:</b> MOM6 is NOAA-GFDL's ocean model — I configured and built it locally (48 MB binary) as the validation substrate for ORBiS's ocean pathway. Zero contributed commits; it appears here as context, not credit.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="l"><b>walker.sh(1)</b> · ~/research(7) · build 2026-12-28</div>
+    <div class="r"><a href="#">github</a><a href="#">linkedin</a><a href="#">email</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

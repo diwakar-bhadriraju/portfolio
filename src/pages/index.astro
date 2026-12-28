@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import Chip from "../components/Chip.astro";
+import Sec from "../components/Sec.astro";
+import { getProfile, getProjects, getResearch, getNow, STATUS_CHIP } from "../lib/content";
+
+const profile = (await getProfile())!;
+const projects = await getProjects();
+const research = await getResearch();
+const now = await getNow();
+
+const lead = profile.data.statement.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
+const title = `${profile.data.site} — independent systems engineer`;
+const description = profile.data.statement;
+---
+
+<Base title={title} description={description} path="">
+  <!-- hero -->
+  <header class="hero">
+    <div class="hero-main">
+      <div class="hero-id">WALKER(1)&nbsp;&nbsp;·&nbsp;&nbsp;<span class="dim">USER COMMANDS</span></div>
+      <h1 class="masthead">
+        {profile.data.handle}
+        <span class="sh">.sh</span>
+      </h1>
+      <p class="lede" set:html={lead}></p>
+      <div class="hero-chips">
+        {profile.data.chips.map((c) => (
+          <Chip kind={c.kind}>{c.text}</Chip>
+        ))}
+      </div>
+    </div>
+    <aside class="man" aria-label="site man page">
+      {Object.entries(profile.data.man ?? {}).map(([key, value]) => (
+        <div class="row">
+          <div class="key">{key}</div>
+          <div class="val">{value}</div>
+        </div>
+      ))}
+    </aside>
+  </header>
+
+  <!-- projects -->
+  <Sec no="01" cat="PORTFOLIO" title="~/projects" href="/projects/" />
+  <div class="tree">
+    {projects.map((p) => (
+      <a class="tree-row" href={`/projects/${p.data.slug}/`}>
+        <div class="name">
+          <span class="path">~/</span>
+          {p.data.dir}/
+        </div>
+        <div class="desc">{p.data.purpose}</div>
+        <div class="ev">
+          <b>{p.data.evidence.split(" ")[0]}</b> {p.data.evidence.split(" ").slice(1).join(" ")}
+        </div>
+        <div class="sc">
+          <b>{p.data.scale.split(" ")[0]}</b> {p.data.scale.split(" ").slice(1).join(" ")}
+        </div>
+        <div class="st">
+          <Chip kind={STATUS_CHIP[p.data.status]}>{p.data.status}</Chip>
+        </div>
+        <div class="go" aria-hidden="true">→</div>
+      </a>
+    ))}
+  </div>
+
+  <!-- research -->
+  <Sec no="02" cat="RESEARCH" title="Experiments & investigations" href="/research/" more="all experiments →" />
+  <div class="res">
+    {research.slice(0, 3).map((r, i) => (
+      <a class="res-row" href={`/research/#${r.data.slug}`}>
+        <div class="n">{r.data.name.split("—")[0].trim()}</div>
+        <div class="d">{r.data.lead.split(".")[0]}.</div>
+        <div class="s">
+          {r.data.tags.slice(0, 2).map((t) => (
+            <Chip kind={t.kind}>{t.label}</Chip>
+          ))}
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <!-- now -->
+  <div class="nowbar">
+    <div class="lbl">now</div>
+    <div class="items">
+      {now.data.items.slice(0, 3).map((item) => (
+        <span>
+          <b>{item.name}</b> — {item.what.split("—")[1]?.split(".")[0] ?? item.next.split("·")[0]}
+        </span>
+      ))}
+    </div>
+    <div class="arrow">
+      → <b>/now</b>
+    </div>
+  </div>
+</Base>

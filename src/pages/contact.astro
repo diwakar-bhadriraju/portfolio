@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import { getProfile } from "../lib/content";
+import { TOOL_COUNT } from "../lib/tools";
+
+const profile = (await getProfile())!;
+const title = "~/.contact — walker.sh";
+const description = "Fastest path to a reply: email. Fastest path to my code: GitHub. The lines are open.";
+---
+
+<Base title={title} description={description} path="contact">
+  <div class="crumb">
+    <a href="/">~</a> / contact
+  </div>
+  <header class="pagehead">
+    <h1 class="title">
+      ~/.contact<span class="sh">…</span>
+    </h1>
+    <p class="sub">
+      Fastest path to a reply: email. Fastest path to my code: GitHub. The lines are open.
+    </p>
+  </header>
+
+  <section class="channels">
+    {profile.data.contact.map((c) => (
+      <a
+        class="ch-row"
+        href={c.handle.startsWith("http") ? c.handle : `mailto:${c.handle}`}
+      >
+        <div class="ck">{c.channel}</div>
+        <div class="cv">{c.handle.replace(/^https?:\/\//, "")}</div>
+        <div class="cd">{c.desc}</div>
+      </a>
+    ))}
+  </section>
+
+  <div class="webmcp-note">
+    <div class="wk">agent curious?</div>
+    <div class="wt">
+      Arriving via a browser agent? This site registers <b>{TOOL_COUNT} WebMCP tools</b> — profile,
+      projects, research, measurements — readable by any WebMCP-capable browser. Humans see this
+      page; agents get the same facts, structured.
+    </div>
+    <div class="wl">
+      <a href="/webmcp/">/webmcp →</a>
+    </div>
+  </div>
+</Base>

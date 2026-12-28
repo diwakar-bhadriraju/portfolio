@@ -1,0 +1,690 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1824" viewBox="0 0 1440 1824">
+  <defs>
+    <clipPath id="clip0">
+      <path d="M0 0L161 0L161 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip1">
+      <path d="M0 0L95 0L95 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip2">
+      <path d="M0 0L154 0L154 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip3">
+      <path d="M0 0L280 0L280 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip4">
+      <path d="M0 0L510 0L510 67L0 67L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip5">
+      <path d="M0 0L510 0L510 67L0 67L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip6">
+      <path d="M0 0L510 0L510 68L0 68L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip7">
+      <path d="M0 0L94 0L94 23L0 23L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip8">
+      <rect width="440" height="21"/>
+    </clipPath>
+    <clipPath id="clip9">
+      <path d="M0 0L62 0L62 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip10">
+      <path d="M0 0L168 0L168 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip11">
+      <rect width="440" height="21"/>
+    </clipPath>
+    <clipPath id="clip12">
+      <path d="M0 0L62 0L62 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip13">
+      <path d="M0 0L240 0L240 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip14">
+      <rect width="440" height="21"/>
+    </clipPath>
+    <clipPath id="clip15">
+      <path d="M0 0L62 0L62 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip16">
+      <path d="M0 0L214 0L214 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip17">
+      <rect width="440" height="21"/>
+    </clipPath>
+    <clipPath id="clip18">
+      <path d="M0 0L49 0L49 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip19">
+      <path d="M0 0L247 0L247 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip20">
+      <rect width="440" height="21"/>
+    </clipPath>
+    <clipPath id="clip21">
+      <path d="M0 0L49 0L49 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip22">
+      <path d="M0 0L234 0L234 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip23">
+      <rect width="440" height="21"/>
+    </clipPath>
+    <clipPath id="clip24">
+      <path d="M0 0L49 0L49 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip25">
+      <path d="M0 0L154 0L154 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip26">
+      <rect width="440" height="21"/>
+    </clipPath>
+    <clipPath id="clip27">
+      <path d="M0 0L62 0L62 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip28">
+      <path d="M0 0L181 0L181 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip29">
+      <rect width="440" height="21"/>
+    </clipPath>
+    <clipPath id="clip30">
+      <path d="M0 0L49 0L49 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip31">
+      <path d="M0 0L115 0L115 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip32">
+      <path d="M0 0L133 0L133 23L0 23L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip33">
+      <path d="M0 0L115 0L115 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip34">
+      <path d="M0 0L168 0L168 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip35">
+      <path d="M0 0L141 0L141 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip36">
+      <path d="M0 0L115 0L115 25L0 25L0 0Z"/>
+    </clipPath>
+    <clipPath id="clip37">
+      <path d="M0 0L95 0L95 25L0 25L0 0Z"/>
+    </clipPath>
+  </defs>
+  <g>
+    <rect width="1440" height="1824" fill="#0E0D0B"/>
+    <g>
+      <g transform="translate(64, 17)">
+        <g>
+          <text font-family="IBM Plex Mono" font-size="13" fill="#55524A" xml:space="preserve"><tspan x="0" y="15.38">~</tspan></text>
+        </g>
+        <g transform="translate(8, 0)">
+          <g transform="translate(6, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="600" fill="#E0A83C">walker.sh</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(90, 0)">
+          <text font-family="IBM Plex Mono" font-size="13" fill="#55524A" xml:space="preserve"><tspan x="0" y="15.38">/</tspan></text>
+        </g>
+        <g transform="translate(98, 0)">
+          <g transform="translate(6, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38">projects</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(172, 0)">
+          <text font-family="IBM Plex Mono" font-size="13" fill="#55524A" xml:space="preserve"><tspan x="0" y="15.38">/</tspan></text>
+        </g>
+        <g transform="translate(180, 0)">
+          <g transform="translate(6, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38">research</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(254, 0)">
+          <text font-family="IBM Plex Mono" font-size="13" fill="#55524A" xml:space="preserve"><tspan x="0" y="15.38">/</tspan></text>
+        </g>
+        <g transform="translate(262, 0)">
+          <g transform="translate(6, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38">experience</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(352, 0)">
+          <text font-family="IBM Plex Mono" font-size="13" fill="#55524A" xml:space="preserve"><tspan x="0" y="15.38">/</tspan></text>
+        </g>
+        <g transform="translate(360, 0)">
+          <g transform="translate(6, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38">about</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(411, 0)">
+          <text font-family="IBM Plex Mono" font-size="13" fill="#55524A" xml:space="preserve"><tspan x="0" y="15.38">/</tspan></text>
+        </g>
+        <g transform="translate(419, 0)">
+          <g transform="translate(6, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38">now</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(1196, 18)">
+        <g>
+          <text font-family="IBM Plex Mono" font-size="12" fill="#55524A" letter-spacing="0.96" xml:space="preserve"><tspan x="0" y="14.5">V1.0.0 · BUILD 2026-12-28</tspan></text>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 56)">
+      <g transform="translate(64, 88)">
+        <g>
+          <text font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#E0A83C" letter-spacing="1.56" xml:space="preserve"><tspan x="0" y="11.38">WALKER(1) · </tspan><tspan x="112.32" y="11.38" font-family="IBM Plex Mono" font-weight="700" fill="#55524A">USER COMMANDS</tspan></text>
+        </g>
+        <g transform="translate(0, 41)">
+          <text font-family="Archivo" font-size="132" font-weight="900" fill="#E8E4DC" letter-spacing="-5.28" xml:space="preserve"><tspan x="0" y="106.59">walker</tspan><tspan x="437.32" y="106.59" font-family="Archivo" font-weight="900" fill="#E0A83C">.sh</tspan></text>
+        </g>
+        <g transform="translate(0, 202)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="19" fill="#8C877B" xml:space="preserve"><tspan x="0" y="21.63">Independent systems engineer. I build </tspan><tspan x="433.2" y="21.63" font-family="IBM Plex Mono" font-weight="500" fill="#E8E4DC">sensing</tspan><tspan x="513" y="21.63">, </tspan><tspan x="0" y="50.63" font-family="IBM Plex Mono" font-weight="500" fill="#E8E4DC">simulation</tspan><tspan x="114" y="50.63"> and </tspan><tspan x="171" y="50.63" font-family="IBM Plex Mono" font-weight="500" fill="#E8E4DC">learning</tspan><tspan x="262.2" y="50.63"> systems from the physics </tspan><tspan x="0" y="79.63">up — and I publish the measurements, including </tspan><tspan x="0" y="108.63">the failures.</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(0, 360)">
+          <g>
+            <path d="M0 0L161 0L161 25L0 25L0 0Z" fill="none" stroke="#7FB069" stroke-width="2" stroke-opacity="0.5" clip-path="url(#clip0)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#7FB069" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">MEASURED, NOT CLAIMED</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(171, 0)">
+            <path d="M0 0L95 0L95 25L0 25L0 0Z" fill="none" stroke="#E0A83C" stroke-width="2" stroke-opacity="0.45" clip-path="url(#clip1)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#E0A83C" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">OPEN SOURCE</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(276, 0)">
+            <path d="M0 0L154 0L154 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip2)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">AGENT-FIRST WORKFLOW</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(0, 35)">
+            <path d="M0 0L280 0L280 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip3)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">DIWAKAR &quot;WALKER&quot; BHADRIRAJU · HYDERABAD</tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(738, 88)">
+        <g transform="translate(64, 24)">
+          <path d="M0 0L510 0L510 67L0 67L0 0Z" fill="none" stroke="#2A2722" stroke-width="2" clip-path="url(#clip4)"/>
+          <g transform="translate(0, 10)">
+            <g transform="translate(0, 2)">
+              <text font-family="IBM Plex Mono" font-size="12" font-weight="600" fill="#E0A83C" letter-spacing="0.72" xml:space="preserve"><tspan x="0" y="14.5">NAME</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(160, 10)">
+            <g>
+              <text font-family="IBM Plex Mono" font-size="14" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="16.75">walker.sh — home of an independent </tspan><tspan x="0" y="39.75">systems engineer</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(64, 91)">
+          <path d="M0 0L510 0L510 67L0 67L0 0Z" fill="none" stroke="#2A2722" stroke-width="2" clip-path="url(#clip5)"/>
+          <g transform="translate(0, 10)">
+            <g transform="translate(0, 2)">
+              <text font-family="IBM Plex Mono" font-size="12" font-weight="600" fill="#E0A83C" letter-spacing="0.72" xml:space="preserve"><tspan x="0" y="14.5">SYNOPSIS</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(160, 10)">
+            <text font-family="IBM Plex Mono" font-size="14" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="16.75">build </tspan><tspan x="50.4" y="16.75" font-family="IBM Plex Mono" font-weight="400" font-style="italic" fill="#8C877B">from the physics up</tspan><tspan x="210" y="16.75"> · measure · </tspan><tspan x="0" y="39.75">publish </tspan><tspan x="67.2" y="39.75" font-family="IBM Plex Mono" font-weight="400" fill="#55524A">— including the walls</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(64, 158)">
+          <path d="M0 0L510 0L510 68L0 68L0 0Z" fill="none" stroke="#2A2722" stroke-width="2" clip-path="url(#clip6)"/>
+          <g transform="translate(0, 10)">
+            <g transform="translate(0, 2)">
+              <text font-family="IBM Plex Mono" font-size="12" font-weight="600" fill="#E0A83C" letter-spacing="0.72" xml:space="preserve"><tspan x="0" y="14.5">FIELDS</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(160, 10)">
+            <g>
+              <text font-family="IBM Plex Mono" font-size="14" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="16.75">AI/ML · systems · embedded · simulation · </tspan><tspan x="0" y="39.75">cyber security</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(64, 226)">
+          <g transform="translate(0, 10)">
+            <g transform="translate(0, 2)">
+              <text font-family="IBM Plex Mono" font-size="12" font-weight="600" fill="#E0A83C" letter-spacing="0.72" xml:space="preserve"><tspan x="0" y="14.5">SEE ALSO</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(160, 10)">
+            <g>
+              <text font-family="IBM Plex Mono" font-size="14" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="16.75">github.com/diwakar-bhadriraju · </tspan><tspan x="0" y="39.75">linkedin.com/in/diwakar-bhadriraju</tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 628)">
+      <g transform="translate(64, 73)">
+        <text font-family="IBM Plex Mono" font-size="12" font-weight="700" fill="#55524A" letter-spacing="1.68" xml:space="preserve"><tspan x="0" y="10.5" font-family="IBM Plex Mono" font-weight="700" fill="#E0A83C">01</tspan><tspan x="17.76" y="10.5"> / PORTFOLIO</tspan></text>
+      </g>
+      <g transform="translate(652, 44)">
+        <g>
+          <text font-family="Archivo" font-size="34" font-weight="800" fill="#E8E4DC" letter-spacing="-0.68" xml:space="preserve"><tspan x="0" y="39.36">~/projects</tspan></text>
+        </g>
+      </g>
+      <g transform="translate(1282, 68)">
+        <path d="M0 0L94 0L94 23L0 23L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip7)"/>
+        <g>
+          <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38">full index </tspan><tspan x="85.8" y="15.38" font-family="IBM Plex Mono">→</tspan></text>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 748)">
+      <g>
+        <rect width="1440" height="40" fill="#151310"/>
+        <g transform="translate(64, 11)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="11" fill="#55524A" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="13.13">NAME</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(328, 11)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="11" fill="#55524A" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="13.13">PURPOSE</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(792, 11)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="11" fill="#55524A" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="13.13">STATUS · EVIDENCE</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 40)">
+        <g transform="translate(64, 21.5)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="400" fill="#55524A">~/</tspan><tspan x="15.6" y="15.38">ruview/</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(328, 21.5)">
+          <g clip-path="url(#clip8)">
+            <g>
+              <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38">WiFi sensing platform — presence, vitals &amp; pose from CSI, no cameras</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(792, 19.5)">
+          <g transform="translate(298, 0)">
+            <path d="M0 0L62 0L62 25L0 25L0 0Z" fill="none" stroke="#7FB069" stroke-width="2" stroke-opacity="0.5" clip-path="url(#clip9)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#7FB069" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">ACTIVE</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(368, 0)">
+            <path d="M0 0L168 0L168 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip10)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">322 ADRS · 3,128 TESTS</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1352, 21.5)">
+          <g transform="translate(16, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#55524A" xml:space="preserve"><tspan x="0.2" y="15.38" font-family="IBM Plex Mono">→</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 104)">
+        <g transform="translate(64, 21.5)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="400" fill="#55524A">~/</tspan><tspan x="15.6" y="15.38">orbis/</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(328, 21.5)">
+          <g clip-path="url(#clip11)">
+            <g>
+              <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38">Earth-system model in Julia — own spectral dycore, conservation </tspan><tspan x="499.2" y="15.38" font-family="IBM Plex Mono">≤</tspan><tspan x="507" y="15.38">1e-14</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(792, 19.5)">
+          <g transform="translate(226, 0)">
+            <path d="M0 0L62 0L62 25L0 25L0 0Z" fill="none" stroke="#7FB069" stroke-width="2" stroke-opacity="0.5" clip-path="url(#clip12)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#7FB069" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">ACTIVE</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(296, 0)">
+            <path d="M0 0L240 0L240 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip13)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">255 COMMITS · 31 RETRACTIONS KEPT</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1352, 21.5)">
+          <g transform="translate(16, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#55524A" xml:space="preserve"><tspan x="0.2" y="15.38" font-family="IBM Plex Mono">→</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 168)">
+        <g transform="translate(64, 21.5)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="400" fill="#55524A">~/</tspan><tspan x="15.6" y="15.38">anima/</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(328, 21.5)">
+          <g clip-path="url(#clip14)">
+            <g>
+              <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38">Self-organizing spiking organism that forages — white paper, measured walls</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(792, 19.5)">
+          <g transform="translate(252, 0)">
+            <path d="M0 0L62 0L62 25L0 25L0 0Z" fill="none" stroke="#E0A83C" stroke-width="2" stroke-opacity="0.45" clip-path="url(#clip15)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#E0A83C" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">FROZEN</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(322, 0)">
+            <path d="M0 0L214 0L214 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip16)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">⭐ 1 · PAPER: 2 WALLS MEASURED</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1352, 21.5)">
+          <g transform="translate(16, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#55524A" xml:space="preserve"><tspan x="0.2" y="15.38" font-family="IBM Plex Mono">→</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 232)">
+        <g transform="translate(64, 21.5)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="400" fill="#55524A">~/</tspan><tspan x="15.6" y="15.38">tgp/</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(328, 21.5)">
+          <g clip-path="url(#clip17)">
+            <g>
+              <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38">Judgment-support system — evidence-bounded, never recommends</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(792, 19.5)">
+          <g transform="translate(232, 0)">
+            <path d="M0 0L49 0L49 25L0 25L0 0Z" fill="none" stroke="#7FB069" stroke-width="2" stroke-opacity="0.5" clip-path="url(#clip18)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#7FB069" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">DONE</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(289, 0)">
+            <path d="M0 0L247 0L247 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip19)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">30,246 CLAIMS · 1,898/1,898 CHECKS</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1352, 21.5)">
+          <g transform="translate(16, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#55524A" xml:space="preserve"><tspan x="0.2" y="15.38" font-family="IBM Plex Mono">→</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 296)">
+        <g transform="translate(64, 21.5)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="400" fill="#55524A">~/</tspan><tspan x="15.6" y="15.38">gate-isekai/</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(328, 21.5)">
+          <g clip-path="url(#clip20)">
+            <g>
+              <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38">Exam-prep RPG — learning is the power system</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(792, 19.5)">
+          <g transform="translate(245, 0)">
+            <path d="M0 0L49 0L49 25L0 25L0 0Z" fill="none" stroke="#7FB069" stroke-width="2" stroke-opacity="0.5" clip-path="url(#clip21)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#7FB069" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">DONE</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(302, 0)">
+            <path d="M0 0L234 0L234 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip22)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">7,107 QUESTIONS · 3,891 CONCEPTS</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1352, 21.5)">
+          <g transform="translate(16, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#55524A" xml:space="preserve"><tspan x="0.2" y="15.38" font-family="IBM Plex Mono">→</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 360)">
+        <g transform="translate(64, 21.5)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="400" fill="#55524A">~/</tspan><tspan x="15.6" y="15.38">aeroforge/</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(328, 21.5)">
+          <g clip-path="url(#clip23)">
+            <g>
+              <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38">6-DOF quadrotor simulator — physics </tspan><tspan x="280.8" y="15.38" font-family="IBM Plex Mono">→</tspan><tspan x="288.6" y="15.38"> sensors </tspan><tspan x="358.8" y="15.38" font-family="IBM Plex Mono">→</tspan><tspan x="366.6" y="15.38"> EKF/UKF/NMPC </tspan><tspan x="475.8" y="15.38" font-family="IBM Plex Mono">→</tspan><tspan x="483.6" y="15.38"> RL</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(792, 19.5)">
+          <g transform="translate(325, 0)">
+            <path d="M0 0L49 0L49 25L0 25L0 0Z" fill="none" stroke="#7FB069" stroke-width="2" stroke-opacity="0.5" clip-path="url(#clip24)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#7FB069" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">DONE</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(382, 0)">
+            <path d="M0 0L154 0L154 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip25)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">136 TESTS · 4CM RMSE</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1352, 21.5)">
+          <g transform="translate(16, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#55524A" xml:space="preserve"><tspan x="0.2" y="15.38" font-family="IBM Plex Mono">→</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 424)">
+        <g transform="translate(64, 21.5)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="400" fill="#55524A">~/</tspan><tspan x="15.6" y="15.38">cratey/</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(328, 21.5)">
+          <g clip-path="url(#clip26)">
+            <g>
+              <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38">Native AppImage manager for Linux — import, integrate, update</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(792, 19.5)">
+          <g transform="translate(285, 0)">
+            <path d="M0 0L62 0L62 25L0 25L0 0Z" fill="none" stroke="#7FB069" stroke-width="2" stroke-opacity="0.5" clip-path="url(#clip27)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#7FB069" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">ACTIVE</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(355, 0)">
+            <path d="M0 0L181 0L181 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip28)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">RUST · GTK4 · 17 COMMITS</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1352, 21.5)">
+          <g transform="translate(16, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#55524A" xml:space="preserve"><tspan x="0.2" y="15.38" font-family="IBM Plex Mono">→</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0, 488)">
+        <g transform="translate(64, 21.5)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="400" fill="#55524A">~/</tspan><tspan x="15.6" y="15.38">kiss-os/</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(328, 21.5)">
+          <g clip-path="url(#clip29)">
+            <g>
+              <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38">Operating system from scratch — 512-byte boot sector, minimal FS</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(792, 19.5)">
+          <g transform="translate(364, 0)">
+            <path d="M0 0L49 0L49 25L0 25L0 0Z" fill="none" stroke="#D4574F" stroke-width="2" stroke-opacity="0.5" clip-path="url(#clip30)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#D4574F" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">SEED</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(421, 0)">
+            <path d="M0 0L115 0L115 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip31)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">X86 ASM · QEMU</tspan></text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1352, 21.5)">
+          <g transform="translate(16, 0)">
+            <text font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#55524A" xml:space="preserve"><tspan x="0.2" y="15.38" font-family="IBM Plex Mono">→</tspan></text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 1300)">
+      <g transform="translate(64, 73)">
+        <text font-family="IBM Plex Mono" font-size="12" font-weight="700" fill="#55524A" letter-spacing="1.68" xml:space="preserve"><tspan x="0" y="10.5" font-family="IBM Plex Mono" font-weight="700" fill="#E0A83C">02</tspan><tspan x="17.76" y="10.5"> / RESEARCH</tspan></text>
+      </g>
+      <g transform="translate(471, 44)">
+        <g>
+          <text font-family="Archivo" font-size="34" font-weight="800" fill="#E8E4DC" letter-spacing="-0.68" xml:space="preserve"><tspan x="0" y="39.36">Experiments &amp; investigations</tspan></text>
+        </g>
+      </g>
+      <g transform="translate(1243, 68)">
+        <path d="M0 0L133 0L133 23L0 23L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip32)"/>
+        <g>
+          <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38">all experiments </tspan><tspan x="124.8" y="15.38" font-family="IBM Plex Mono">→</tspan></text>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 1420)">
+      <g transform="translate(64, 0)">
+        <g transform="translate(0, 18)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="14" font-weight="600" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="16.75">skynet/</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(264, 18)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="14" fill="#8C877B" xml:space="preserve"><tspan x="0" y="16.75">ANIMA evolution campaign — dead-genome credit, basin </tspan><tspan x="0" y="39.75">archives, falsified hypotheses</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(983, 18)">
+          <g>
+            <path d="M0 0L115 0L115 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip33)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">PRE-REGISTERED</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(123, 0)">
+            <path d="M0 0L168 0L168 25L0 25L0 0Z" fill="none" stroke="#D4574F" stroke-width="2" stroke-opacity="0.5" clip-path="url(#clip34)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#D4574F" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">2 HYPOTHESES FALSIFIED</tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(64, 83)">
+        <g transform="translate(0, 18)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="14" font-weight="600" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="16.75">echo-mini-re/</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(264, 18)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="14" fill="#8C877B" xml:space="preserve"><tspan x="0" y="16.75">Firmware reverse engineering — DSP bass mod, hardware-</tspan><tspan x="0" y="39.75">verified on device</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(1014, 18)">
+          <g>
+            <path d="M0 0L141 0L141 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip35)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">THUMBV7M · UNICORN</tspan></text>
+            </g>
+          </g>
+          <g transform="translate(149, 0)">
+            <path d="M0 0L115 0L115 25L0 25L0 0Z" fill="none" stroke="#7FB069" stroke-width="2" stroke-opacity="0.5" clip-path="url(#clip36)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#7FB069" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">VERIFIED ON HW</tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(64, 165)">
+        <g transform="translate(0, 18)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="14" font-weight="600" fill="#E8E4DC" xml:space="preserve"><tspan x="0" y="16.75">papers/</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(264, 18)">
+          <g>
+            <text font-family="IBM Plex Mono" font-size="14" fill="#8C877B" xml:space="preserve"><tspan x="0" y="16.75">anima white paper · ORBiS living record — retractions as </tspan><tspan x="0" y="39.75">evidence</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(1205, 18)">
+          <g>
+            <path d="M0 0L95 0L95 25L0 25L0 0Z" fill="none" stroke="#3A362E" stroke-width="2" clip-path="url(#clip37)"/>
+            <g transform="translate(11, 7)">
+              <text font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C877B" letter-spacing="1.1" xml:space="preserve"><tspan x="0" y="9.63">2 DOCUMENTS</tspan></text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0, 1667)">
+      <g transform="translate(64, 26)">
+        <g>
+          <text font-family="IBM Plex Mono" font-size="11" font-weight="700" fill="#E0A83C" letter-spacing="1.32" xml:space="preserve"><tspan x="0" y="13.13">NOW</tspan></text>
+        </g>
+      </g>
+      <g transform="translate(112, 24)">
+        <g>
+          <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="500" fill="#E8E4DC">ORBiS</tspan><tspan x="39" y="15.38"> — milestone M8, GPU path</tspan></text>
+        </g>
+        <g transform="translate(254, 0)">
+          <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="500" fill="#E8E4DC">RuView</tspan><tspan x="46.8" y="15.38"> — v3 release</tspan></text>
+        </g>
+        <g transform="translate(423, 0)">
+          <text font-family="IBM Plex Mono" font-size="13" fill="#8C877B" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono" font-weight="500" fill="#E8E4DC">KISS OS</tspan><tspan x="54.6" y="15.38"> — filesystem stage</tspan></text>
+        </g>
+      </g>
+      <g transform="translate(1329, 24)">
+        <text font-family="IBM Plex Mono" font-size="13" fill="#55524A" xml:space="preserve"><tspan x="0" y="15.38" font-family="IBM Plex Mono">→</tspan><tspan x="7.8" y="15.38"> </tspan><tspan x="15.6" y="15.38" font-family="IBM Plex Mono" font-weight="700" fill="#E0A83C">/now</tspan></text>
+      </g>
+    </g>
+    <g transform="translate(0, 1736)">
+      <g transform="translate(64, 28)">
+        <text font-family="IBM Plex Mono" font-size="12" fill="#55524A" xml:space="preserve"><tspan x="0" y="14.5" font-family="IBM Plex Mono" font-weight="600" fill="#8C877B">walker.sh(1)</tspan><tspan x="86.4" y="14.5"> · personal engineering site · build 2026-12-28</tspan></text>
+      </g>
+      <g transform="translate(1239, 28)">
+        <text font-family="IBM Plex Mono" font-size="12" fill="#55524A" xml:space="preserve"><tspan x="0" y="14.5" font-family="IBM Plex Mono" font-weight="400" fill="#8C877B">githublinkedinemail</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

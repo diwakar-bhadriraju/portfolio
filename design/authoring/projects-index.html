@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FINAL — projects index · walker.sh · 1440</title>
+<style>
+/* base (shared) */
+:root{--bg:#0E0D0B;--surface:#151310;--surface-2:#1A1814;--border:#2A2722;--border-strong:#3A362E;--ink:#E8E4DC;--muted:#9A9487;--faint:#55524A;--accent:#E0A83C;--accent-dim:#B98A2F;--ok:#7FB069;--fail:#D4574F;--mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Archivo',var(--mono);--serif:'IBM Plex Serif',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+.canvas{width:1440px;margin:0 auto;background:var(--bg)}
+.pathbar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 64px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.pathbar .p a{color:var(--muted);padding:0 6px}
+.pathbar .p a b{color:var(--accent);font-weight:600}
+.pathbar .p a.on{color:var(--ink)}
+.pathbar .p a:hover{color:var(--accent)}
+.pathbar .p .sp{color:var(--faint)}
+.pathbar .meta{color:var(--faint);font-size:12px;letter-spacing:0.08em;text-transform:uppercase}
+.pathbar .meta b{color:var(--accent);font-weight:600}
+.chip{font:600 11px/1 var(--mono);letter-spacing:0.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--border-strong);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--ok);border-color:rgba(127,176,105,.5)}
+.chip.warn{color:var(--accent);border-color:rgba(224,168,60,.45)}
+.chip.fail{color:var(--fail);border-color:rgba(212,87,79,.5)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;padding:44px 64px 20px 64px;border-bottom:1px solid var(--border)}
+.sec .no{font:700 12px/1 var(--mono);letter-spacing:0.14em;color:var(--faint);text-transform:uppercase}
+.sec .no b{color:var(--accent);font-weight:700}
+.sec .t{font-family:var(--disp);font-weight:800;font-size:34px;letter-spacing:-0.02em}
+.foot{padding:28px 64px 40px 64px;font-size:12px;color:var(--faint);display:flex;justify-content:space-between;align-items:baseline}
+.foot .l b{color:var(--muted);font-weight:600}
+.foot .r{display:flex;gap:20px}
+.foot .r a{color:var(--muted)}
+.foot .r a:hover{color:var(--accent)}
+
+/* page: projects index */
+.pagehead{padding:64px 64px 28px 64px;border-bottom:1px solid var(--border)}
+.pagehead .crumb{font-size:12px;color:var(--faint);margin-bottom:18px}
+.pagehead .crumb a{color:var(--muted)}
+.pagehead .title{font-family:var(--disp);font-weight:900;font-size:64px;letter-spacing:-0.03em;line-height:1}
+.pagehead .title .sh{color:var(--accent)}
+.pagehead .sub{font-size:14px;color:var(--muted);margin-top:16px;max-width:640px}
+.filters{display:flex;gap:10px;padding:20px 64px;border-bottom:1px solid var(--border)}
+.filter{font:600 11px/1 var(--mono);letter-spacing:0.1em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--border-strong);color:var(--muted);cursor:pointer}
+.filter.on{color:var(--accent);border-color:var(--accent-dim);background:var(--surface)}
+.filter .cnt{color:var(--faint);font-weight:400}
+.tree{border-bottom:1px solid var(--border)}
+.tree-head,.tree-row{display:flex;align-items:center;padding:0 64px;gap:24px;font-size:13px}
+.tree-head{height:40px;color:var(--faint);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--border);background:var(--surface)}
+.tree-row{height:64px;border-bottom:1px solid var(--border)}
+.tree-row:hover{background:var(--surface)}
+.tree-row .name{width:220px;flex:none;font-weight:600}
+.tree-row .name .path{color:var(--faint);font-weight:400}
+.tree-row .desc{width:410px;flex:none;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tree-row .ev{width:170px;flex:none;text-align:right;font-size:12px;color:var(--faint)}
+.tree-row .ev b{color:var(--ink);font-weight:600}
+.tree-row .sc{width:170px;flex:none;text-align:right;font-size:12px;color:var(--faint)}
+.tree-row .sc b{color:var(--accent);font-weight:600}
+.tree-row .st{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.tree-row .go{width:22px;flex:none;color:var(--faint);text-align:right;font-weight:700}
+.tree-row:hover .go{color:var(--accent)}
+.tree-head .h1{width:220px;flex:none}.tree-head .h2{width:410px;flex:none}
+.tree-head .h3{width:170px;flex:none;text-align:right}.tree-head .h4{width:170px;flex:none;text-align:right}
+.notice{padding:16px 64px;font-size:12px;color:var(--faint);border-bottom:1px solid var(--border)}
+.notice b{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <nav class="pathbar">
+    <div class="p">
+      <span class="sp">~</span><a href="#">walker.sh</a><span class="sp">/</span>
+      <a class="on" href="#"><b>projects</b></a><span class="sp">/</span>
+      <a href="#">research</a><span class="sp">/</span>
+      <a href="#">experience</a><span class="sp">/</span>
+      <a href="#">about</a><span class="sp">/</span>
+      <a href="#">now</a>
+    </div>
+    <div class="meta">v1.0.0 · build 2026-12-28</div>
+  </nav>
+
+  <header class="pagehead">
+    <div class="crumb"><a href="#">~</a> / projects</div>
+    <h1 class="title">~/projects<span class="sh">…</span></h1>
+    <p class="sub">Eight builds, one habit: <b>measure what I claim.</b> Every number below comes from the repository — tests, decisions, and the walls.</p>
+  </header>
+
+  <div class="filters">
+    <span class="filter on">all <span class="cnt">08</span></span>
+    <span class="filter">sensing <span class="cnt">02</span></span>
+    <span class="filter">simulation <span class="cnt">02</span></span>
+    <span class="filter">learning <span class="cnt">02</span></span>
+    <span class="filter">systems <span class="cnt">02</span></span>
+  </div>
+
+  <div class="tree">
+    <div class="tree-head">
+      <div class="h1">NAME</div><div class="h2">PURPOSE</div>
+      <div class="h3">EVIDENCE</div><div class="h4">SCALE</div>
+      <div style="flex:1"></div>
+    </div>
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>ruview/</div>
+      <div class="desc">WiFi sensing → presence, vitals &amp; pose. No cameras.</div>
+      <div class="ev"><b>3,128</b> tests</div><div class="sc"><b>322</b> ADRs</div>
+      <div class="st"><span class="chip ok">active</span></div><div class="go">→</div>
+    </div>
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>orbis/</div>
+      <div class="desc">Earth-system model — own spectral dycore, Julia.</div>
+      <div class="ev"><b>255</b> commits</div><div class="sc"><b>1e-14</b> ΔE</div>
+      <div class="st"><span class="chip ok">active</span></div><div class="go">→</div>
+    </div>
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>anima/</div>
+      <div class="desc">Self-organizing spiking organism that forages.</div>
+      <div class="ev"><b>209</b> tests</div><div class="sc"><b>2</b> walls measured</div>
+      <div class="st"><span class="chip warn">frozen</span></div><div class="go">→</div>
+    </div>
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>tgp/</div>
+      <div class="desc">Judgment support — evidence-bounded, never recommends.</div>
+      <div class="ev"><b>1,898/1,898</b> checks</div><div class="sc"><b>30,246</b> claims</div>
+      <div class="st"><span class="chip ok">done</span></div><div class="go">→</div>
+    </div>
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>gate-isekai/</div>
+      <div class="desc">Exam-prep RPG — learning is the power system.</div>
+      <div class="ev"><b>7,107</b> questions</div><div class="sc"><b>3,891</b> concepts</div>
+      <div class="st"><span class="chip ok">done</span></div><div class="go">→</div>
+    </div>
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>aeroforge/</div>
+      <div class="desc">6-DOF quadrotor sim — physics → sensors → control → RL.</div>
+      <div class="ev"><b>136</b> tests</div><div class="sc"><b>4 cm</b> RMSE</div>
+      <div class="st"><span class="chip ok">done</span></div><div class="go">→</div>
+    </div>
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>cratey/</div>
+      <div class="desc">Native AppImage manager for Linux — import, update.</div>
+      <div class="ev"><b>17</b> commits</div><div class="sc"><b>GTK4</b></div>
+      <div class="st"><span class="chip ok">active</span></div><div class="go">→</div>
+    </div>
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>kiss-os/</div>
+      <div class="desc">Operating system from scratch — boot sector, minimal FS.</div>
+      <div class="ev"><b>512 B</b> MBR</div><div class="sc"><b>asm</b></div>
+      <div class="st"><span class="chip fail">seed</span></div><div class="go">→</div>
+    </div>
+  </div>
+
+  <div class="notice"><b>Honesty note.</b> anima is a frozen research artifact — its two measured walls are the main finding. kiss-os is a seed. Both stay, because the record is the point.</div>
+
+  <footer class="foot">
+    <div class="l"><b>walker.sh(1)</b> · ~/projects(7) · build 2026-12-28</div>
+    <div class="r"><a href="#">github</a><a href="#">linkedin</a><a href="#">email</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

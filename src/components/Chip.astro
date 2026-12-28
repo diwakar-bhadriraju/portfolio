@@ -1,0 +1,16 @@
+---
+interface Props {
+  text: string;
+  kind?: "ok" | "warn" | "fail" | "neutral";
+  as?: "span" | "a";
+  href?: string;
+}
+
+const { text, kind = "neutral", as = "span", href } = Astro.props;
+---
+
+{as === "a" ? (
+  <a class:list={["chip", kind !== "neutral" && kind]} href={href}><slot /></a>
+) : (
+  <span class:list={["chip", kind !== "neutral" && kind]}><slot /></span>
+)}

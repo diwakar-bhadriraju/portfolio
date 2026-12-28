@@ -1,0 +1,103 @@
+---
+import Base from "../layouts/Base.astro";
+import { CATEGORIES, TOOL_DEFS, TOOL_COUNT } from "../lib/tools";
+
+const title = "webmcp(7) — walker.sh";
+const description = `The agent-visible half of this site. ${TOOL_COUNT} read-only tools registered through the WebMCP browser API.`;
+
+const codeSample = `<span class="c-kw">await</span> window.toolManager.<span class="c-kw">registerTool</span>({
+  name: <span class="c-s">"get_project"</span>,
+  naturalLanguageProperties: { ...inputSchema, outputSchema },
+  <span class="c-kw">execute</span>: <span class="c-kw">async</span> (input, { signal }) =&gt; registry.getProject(input.slug)
+});`;
+
+function summarize(schema: { properties?: Record<string, unknown> }): string {
+  const props = schema.properties ?? {};
+  const keys = Object.keys(props);
+  if (keys.length === 0) return "{}";
+  const required =
+    "required" in schema && Array.isArray(schema.required) ? (schema.required as string[]) : [];
+  return `{ ${keys.map((k) => `${k}${required.includes(k) ? "" : "?"}`).join(" ")} }`;
+}
+---
+
+<Base title={title} description={description} path="webmcp">
+  <div class="crumb">
+    <a href="/">~</a> / webmcp
+  </div>
+  <header class="pagehead">
+    <h1 class="title">
+      webmcp<span class="sh">(7)</span>
+    </h1>
+    <p class="sub">
+      The agent-visible half of this site. <b>{TOOL_COUNT} tools</b>, read-only, registered through
+      the <b>WebMCP</b> browser API — the same content you are reading, structured for browser agents.
+    </p>
+  </header>
+
+  <div class="support">
+    <div class="sk">support</div>
+    <div class="st">
+      <b>SecureContext only</b> — tools register on localhost and HTTPS deployments. Browsers
+      without WebMCP see this page; the site works normally for everyone. No fake endpoints: if
+      the browser can't run tools, nothing pretends otherwise.
+    </div>
+  </div>
+
+  {CATEGORIES.map((cat, ci) => (
+    <section>
+      <div class="cat">
+        <h2 class="ct">
+          <span class="ref">{`0${ci + 1}`}</span>
+          {cat}
+        </h2>
+      </div>
+      <div class="tlist">
+        {TOOL_DEFS.filter((t) => t.category === cat).map((t) => (
+          <div class="trow">
+            <div class="tn">{t.name}</div>
+            <div class="td">{t.description}</div>
+            <div class="ts" aria-label="schema">
+              input {summarize(t.inputSchema)} → output {summarize(t.outputSchema)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="explain">
+    <div class="eh">How it works</div>
+    <p>
+      WebMCP is the in-browser cousin of MCP: scripts register <b>tools</b> — named functions with
+      JSON-Schema inputs, natural-language descriptions, and structured outputs — that the{" "}
+      <b>browser agent</b> can discover and invoke. No server changes, no API keys: the page's own
+      data becomes the agent's toolbox.
+    </p>
+    <pre class="code" set:html={codeSample}></pre>
+    <p style="margin-top:16px">
+      Every tool is read-only, validated, and returns only public content — the same verified facts
+      the pages show. Browser compatibility is detected, not assumed; unsupported browsers degrade
+      to this documentation page.
+    </p>
+  </section>
+</Base>
+
+<script>
+  // Live support indicator — honest, client-side feature detection.
+  const tm = (window as { toolManager?: unknown }).toolManager;
+  const support = document.querySelector(".support .st");
+  if (support && !tm) {
+    const note = document.createElement("div");
+    note.style.marginTop = "6px";
+    note.style.color = "var(--fail)";
+    note.textContent = "This browser does not expose window.toolManager — tools are NOT registered here.";
+    support.appendChild(note);
+  }
+</script>
+
+<style>
+  .tlist {
+    padding-bottom: 16px;
+  }
+</style>

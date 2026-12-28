@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FINAL — project page (RuView) · walker.sh · 1440</title>
+<style>
+/* base (shared) */
+:root{--bg:#0E0D0B;--surface:#151310;--surface-2:#1A1814;--border:#2A2722;--border-strong:#3A362E;--ink:#E8E4DC;--muted:#9A9487;--faint:#55524A;--accent:#E0A83C;--accent-dim:#B98A2F;--ok:#7FB069;--fail:#D4574F;--mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Archivo',var(--mono);--serif:'IBM Plex Serif',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+.canvas{width:1440px;margin:0 auto;background:var(--bg)}
+.pathbar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 64px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.pathbar .p a{color:var(--muted);padding:0 6px}
+.pathbar .p a b{color:var(--accent);font-weight:600}
+.pathbar .p a.on{color:var(--ink)}
+.pathbar .p a:hover{color:var(--accent)}
+.pathbar .p .sp{color:var(--faint)}
+.pathbar .meta{color:var(--faint);font-size:12px;letter-spacing:0.08em;text-transform:uppercase}
+.pathbar .meta b{color:var(--accent);font-weight:600}
+.chip{font:600 11px/1 var(--mono);letter-spacing:0.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--border-strong);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--ok);border-color:rgba(127,176,105,.5)}
+.chip.warn{color:var(--accent);border-color:rgba(224,168,60,.45)}
+.chip.fail{color:var(--fail);border-color:rgba(212,87,79,.5)}
+.foot{padding:28px 64px 40px 64px;font-size:12px;color:var(--faint);display:flex;justify-content:space-between;align-items:baseline}
+.foot .l b{color:var(--muted);font-weight:600}
+.foot .r{display:flex;gap:20px}
+.foot .r a{color:var(--muted)}
+.foot .r a:hover{color:var(--accent)}
+
+/* page: project man-chapter */
+.crumb{padding:28px 64px 0 64px;font-size:12px;color:var(--faint)}
+.crumb a{color:var(--muted)}
+.crumb a:hover{color:var(--accent)}
+.man{display:flex;padding:40px 64px 20px 64px;border-bottom:1px solid var(--border)}
+.man-main{width:500px;flex:none;padding-right:48px}
+.hero-id{font:700 12px/1 var(--mono);letter-spacing:0.12em;color:var(--accent);text-transform:uppercase;margin-bottom:20px}
+.hero-id .dim{color:var(--faint)}
+.title{font-family:var(--disp);font-weight:900;font-size:64px;letter-spacing:-0.03em;line-height:1.02;margin-bottom:14px}
+.title .sh{color:var(--accent)}
+.tagline{font-size:14px;color:var(--muted);line-height:1.6}
+.man-rows{flex:1;padding-top:6px}
+.man-row{display:flex;padding:11px 0;border-bottom:1px solid var(--border);font-size:13.5px}
+.man-row:last-child{border-bottom:none}
+.man-row .key{width:190px;flex:none;color:var(--accent);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;font-size:11.5px;padding-top:2px}
+.man-row .val{color:var(--ink)}
+.man-row .val i{color:var(--muted);font-style:italic}
+.man-row .val .dim{color:var(--faint)}
+
+/* body: serif + marginalia */
+.spread{display:grid;grid-template-columns:1fr 360px;padding:48px 64px 40px 64px;border-bottom:1px solid var(--border)}
+.body{max-width:680px;padding-right:64px}
+.para{font-family:var(--serif);font-size:16.5px;line-height:1.8;color:var(--muted);margin-bottom:20px}
+.para b{color:var(--ink);font-weight:600}
+.para .it{font-style:italic;color:var(--ink)}
+.h3{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:-0.01em;margin:36px 0 14px 0;padding-top:20px;border-top:1px solid var(--border)}
+.h3 .ref{color:var(--faint);font-size:13px;font-weight:400;margin-right:10px}
+.archrow{display:flex;gap:20px;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}
+.archrow .layer{width:170px;flex:none;font-weight:600;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);padding-top:1px}
+.archrow .what{color:var(--ink)}
+.archrow .what .dim{color:var(--muted)}
+.margin{border-left:1px solid var(--border);padding-left:44px}
+.marg-note{padding:15px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.8}
+.marg-note:last-child{border-bottom:none}
+.marg-note .ref{color:var(--accent);font-size:11px;letter-spacing:0.06em}
+.marg-note .txt{color:var(--muted);margin-top:4px}
+.marg-note .txt b{color:var(--ink);font-weight:600}
+.marg-note .txt .s{color:var(--accent)}
+
+/* measurements */
+.meas{padding:40px 64px;border-bottom:1px solid var(--border)}
+.meas .h3{border-top:none;margin-top:0;padding-top:0}
+.mt-head,.mt-row{display:flex;align-items:center;padding:0 0;gap:24px;font-size:13px}
+.mt-head{height:34px;color:var(--faint);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--border);background:var(--surface);padding:0 16px}
+.mt-row{height:48px;border-bottom:1px solid var(--border);padding:0 16px}
+.mt-row .q{width:420px;flex:none;color:var(--muted)}
+.mt-row .a{width:300px;flex:none;font-weight:600;color:var(--ink)}
+.mt-row .src{flex:1;color:var(--faint);font-size:12px}
+.mt-head .hq{width:420px;flex:none}.mt-head .ha{width:300px;flex:none}
+
+/* status strip */
+.status{padding:32px 64px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;font-size:13px}
+.status .lbl{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);font-weight:700;width:110px}
+.status .txt{color:var(--muted);flex:1}
+.status .txt b{color:var(--ink);font-weight:500}
+.prevnext{display:flex;justify-content:space-between;padding:28px 64px 44px 64px;font-size:13px}
+.prevnext a{color:var(--muted)}
+.prevnext a b{color:var(--ink)}
+.prevnext a:hover b{color:var(--accent)}
+.prevnext .dim{color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <nav class="pathbar">
+    <div class="p">
+      <span class="sp">~</span><a href="#">walker.sh</a><span class="sp">/</span>
+      <a href="#"><b>projects</b></a><span class="sp">/</span>
+      <a class="on" href="#">ruview</a>
+    </div>
+    <div class="meta">v1.0.0 · build 2026-12-28</div>
+  </nav>
+
+  <div class="crumb"><a href="#">~</a> / <a href="#">projects</a> / ruview — <span style="color:var(--muted)">case study 01 of 08</span></div>
+
+  <!-- man header -->
+  <header class="man">
+    <div class="man-main">
+      <div class="hero-id">RUVIEW(1) · <span class="dim">SENSING</span></div>
+      <h1 class="title">ruview<span class="sh">(1)</span></h1>
+      <div class="tagline">WiFi as a sense — presence, vitals &amp; pose from channel state information. No cameras, no wearables.</div>
+    </div>
+    <div class="man-rows">
+      <div class="man-row"><div class="key">SYNOPSIS</div><div class="val">ESP32 nodes read the radio waves bodies disturb — and turn them into presence, breathing &amp; heart rate, falls, sleep staging, <i>17-keypoint pose</i>.</div></div>
+      <div class="man-row"><div class="key">STACK</div><div class="val">Rust · ESP-IDF (ESP32-S3/C6) · Candle/ONNX · PyO3 · TypeScript</div></div>
+      <div class="man-row"><div class="key">LICENSE</div><div class="val">MIT · <span class="dim">github.com/ruvnet/RuView</span></div></div>
+    </div>
+  </header>
+
+  <!-- spread -->
+  <section class="spread">
+    <div class="body">
+      <p class="para">Every router already fills a room with radio waves. When people move, breathe, or sit still, they disturb those waves in measurable ways. RuView captures the disturbances — <b>channel state information</b> — from <b>$9 ESP32 nodes</b> and runs them through a DSP + ML pipeline written from scratch in Rust.</p>
+      <p class="para">The result is a sensing platform, not an app: 21 smart-home entities per node, a <span class="it">Matter bridge</span>, an Apple Home HAP-1.1 bridge, Home Assistant discovery, and a model catalog that includes vitals, sleep staging, occupancy estimation, and disaster triage.</p>
+      <div class="h3"><span class="ref">§1</span>ARCHITECTURE</div>
+      <div class="archrow"><div class="layer">firmware</div><div class="what">ESP32-S3/C6 CSI capture — OTA, NVS provisioning, WASM3 edge, LP-core motion gate <span class="dim">· 99.56% ESP-NOW sync measured</span></div></div>
+      <div class="archrow"><div class="layer">models</div><div class="what">RuVector (128-dim contrastive CSI encoder, 82.3% held-out temporal-triplet) · WiFlow pose (82.7% PCK@20) · BFLD privacy layer · MAT triage</div></div>
+      <div class="archrow"><div class="layer">inference</div><div class="what">Rust, Candle/ONNX — 4-bit quantized, 8 KB encoder; ~164k embeddings/s on an M4 Pro</div></div>
+      <div class="archrow"><div class="layer">integrate</div><div class="what">Home Assistant (21 entities/node) · Matter · Apple Home · MCP tool harness · PyPI <span class="dim">wifi-densepose</span></div></div>
+      <div class="h3"><span class="ref">§2</span>WHY IT MATTERS</div>
+      <p class="para">Presence, vitals, and pose — through walls, in the dark, with no cameras and no wearables. That removes the two objections that kill every camera-based monitoring system: <b>privacy</b> and <b>hardware cost</b>. The pipeline is deterministic by construction — a SHA-256 gate makes every experiment reproducible.</p>
+      <p class="para">Claims are self-graded: <span class="it">measured</span> where the numbers exist, <span class="it">claimed</span> where they do not yet. Retractions are filed in the repo, not hidden.</p>
+    </div>
+    <aside class="margin">
+      <div class="marg-note"><div class="ref">[01]</div><div class="txt"><b>3,128</b> tests pass on the determinism gate · <span class="s">MEASURED</span></div></div>
+      <div class="marg-note"><div class="ref">[02]</div><div class="txt"><b>322</b> ADRs — every architecture decision on record</div></div>
+      <div class="marg-note"><div class="ref">[03]</div><div class="txt"><b>82.7%</b> torso-PCK@20 — vs 72.3% MultiFormer · <span class="s">MEASURED</span></div></div>
+      <div class="marg-note"><div class="ref">[04]</div><div class="txt">node cost <b>$9</b> · no cameras · no cloud required</div></div>
+      <div class="marg-note"><div class="ref">[05]</div><div class="txt">some catalog claims remain <b>CLAIMED</b> until measured — self-graded, on record</div></div>
+    </aside>
+  </section>
+
+  <!-- measurements -->
+  <section class="meas">
+    <div class="h3"><span class="ref">§3</span>MEASUREMENTS</div>
+    <div class="mt-head"><div class="hq">QUANTITY</div><div class="ha">VALUE</div><div>SOURCE</div></div>
+    <div class="mt-row"><div class="q">test suite</div><div class="a">3,128 passing</div><div class="src">repo · PROOF.md gate</div></div>
+    <div class="mt-row"><div class="q">architecture decision records</div><div class="a">322</div><div class="src">docs/adr/</div></div>
+    <div class="mt-row"><div class="q">WiFlow pose accuracy</div><div class="a">82.7% PCK@20</div><div class="src">MM-Fi benchmark vs MultiFormer 72.3%</div></div>
+    <div class="mt-row"><div class="q">RuVector contrastive accuracy</div><div class="a">82.3% triplet</div><div class="src">held-out temporal triplets</div></div>
+    <div class="mt-row"><div class="q">node sync (ESP-NOW mesh)</div><div class="a">99.56%</div><div class="src">measured, multi-node testbed</div></div>
+    <div class="mt-row"><div class="q">encoder footprint</div><div class="a">4-bit · 8 KB</div><div class="src">quantized RuVector</div></div>
+    <div class="mt-row"><div class="q">smart-home entities per node</div><div class="a">21</div><div class="src">HA-DISCO MQTT</div></div>
+  </section>
+
+  <!-- status -->
+  <div class="status">
+    <div class="lbl">status</div>
+    <div class="txt"><b>ACTIVE</b> — v3.0.0 (2026-02) · integrations shipping · <span class="chip ok" style="margin-left:8px">active</span></div>
+  </div>
+
+  <div class="prevnext">
+    <a href="#">← <span class="dim">~/projects</span></a>
+    <a href="#">next: <b>orbis(1)</b> →</a>
+  </div>
+
+  <footer class="foot">
+    <div class="l"><b>walker.sh(1)</b> · ruview(1) · build 2026-12-28</div>
+    <div class="r"><a href="#">github</a><a href="#">linkedin</a><a href="#">email</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

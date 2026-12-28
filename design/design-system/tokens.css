@@ -1,0 +1,67 @@
+/* walker.sh design tokens — single source of truth (design + implementation)
+   Concept-correct for all three OpenPencil concepts; final variants may add
+   concept-specific tokens, never override these. */
+
+:root {
+  /* ── color ─────────────────────────────────────────── */
+  --bg:            #0E0D0B;  /* near-black, warm */
+  --surface:       #151310;
+  --surface-2:     #1A1814;
+  --border:        #2A2722;
+  --border-strong: #3A362E;
+  --ink:           #E8E4DC;  /* warm paper */
+  --muted:         #8C877B;
+  --faint:         #55524A;
+  --accent:        #E0A83C;  /* amber phosphor */
+  --accent-dim:    #B98A2F;
+  --ok:            #7FB069;  /* MEASURED / verified */
+  --fail:          #D4574F;  /* WALL / retracted / excluded */
+  --link:          var(--ink);
+
+  /* ── type ──────────────────────────────────────────── */
+  --font-mono:  'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Archivo', var(--font-mono);
+
+  --fs-12: 12px;  --lh-12: 1.55;
+  --fs-13: 13px;  --lh-13: 1.6;
+  --fs-14: 14px;  --lh-14: 1.65;
+  --fs-16: 16px;  --lh-16: 1.7;
+  --fs-18: 18px;  --lh-18: 1.6;
+  --fs-24: 24px;  --lh-24: 1.35;
+  --fs-32: 32px;
+  --fs-48: 48px;
+  --fs-64: 64px;
+  --fs-96: 96px;
+  --fs-144: 144px;
+  --track-tight: -0.03em;
+  --track-meta: 0.08em;
+
+  /* ── space (8px base) ──────────────────────────────── */
+  --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px;
+  --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px;
+
+  /* ── structure ─────────────────────────────────────── */
+  --rule: 1px solid var(--border);
+  --rule-strong: 1px solid var(--border-strong);
+  --gutter: 64px;          /* 1440 canvas side gutters */
+  --content: 1312px;
+  --nav-h: 56px;
+
+  /* ── motion ────────────────────────────────────────── */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur: 160ms;
+}
+
+/* status chips — semantic, sparse */
+.chip {
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip--ok    { color: var(--ok);   border-color: color-mix(in srgb, var(--ok) 45%, var(--border)); }
+.chip--fail  { color: var(--fail); border-color: color-mix(in srgb, var(--fail) 45%, var(--border)); }
+.chip--warn  { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }

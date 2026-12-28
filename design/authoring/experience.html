@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FINAL — experience · walker.sh · 1440</title>
+<style>
+/* base (shared) */
+:root{--bg:#0E0D0B;--surface:#151310;--surface-2:#1A1814;--border:#2A2722;--border-strong:#3A362E;--ink:#E8E4DC;--muted:#9A9487;--faint:#55524A;--accent:#E0A83C;--accent-dim:#B98A2F;--ok:#7FB069;--fail:#D4574F;--mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Archivo',var(--mono);--serif:'IBM Plex Serif',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+.canvas{width:1440px;margin:0 auto;background:var(--bg)}
+.pathbar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 64px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.pathbar .p a{color:var(--muted);padding:0 6px}
+.pathbar .p a b{color:var(--accent);font-weight:600}
+.pathbar .p a.on{color:var(--ink)}
+.pathbar .p a:hover{color:var(--accent)}
+.pathbar .p .sp{color:var(--faint)}
+.pathbar .meta{color:var(--faint);font-size:12px;letter-spacing:0.08em;text-transform:uppercase}
+.pathbar .meta b{color:var(--accent);font-weight:600}
+.chip{font:600 11px/1 var(--mono);letter-spacing:0.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--border-strong);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--ok);border-color:rgba(127,176,105,.5)}
+.chip.warn{color:var(--accent);border-color:rgba(224,168,60,.45)}
+.foot{padding:28px 64px 40px 64px;font-size:12px;color:var(--faint);display:flex;justify-content:space-between;align-items:baseline}
+.foot .l b{color:var(--muted);font-weight:600}
+.foot .r{display:flex;gap:20px}
+.foot .r a{color:var(--muted)}
+.foot .r a:hover{color:var(--accent)}
+
+/* page: experience */
+.crumb{padding:28px 64px 0 64px;font-size:12px;color:var(--faint)}
+.crumb a{color:var(--muted)}
+.pagehead{padding:36px 64px 32px 64px;border-bottom:1px solid var(--border)}
+.pagehead .title{font-family:var(--disp);font-weight:900;font-size:64px;letter-spacing:-0.03em;line-height:1}
+.pagehead .title .sh{color:var(--accent)}
+.pagehead .sub{font-size:14px;color:var(--muted);margin-top:14px;max-width:640px}
+.roles{padding:0 64px}
+.role{padding:36px 0 30px 0;border-bottom:1px solid var(--border)}
+.role-top{display:flex;align-items:baseline;gap:20px}
+.role-top .rt{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:-0.01em}
+.role-top .org{font-size:14px;color:var(--muted)}
+.role-top .org b{color:var(--accent);font-weight:600}
+.role-top .dates{margin-left:auto;font-size:12px;color:var(--faint);letter-spacing:0.06em}
+.role .scope{font-size:13px;color:var(--faint);margin-top:4px}
+.role ul{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+.role li{list-style:none;font-size:13.5px;color:var(--muted);padding-left:22px;position:relative;line-height:1.55}
+.role li::before{content:"*";position:absolute;left:4px;color:var(--accent)}
+.role li b{color:var(--ink);font-weight:500}
+.blocks{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)}
+.block{padding:32px 64px 36px 64px}
+.block:first-child{border-right:1px solid var(--border)}
+.block .bh{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:18px}
+.brow{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.brow:last-child{border-bottom:none}
+.brow .k{width:120px;flex:none;color:var(--faint);font-size:12px;padding-top:1px}
+.brow .v{color:var(--ink)}
+.brow .v .dim{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <nav class="pathbar">
+    <div class="p">
+      <span class="sp">~</span><a href="#">walker.sh</a><span class="sp">/</span>
+      <a href="#">projects</a><span class="sp">/</span>
+      <a href="#">research</a><span class="sp">/</span>
+      <a class="on" href="#"><b>experience</b></a><span class="sp">/</span>
+      <a href="#">about</a><span class="sp">/</span>
+      <a href="#">now</a>
+    </div>
+    <div class="meta">v1.0.0 · build 2026-12-28</div>
+  </nav>
+
+  <div class="crumb"><a href="#">~</a> / experience</div>
+
+  <header class="pagehead">
+    <h1 class="title">~/experience<span class="sh">…</span></h1>
+    <p class="sub">Where the systems met reality — and which parts are public record.</p>
+  </header>
+
+  <section class="roles">
+    <div class="role">
+      <div class="role-top">
+        <div class="rt">AI &amp; Systems Engineer — Intern</div>
+        <div class="org">Sphere Global · <b>Hyderabad</b></div>
+        <div class="dates">11/2025 — 07/2026</div>
+      </div>
+      <div class="scope">agentic AI · computer vision · backend · CAD (enterprise — no public repos)</div>
+      <ul>
+        <li>Designed an <b>agentic AI workflow</b> (LangChain/LangGraph): runtime-log analysis → root-cause → code-context retrieval → proposed fixes → <b>Jira tickets</b> → PR-ready diffs for review.</li>
+        <li>Built <b>multi-camera vehicle detection, tracking &amp; classification</b> pipelines for real-time industrial yard monitoring.</li>
+        <li>Monocular <b>GPS localization</b> from camera imagery — cutting dependence on extra sensing hardware.</li>
+        <li><b>Calibration, photogrammetry &amp; geometric vision</b> (OpenCV): depth, reconstruction, cross-camera alignment.</li>
+        <li><b>Damage detection &amp; verification</b> deep-learning pipelines — precision first, recall protected.</li>
+        <li><b>FastAPI + PyDeck</b> backends for live monitoring and geospatial analytics.</li>
+        <li>Benchmarked <b>feature-matching &amp; stitching</b> for panoramic reconstruction.</li>
+        <li><b>SolidWorks + Blender</b> camera-placement design for product engineering reviews.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <div class="role-top">
+        <div class="rt">Aerodynamics Lead</div>
+        <div class="org">Team Aviators International · <b>VIT Chennai</b></div>
+        <div class="dates">10/2023 — 10/2024</div>
+      </div>
+      <div class="scope">aerospace &amp; embedded systems · team of 10</div>
+      <ul>
+        <li>Led a <b>10-member engineering team</b> on aerospace and embedded projects.</li>
+        <li>Coordinated design, testing, and documentation across domains.</li>
+        <li>Introduced <b>structured workflows</b> that measurably improved execution.</li>
+        <li>Mentored juniors in <b>simulation, debugging, problem-solving</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="blocks">
+    <div class="block">
+      <div class="bh">Education</div>
+      <div class="brow"><div class="k">DEGREE</div><div class="v">B.Tech — Computer Science (Cyber Physical Systems)</div></div>
+      <div class="brow"><div class="k">SCHOOL</div><div class="v">VIT Chennai · 07/2021 — 07/2025</div></div>
+      <div class="brow"><div class="k">CGPA</div><div class="v">8.63</div></div>
+    </div>
+    <div class="block">
+      <div class="bh">Certifications &amp; recognition</div>
+      <div class="brow"><div class="k">CERT</div><div class="v">Microsoft Azure Administrator Associate</div></div>
+      <div class="brow"><div class="k">CERT</div><div class="v">AWS Certified Cloud Practitioner</div></div>
+      <div class="brow"><div class="k">AWARD</div><div class="v">Best Paper — <span class="dim">"SQL Query Optimizer using RL for Low-Power Devices", CDAC, 2025</span></div></div>
+      <div class="brow"><div class="k">AWARD</div><div class="v">2nd place — GKN Aerospace Drone Development Challenge, 2023</div></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="l"><b>walker.sh(1)</b> · ~/experience(7) · build 2026-12-28</div>
+    <div class="r"><a href="#">github</a><a href="#">linkedin</a><a href="#">email</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  no: string;
+  title: string;
+  cat?: string;
+  href?: string;
+  more?: string;
+}
+
+const { no, title, cat = "PORTFOLIO", href, more = "full index →" } = Astro.props;
+---
+
+<section class="sec">
+  <span class="no"><b>{no}</b> / {cat}</span>
+  <h2 class="t">{title}</h2>
+  {href && <a class="more" href={href}>{more}</a>}
+</section>

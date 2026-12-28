@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import { getExperience } from "../lib/content";
+
+const experience = (await getExperience())!;
+const { roles, education, certifications, awards } = experience.data;
+const title = "~/experience — walker.sh";
+const description = "Where the systems met reality — and which parts are public record.";
+---
+
+<Base title={title} description={description} path="experience">
+  <div class="crumb">
+    <a href="/">~</a> / experience
+  </div>
+  <header class="pagehead">
+    <h1 class="title">
+      ~/experience<span class="sh">…</span>
+    </h1>
+    <p class="sub">Where the systems met reality — and which parts are public record.</p>
+  </header>
+
+  <section class="roles">
+    {roles.map((r) => (
+      <div class="role">
+        <div class="role-top">
+          <h2 class="rt">{r.title}</h2>
+          <span class="org">
+            {r.org} · <b>{r.location}</b>
+          </span>
+          <span class="dates">{r.dates}</span>
+        </div>
+        <div class="scope">{r.scope}</div>
+        <ul>
+          {r.bullets.map((b) => (
+            <li set:html={b.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")}></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <div class="blocks">
+    <div class="block">
+      <div class="bh">Education</div>
+      {education.map((e) => (
+        <>
+          <div class="brow">
+            <div class="k">DEGREE</div>
+            <div>{e.degree}</div>
+          </div>
+          <div class="brow">
+            <div class="k">SCHOOL</div>
+            <div>
+              {e.school} · {e.dates}
+            </div>
+          </div>
+          <div class="brow">
+            <div class="k">DETAIL</div>
+            <div>{e.detail}</div>
+          </div>
+        </>
+      ))}
+    </div>
+    <div class="block">
+      <div class="bh">Certifications &amp; recognition</div>
+      {certifications.map((c) => (
+        <div class="brow">
+          <div class="k">CERT</div>
+          <div>{c}</div>
+        </div>
+      ))}
+      {awards.map((a) => (
+        <div class="brow">
+          <div class="k">AWARD</div>
+          <div>{a}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Base>

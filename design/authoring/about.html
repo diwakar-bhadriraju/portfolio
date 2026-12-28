@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FINAL — about · walker.sh · 1440</title>
+<style>
+/* base (shared) */
+:root{--bg:#0E0D0B;--surface:#151310;--surface-2:#1A1814;--border:#2A2722;--border-strong:#3A362E;--ink:#E8E4DC;--muted:#9A9487;--faint:#55524A;--accent:#E0A83C;--accent-dim:#B98A2F;--ok:#7FB069;--fail:#D4574F;--mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Archivo',var(--mono);--serif:'IBM Plex Serif',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+.canvas{width:1440px;margin:0 auto;background:var(--bg)}
+.pathbar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 64px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.pathbar .p a{color:var(--muted);padding:0 6px}
+.pathbar .p a b{color:var(--accent);font-weight:600}
+.pathbar .p a.on{color:var(--ink)}
+.pathbar .p a:hover{color:var(--accent)}
+.pathbar .p .sp{color:var(--faint)}
+.pathbar .meta{color:var(--faint);font-size:12px;letter-spacing:0.08em;text-transform:uppercase}
+.pathbar .meta b{color:var(--accent);font-weight:600}
+.chip{font:600 11px/1 var(--mono);letter-spacing:0.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--border-strong);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--ok);border-color:rgba(127,176,105,.5)}
+.chip.warn{color:var(--accent);border-color:rgba(224,168,60,.45)}
+.foot{padding:28px 64px 40px 64px;font-size:12px;color:var(--faint);display:flex;justify-content:space-between;align-items:baseline}
+.foot .l b{color:var(--muted);font-weight:600}
+.foot .r{display:flex;gap:20px}
+.foot .r a{color:var(--muted)}
+.foot .r a:hover{color:var(--accent)}
+
+/* page: about */
+.crumb{padding:28px 64px 0 64px;font-size:12px;color:var(--faint)}
+.crumb a{color:var(--muted)}
+/* whoami block */
+.whoami{display:grid;grid-template-columns:340px 1fr;padding:40px 64px 36px 64px;border-bottom:1px solid var(--border)}
+.who-left{border-right:1px solid var(--border);padding-right:48px}
+.hero-id{font:700 12px/1 var(--mono);letter-spacing:0.12em;color:var(--accent);text-transform:uppercase;margin-bottom:20px}
+.title{font-family:var(--disp);font-weight:900;font-size:56px;letter-spacing:-0.03em;line-height:1;margin-bottom:18px}
+.title .sh{color:var(--accent)}
+.out{font-size:13px;color:var(--muted);line-height:2}
+.out .k{color:var(--faint)}
+.out b{color:var(--ink);font-weight:600}
+.who-right{padding-left:56px}
+.para{font-family:var(--serif);font-size:16.5px;line-height:1.8;color:var(--muted);margin-bottom:20px;max-width:680px}
+.para b{color:var(--ink);font-weight:600}
+.para .it{font-style:italic;color:var(--ink)}
+/* principles */
+.prin{padding:36px 64px 40px 64px;border-bottom:1px solid var(--border)}
+.prin .h3{font-family:var(--disp);font-weight:800;font-size:20px;margin-bottom:18px}
+.prin .h3 .ref{color:var(--faint);font-size:13px;font-weight:400;margin-right:10px}
+.prin-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border)}
+.prin-cell{padding:20px 24px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.prin-cell:nth-child(2n){border-right:none}
+.prin-cell:nth-child(n+3){border-bottom:none}
+.prin-cell .pn{font:700 11px/1 var(--mono);letter-spacing:0.1em;color:var(--accent);text-transform:uppercase}
+.prin-cell .pt{font-weight:600;margin:10px 0 6px 0}
+.prin-cell .pd{font-size:12.5px;color:var(--muted);line-height:1.6}
+/* toolchain */
+.tools{padding:36px 64px 40px 64px;border-bottom:1px solid var(--border)}
+.tools .h3{font-family:var(--disp);font-weight:800;font-size:20px;margin-bottom:18px}
+.tool-row{display:flex;gap:24px;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px}
+.tool-row:last-child{border-bottom:none}
+.tool-row .tk{width:200px;flex:none;color:var(--accent);font-weight:600;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;padding-top:1px}
+.tool-row .tv{color:var(--ink)}
+.tool-row .tv .dim{color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <nav class="pathbar">
+    <div class="p">
+      <span class="sp">~</span><a href="#">walker.sh</a><span class="sp">/</span>
+      <a href="#">projects</a><span class="sp">/</span>
+      <a href="#">research</a><span class="sp">/</span>
+      <a href="#">experience</a><span class="sp">/</span>
+      <a class="on" href="#"><b>about</b></a><span class="sp">/</span>
+      <a href="#">now</a>
+    </div>
+    <div class="meta">v1.0.0 · build 2026-12-28</div>
+  </nav>
+
+  <div class="crumb"><a href="#">~</a> / about</div>
+
+  <section class="whoami">
+    <div class="who-left">
+      <div class="hero-id">WHOAMI(1) · <span style="color:var(--faint)">IDENTIFICATION</span></div>
+      <h1 class="title">whoami<span class="sh">(1)</span></h1>
+      <div class="out">
+        <span class="k">name&nbsp;&nbsp;&nbsp;&nbsp;</span>Diwakar "walker" Bhadriraju<br>
+        <span class="k">role&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><b>Independent systems engineer</b><br>
+        <span class="k">base&nbsp;&nbsp;&nbsp;&nbsp;</span>Hyderabad, India<br>
+        <span class="k">domains&nbsp;</span>AI/ML · systems · embedded · simulation<br>
+        <span class="k">habit&nbsp;&nbsp;&nbsp;&nbsp;</span>measure, publish, retract when wrong<br>
+      </div>
+    </div>
+    <div class="who-right">
+      <p class="para">I build systems from the layer beneath the abstraction: boot sectors, spiking networks, spectral dycores, firmware patches, CSI signal chains. I distrust any claim that did not survive a measurement — <b>including my own</b>, which is why the repos contain published retractions.</p>
+      <p class="para">My work spans the full stack of a sensing system: <span class="it">physics → firmware → DSP → models → backend → interface</span>. Professionally (Sphere Global) that meant agentic AI workflows and industrial computer vision; independently it means WiFi sensing platforms, an Earth-system model, and a nervous system grown from scratch in Rust that failed — measurably, on record — at two specific walls.</p>
+      <p class="para">I work with <b>AI agents as co-engineers</b> — the commit histories say so, and the site says so. The discipline is the same either way: pre-register, measure, verify, report.</p>
+    </div>
+  </section>
+
+  <section class="prin">
+    <div class="h3"><span class="ref">§1</span>HOW I WORK</div>
+    <div class="prin-grid">
+      <div class="prin-cell"><div class="pn">01</div><div class="pt">Measurement over opinion</div><div class="pd">Every claim in a project carries its evidence next to it — tests, benchmarks, or a wall. If neither exists, it is marked claimed, not measured.</div></div>
+      <div class="prin-cell"><div class="pn">02</div><div class="pt">The layer beneath</div><div class="pd">Understand and rebuild the abstraction instead of praying to it: own dycores, own inference, own boot sectors where the problem demands.</div></div>
+      <div class="prin-cell"><div class="pn">03</div><div class="pt">Failures are data</div><div class="pd">Falsified hypotheses and retracted claims are first-class artifacts, filed with the same care as successes. The record is the point.</div></div>
+      <div class="prin-cell"><div class="pn">04</div><div class="pt">End-to-end ownership</div><div class="pd">Sensing, simulation and learning systems are built hardware-to-interface — so the integration bugs are mine to find, and fix.</div></div>
+    </div>
+  </section>
+
+  <section class="tools">
+    <div class="h3"><span class="ref">§2</span>TOOLCHAIN</div>
+    <div class="tool-row"><div class="tk">languages</div><div class="tv">Python · Rust · C · C++ · Assembly (x86) · Java · Kotlin · Julia · TypeScript</div></div>
+    <div class="tool-row"><div class="tk">ai / ml</div><div class="tv">PyTorch · TensorFlow · llama.cpp · whisper.cpp · LangChain/LangGraph · RAG · SNN · model eval <span class="dim">— the repos above</span></div></div>
+    <div class="tool-row"><div class="tk">systems</div><div class="tv">Linux · ESP-IDF · QEMU · GDB · Docker · systemd · KiCad (<span class="dim">agent-driven PCB design</span>)</div></div>
+    <div class="tool-row"><div class="tk">backend</div><div class="tv">FastAPI · PostgreSQL · WebSockets · MCP servers · event-sourced stores</div></div>
+    <div class="tool-row"><div class="tk">cloud</div><div class="tv">Azure (certified admin) · AWS (certified practitioner)</div></div>
+  </section>
+
+  <footer class="foot">
+    <div class="l"><b>walker.sh(1)</b> · whoami(1) · build 2026-12-28</div>
+    <div class="r"><a href="#">github</a><a href="#">linkedin</a><a href="#">email</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

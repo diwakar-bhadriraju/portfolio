@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "handle": {
+      "type": "string"
+    },
+    "legal": {
+      "type": "string"
+    },
+    "site": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+    },
+    "occupation": {
+      "type": "string"
+    },
+    "statement": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "string"
+    },
+    "man": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "chips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "kind": {
+            "default": "neutral",
+            "type": "string",
+            "enum": [
+              "ok",
+              "warn",
+              "fail",
+              "neutral"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    "links": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "about": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "principles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "string"
+          },
+          "t": {
+            "type": "string"
+          },
+          "d": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "n",
+          "t",
+          "d"
+        ]
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "contact": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "handle"
+        ]
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "handle",
+    "legal",
+    "site",
+    "location",
+    "email",
+    "occupation",
+    "statement",
+    "headline",
+    "chips",
+    "links",
+    "contact"
+  ]
+}

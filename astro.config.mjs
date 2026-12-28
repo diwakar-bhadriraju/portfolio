@@ -1,0 +1,12 @@
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+
+// walker.sh — configurable domain (diwakar.sh for local/dev), never hardcoded.
+const site = process.env.SITE_URL ?? "https://walker.sh";
+
+export default defineConfig({
+  site,
+  output: "static",
+  integrations: [sitemap()],
+  build: { inlineStylesheets: "auto" },
+});

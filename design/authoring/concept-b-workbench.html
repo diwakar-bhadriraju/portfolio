@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CONCEPT B — workbench · walker.sh home · 1440</title>
+<style>
+/* ===== walker.sh design — CONCEPT B "workbench": systems instrument =====
+   Split-pane instrument panels, LED status, metric columns, schematic
+   double rules, telemetry labels. Denser rhythm than man(1). */
+:root{
+  --bg:#0E0D0B; --surface:#14120F; --surface-2:#1A1713;
+  --border:#2B2721; --border-strong:#3D382E;
+  --ink:#E8E4DC; --muted:#8C877B; --faint:#56514A;
+  --accent:#E0A83C; --accent-dim:#B98A2F; --ok:#7FB069; --fail:#D4574F;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --disp:'Archivo',var(--mono);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.canvas{width:1440px;margin:0 auto;background:var(--bg)}
+
+/* ── header panel ────────────────────────── */
+.hdr{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 48px;border-bottom:4px double var(--border-strong);border-top:1px solid var(--border)}
+.hdr .brand{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-0.02em}
+.hdr .brand b{color:var(--accent)}
+.hdr .nav{display:flex;gap:2px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase}
+.hdr .nav a{color:var(--muted);text-decoration:none;padding:8px 14px;border:1px solid transparent}
+.hdr .nav a.on{color:var(--accent);border-color:var(--border-strong);background:var(--surface)}
+.hdr .tele{font-size:11px;color:var(--faint);letter-spacing:0.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.led{width:8px;height:8px;border-radius:50%;display:inline-block}
+.led--ok{background:var(--ok)}
+.led--warn{background:var(--accent)}
+.led--fail{background:var(--fail)}
+
+/* ── hero split ──────────────────────────── */
+.hero{display:grid;grid-template-columns:7fr 5fr;border-bottom:4px double var(--border-strong)}
+.hleft{padding:72px 56px 64px 64px;border-right:1px solid var(--border)}
+.klabel{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.klabel::before{content:"";width:24px;height:1px;background:var(--accent-dim)}
+.masthead{font-family:var(--disp);font-weight:900;font-size:104px;line-height:0.98;letter-spacing:-0.04em;margin-bottom:28px}
+.masthead .sh{color:var(--accent)}
+.lede{font-size:16px;color:var(--muted);max-width:520px;margin-bottom:36px}
+.lede b{color:var(--ink);font-weight:500}
+.hero-metrics{display:flex;gap:0;border:1px solid var(--border);max-width:560px}
+.metric{flex:1;padding:14px 16px;border-right:1px solid var(--border)}
+.metric:last-child{border-right:none}
+.metric .v{font-family:var(--disp);font-weight:700;font-size:26px;color:var(--ink);line-height:1.1}
+.metric .v b{color:var(--accent);font-weight:700}
+.metric .k{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+
+/* ── signal-path panel ───────────────────── */
+.hright{padding:72px 64px 64px 56px;background:var(--surface)}
+.panel-title{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--faint);margin-bottom:20px}
+.signal{display:flex;flex-direction:column;gap:0;border:1px solid var(--border-strong);background:var(--bg)}
+.sig-row{display:flex;align-items:center;gap:0;padding:0;border-bottom:1px solid var(--border)}
+.sig-row:last-child{border-bottom:none}
+.sig-name{width:150px;flex:none;padding:16px 18px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--border)}
+.sig-name b{display:block;color:var(--ink);font-weight:600;letter-spacing:0;text-transform:none;font-size:13px;margin-top:2px}
+.sig-map{flex:1;padding:16px 18px;font-size:11px;color:var(--faint);letter-spacing:0.04em}
+.sig-map .seg{display:inline-block;padding:3px 8px;border:1px solid var(--border-strong);color:var(--muted);margin-right:6px;font-size:11px}
+.sig-map .seg.on{color:var(--accent);border-color:var(--accent-dim)}
+.sig-map .arr{color:var(--accent-dim);margin:0 4px}
+.sig-meta{flex:none;width:110px;text-align:right;padding:16px 18px;font-size:11px;color:var(--faint)}
+.caption{font-size:11px;color:var(--faint);margin-top:14px;letter-spacing:0.02em}
+.caption b{color:var(--muted);font-weight:600}
+
+/* ── section head ────────────────────────── */
+.sec{display:flex;align-items:center;gap:20px;padding:36px 64px 16px 64px}
+.sec .no{font-size:11px;letter-spacing:0.12em;color:var(--faint);text-transform:uppercase}
+.sec .t{font-family:var(--disp);font-weight:800;font-size:28px;letter-spacing:-0.02em}
+.sec .line{flex:1;height:1px;background:var(--border)}
+.sec .more{font-size:12px;color:var(--muted);text-decoration:none;text-transform:uppercase;letter-spacing:0.08em}
+.sec .more:hover{color:var(--accent)}
+
+/* ── instrument table ────────────────────── */
+.ins{border-top:1px solid var(--border-strong)}
+.ins-head,.ins-row{display:flex;align-items:center;padding:0 64px;gap:20px}
+.ins-head{height:36px;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--border);background:var(--surface)}
+.ins-row{height:60px;border-bottom:1px solid var(--border)}
+.ins-row:hover{background:var(--surface)}
+.c-name{width:190px;flex:none;font-weight:600}
+.c-name .path{color:var(--faint);font-weight:400}
+.c-desc{width:420px;flex:none;color:var(--muted);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.c-m1{width:130px;flex:none;text-align:right;font-size:12px;color:var(--faint)}
+.c-m1 b{color:var(--ink);font-weight:600}
+.c-m2{width:130px;flex:none;text-align:right;font-size:12px;color:var(--faint)}
+.c-m2 b{color:var(--accent);font-weight:600}
+.c-status{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:12px}
+.c-status .lab{color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;font-size:11px}
+.c-status .lab.ok{color:var(--ok)} .c-status .lab.warn{color:var(--accent)} .c-status .lab.fail{color:var(--fail)}
+.ins-head .h1{width:190px;flex:none} .ins-head .h2{width:420px;flex:none}
+.ins-head .h3{width:130px;flex:none;text-align:right} .ins-head .h4{width:130px;flex:none;text-align:right}
+
+/* ── experiment log ──────────────────────── */
+.log{padding:0 64px;border-bottom:4px double var(--border-strong)}
+.log-row{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid var(--border);font-size:13px}
+.log-row:last-child{border-bottom:none}
+.log-row .hyp{width:340px;flex:none;color:var(--muted)}
+.log-row .hyp b{color:var(--ink);font-weight:500}
+.log-row .res{flex:1;color:var(--muted)}
+.log-row .verdict{width:200px;flex:none;display:flex;align-items:center;gap:8px;justify-content:flex-end;font-size:11px;letter-spacing:0.1em;text-transform:uppercase}
+.log-row .verdict.ok{color:var(--ok)} .log-row .verdict.fail{color:var(--fail)}
+
+/* ── now strip ───────────────────────────── */
+.now{display:flex;align-items:center;gap:16px;padding:20px 64px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.now .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.now .items{display:flex;gap:24px}
+.now .items span b{color:var(--ink);font-weight:500}
+.now .go{margin-left:auto;color:var(--accent);text-decoration:none;font-size:12px;letter-spacing:0.1em;text-transform:uppercase}
+
+/* ── footer ──────────────────────────────── */
+.foot{display:flex;justify-content:space-between;padding:24px 64px 36px 64px;font-size:11px;color:var(--faint);letter-spacing:0.06em}
+.foot .r{display:flex;gap:20px}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- header -->
+  <header class="hdr">
+    <div class="brand">walker<b>.sh</b></div>
+    <nav class="nav">
+      <a class="on" href="#">projects</a>
+      <a href="#">research</a>
+      <a href="#">experience</a>
+      <a href="#">about</a>
+      <a href="#">now</a>
+    </nav>
+    <div class="tele"><span class="led led--ok"></span> sys&nbsp;2026-12-28&nbsp;·&nbsp;build&nbsp;1.0.0</div>
+  </header>
+
+  <!-- hero split -->
+  <section class="hero">
+    <div class="hleft">
+      <div class="klabel">Operator — Diwakar "walker" Bhadriraju</div>
+      <h1 class="masthead">walker<span class="sh">.sh</span></h1>
+      <p class="lede">Systems engineer. I build <b>sensing</b>, <b>simulation</b> and <b>learning</b> systems from the physics up — then I <b>measure what I claim</b>, and publish the failures too.</p>
+      <div class="hero-metrics">
+        <div class="metric"><div class="v">17,<b>330</b></div><div class="k">tests passing</div></div>
+        <div class="metric"><div class="v"><b>1,800</b>+</div><div class="k">commits — 2019 → now</div></div>
+        <div class="metric"><div class="v"><b>9</b></div><div class="k">published projects</div></div>
+      </div>
+    </div>
+    <div class="hright">
+      <div class="panel-title">FIG. 01 — signal path, typical build</div>
+      <div class="signal">
+        <div class="sig-row">
+          <div class="sig-name">ACQUIRE<b>sensors</b></div>
+          <div class="sig-map"><span class="seg on">CSI · ESP32</span><span class="arr">→</span><span class="seg">IMU/GPS</span><span class="arr">→</span><span class="seg">radar</span><span class="arr">→</span><span class="seg">lidar</span></div>
+          <div class="sig-meta">$9/node</div>
+        </div>
+        <div class="sig-row">
+          <div class="sig-name">TRANSFORM<b>dsp · ml</b></div>
+          <div class="sig-map"><span class="seg on">Rust</span><span class="arr">→</span><span class="seg on">PyTorch</span><span class="arr">→</span><span class="seg on">Candle</span><span class="arr">→</span><span class="seg">whisper</span></div>
+          <div class="sig-meta">4-bit · 8 KB</div>
+        </div>
+        <div class="sig-row">
+          <div class="sig-name">VERIFY<b>measure</b></div>
+          <div class="sig-map"><span class="seg on">determinism gate</span><span class="arr">→</span><span class="seg on">adversarial eval</span><span class="arr">→</span><span class="seg on">ledger</span></div>
+          <div class="sig-meta">1,898/1,898</div>
+        </div>
+        <div class="sig-row">
+          <div class="sig-name">PUBLISH<b>open source</b></div>
+          <div class="sig-map"><span class="seg on">white papers</span><span class="arr">→</span><span class="seg on">ADRs</span><span class="arr">→</span><span class="seg on">retractions filed</span></div>
+          <div class="sig-meta">MIT/Apache</div>
+        </div>
+      </div>
+      <div class="caption"><b>Measured, not claimed.</b> Every project below carries its own numbers — including the walls.</div>
+    </div>
+  </section>
+
+  <!-- projects instrument -->
+  <div class="sec">
+    <div class="no">01</div>
+    <div class="t">~/projects — live inventory</div>
+    <div class="line"></div>
+    <a class="more" href="#">full index →</a>
+  </div>
+
+  <div class="ins">
+    <div class="ins-head">
+      <div class="h1">NAME</div><div class="h2">PURPOSE</div>
+      <div class="h3">EVIDENCE</div><div class="h4">SCALE</div><div style="flex:1"></div>
+    </div>
+    <div class="ins-row">
+      <div class="c-name"><span class="path">~/</span>ruview/</div>
+      <div class="c-desc">WiFi sensing → presence, vitals, pose. No cameras.</div>
+      <div class="c-m1"><b>3,128</b> tests</div>
+      <div class="c-m2"><b>322</b> ADRs</div>
+      <div class="c-status"><span class="lab ok">active</span><span class="led led--ok"></span></div>
+    </div>
+    <div class="ins-row">
+      <div class="c-name"><span class="path">~/</span>orbis/</div>
+      <div class="c-desc">Earth-system model — own spectral dycore, Julia</div>
+      <div class="c-m1"><b>255</b> commits</div>
+      <div class="c-m2"><b>1e-14</b> ΔE</div>
+      <div class="c-status"><span class="lab ok">active</span><span class="led led--ok"></span></div>
+    </div>
+    <div class="ins-row">
+      <div class="c-name"><span class="path">~/</span>anima/</div>
+      <div class="c-desc">Self-organizing spiking organism that forages</div>
+      <div class="c-m1"><b>209</b> tests</div>
+      <div class="c-m2"><b>2</b> walls</div>
+      <div class="c-status"><span class="lab warn">frozen</span><span class="led led--warn"></span></div>
+    </div>
+    <div class="ins-row">
+      <div class="c-name"><span class="path">~/</span>tgp/</div>
+      <div class="c-desc">Judgment support — evidence-bounded, never recommends</div>
+      <div class="c-m1"><b>1,898/1,898</b></div>
+      <div class="c-m2"><b>30,246</b> claims</div>
+      <div class="c-status"><span class="lab ok">done</span><span class="led led--ok"></span></div>
+    </div>
+    <div class="ins-row">
+      <div class="c-name"><span class="path">~/</span>gate-isekai/</div>
+      <div class="c-desc">Exam-prep RPG — learning is the power system</div>
+      <div class="c-m1"><b>7,107</b> questions</div>
+      <div class="c-m2"><b>3,891</b> concepts</div>
+      <div class="c-status"><span class="lab ok">done</span><span class="led led--ok"></span></div>
+    </div>
+    <div class="ins-row">
+      <div class="c-name"><span class="path">~/</span>aeroforge/</div>
+      <div class="c-desc">6-DOF quadrotor sim — physics → EKF/UKF/NMPC → RL</div>
+      <div class="c-m1"><b>136</b> tests</div>
+      <div class="c-m2"><b>4 cm</b> RMSE</div>
+      <div class="c-status"><span class="lab ok">done</span><span class="led led--ok"></span></div>
+    </div>
+    <div class="ins-row">
+      <div class="c-name"><span class="path">~/</span>cratey/</div>
+      <div class="c-desc">Native AppImage manager — import, integrate, update</div>
+      <div class="c-m1"><b>17</b> commits</div>
+      <div class="c-m2"><b>GTK4</b></div>
+      <div class="c-status"><span class="lab ok">active</span><span class="led led--ok"></span></div>
+    </div>
+    <div class="ins-row">
+      <div class="c-name"><span class="path">~/</span>kiss-os/</div>
+      <div class="c-desc">Operating system from scratch — boot sector, FS</div>
+      <div class="c-m1"><b>512 B</b> MBR</div>
+      <div class="c-m2"><b>asm</b></div>
+      <div class="c-status"><span class="lab fail">seed</span><span class="led led--fail"></span></div>
+    </div>
+  </div>
+
+  <!-- experiment log -->
+  <div class="sec">
+    <div class="no">02</div>
+    <div class="t">Experiment log — recent entries</div>
+    <div class="line"></div>
+    <a class="more" href="#">all entries →</a>
+  </div>
+
+  <div class="log">
+    <div class="log-row">
+      <div class="hyp"><b>metabolic bonus</b> — extra energy for rare behaviour</div>
+      <div class="res">Fitness rose 137.5 → 179.4, but the gain was a +40 scoring artefact, not behaviour.</div>
+      <div class="verdict fail"><span class="led led--fail"></span> withdrawn</div>
+    </div>
+    <div class="log-row">
+      <div class="hyp"><b>basin archive</b> — directed re-entry into dead genomes</div>
+      <div class="res">Deterministic-basin proof holds; reproduction is stable across the ladder.</div>
+      <div class="verdict ok"><span class="led led--ok"></span> kept</div>
+    </div>
+    <div class="log-row">
+      <div class="hyp"><b>EQ-screen toggle</b> — one-byte patch in firmware image</div>
+      <div class="res">Hardware-verified: bass audible, clean, no clipping at −12 dB marker.</div>
+      <div class="verdict ok"><span class="led led--ok"></span> verified</div>
+    </div>
+  </div>
+
+  <!-- now -->
+  <div class="now">
+    <span class="pulse"></span>
+    <div class="items">
+      <span><b>ORBiS</b> — M8 GPU path</span>
+      <span><b>RuView</b> — v3 release</span>
+      <span><b>KISS OS</b> — filesystem</span>
+    </div>
+    <a class="go" href="#">/now →</a>
+  </div>
+
+  <!-- footer -->
+  <footer class="foot">
+    <div>walker.sh(1) — personal engineering site — build 2026-12-28</div>
+    <div class="r"><a href="#">github</a><a href="#">linkedin</a><a href="#">email</a><span>17,330 tests · 0 unverified claims</span></div>
+  </footer>
+
+</div>
+</body>
+</html>

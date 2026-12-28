@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "dir": {
+      "type": "string"
+    },
+    "section": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "sensing",
+        "simulation",
+        "learning",
+        "systems"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "frozen",
+        "done",
+        "seed"
+      ]
+    },
+    "chip": {
+      "default": "neutral",
+      "type": "string",
+      "enum": [
+        "ok",
+        "warn",
+        "fail",
+        "neutral"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string"
+    },
+    "scale": {
+      "type": "string"
+    },
+    "synopsis": {
+      "type": "string"
+    },
+    "stack": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "commitStats": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "docs": {
+          "type": "string"
+        }
+      }
+    },
+    "description": {
+      "type": "string"
+    },
+    "marginalia": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "text"
+        ]
+      }
+    },
+    "architecture": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "layer": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "layer",
+          "text"
+        ]
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string"
+          },
+          "src": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "q",
+          "a",
+          "src"
+        ]
+      }
+    },
+    "statusText": {
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "slug",
+    "name",
+    "dir",
+    "section",
+    "domain",
+    "status",
+    "title",
+    "tagline",
+    "purpose",
+    "evidence",
+    "scale",
+    "synopsis",
+    "stack",
+    "license",
+    "commitStats",
+    "order",
+    "links",
+    "description",
+    "marginalia",
+    "architecture",
+    "measurements",
+    "statusText"
+  ]
+}

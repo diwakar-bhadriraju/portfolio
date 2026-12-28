@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CONCEPT A — man(1) · walker.sh home · 1440</title>
+<style>
+/* ===== walker.sh design — CONCEPT A "man(1)": Unix editorial =====
+   Grammar of a typeset man page: NAME/SYNOPSIS headers, hairline rules,
+   monospace metadata, path navigation, one dominant grotesque display. */
+:root{
+  --bg:#0E0D0B; --surface:#151310; --surface-2:#1A1814;
+  --border:#2A2722; --border-strong:#3A362E;
+  --ink:#E8E4DC; --muted:#8C877B; --faint:#55524A;
+  --accent:#E0A83C; --accent-dim:#B98A2F; --ok:#7FB069; --fail:#D4574F;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --disp:'Archivo',var(--mono);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.canvas{width:1440px;margin:0 auto;background:var(--bg)}
+
+/* ── path bar ─────────────────────────────── */
+.pathbar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 64px;border-bottom:var(--rule);font-size:13px;color:var(--muted)}
+.pathbar .p{display:flex;gap:0}
+.pathbar .p span{color:var(--faint)}
+.pathbar .p a{color:var(--ink);text-decoration:none;padding:0 6px}
+.pathbar .p a b{color:var(--accent);font-weight:600}
+.pathbar .p a:hover{background:var(--surface-2)}
+.pathbar .meta{color:var(--faint);font-size:12px;letter-spacing:0.08em;text-transform:uppercase}
+.pathbar .meta b{color:var(--accent);font-weight:600}
+
+/* ── hero ─────────────────────────────────── */
+.hero{display:flex;padding:88px 64px 64px 64px;border-bottom:var(--rule)}
+.hero-main{width:760px;padding-right:40px}
+.hero-id{font:700 13px/1 var(--mono);letter-spacing:0.12em;color:var(--accent);text-transform:uppercase;margin-bottom:28px}
+.hero-id .dim{color:var(--faint)}
+.masthead{font-family:var(--disp);font-weight:900;font-size:132px;line-height:0.95;letter-spacing:-0.04em;color:var(--ink);margin-bottom:36px}
+.masthead .sh{color:var(--accent)}
+.lede{font-size:19px;line-height:1.55;color:var(--muted);max-width:560px;margin-bottom:40px}
+.lede b{color:var(--ink);font-weight:500}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font:600 11px/1 var(--mono);letter-spacing:0.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--border-strong);color:var(--muted)}
+.chip.ok{color:var(--ok);border-color:rgba(127,176,105,.5)}
+.chip.warn{color:var(--accent);border-color:rgba(224,168,60,.45)}
+.chip.fail{color:var(--fail);border-color:rgba(212,87,79,.5)}
+
+/* man-page statement block */
+.man{width:760px;padding:24px 64px 16px 64px;border-bottom:var(--rule)}
+.man .row{display:flex;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.man .row:last-child{border-bottom:none}
+.man .key{width:160px;flex:none;color:var(--accent);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;font-size:12px;padding-top:2px}
+.man .val{color:var(--ink)}
+.man .val .dim{color:var(--faint)}
+.man .val i{color:var(--muted);font-style:italic}
+
+/* ── section header ───────────────────────── */
+.sec{display:flex;align-items:baseline;justify-content:space-between;padding:44px 64px 20px 64px;border-bottom:var(--rule)}
+.sec .no{font:700 12px/1 var(--mono);letter-spacing:0.14em;color:var(--faint);text-transform:uppercase}
+.sec .no b{color:var(--accent);font-weight:700}
+.sec .t{font-family:var(--disp);font-weight:800;font-size:34px;letter-spacing:-0.02em;color:var(--ink)}
+.sec .more{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border-strong)}
+.sec .more:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ── project tree/table ───────────────────── */
+.tree{border-bottom:var(--rule)}
+.tree-head, .tree-row{display:flex;align-items:center;padding:0 64px;gap:24px;font-size:13px}
+.tree-head{height:40px;color:var(--faint);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;border-bottom:var(--rule);background:var(--surface)}
+.tree-row{height:64px;border-bottom:var(--rule)}
+.tree-row:hover{background:var(--surface)}
+.tree-row .name{width:240px;flex:none;font-weight:600;color:var(--ink)}
+.tree-row .name .path{color:var(--faint);font-weight:400}
+.tree-row .name .path b{color:var(--accent);font-weight:600}
+.tree-row .desc{width:440px;flex:none;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tree-row .tags{flex:1;display:flex;gap:8px;justify-content:flex-end}
+.tree-row .go{width:24px;flex:none;color:var(--faint);text-align:right;font-weight:700}
+.tree-row:hover .go{color:var(--accent)}
+.tree-head .h-name{width:240px;flex:none}
+.tree-head .h-desc{width:440px;flex:none}
+
+/* ── research strip ───────────────────────── */
+.res{padding:0 64px;border-bottom:var(--rule)}
+.res-row{display:flex;align-items:baseline;gap:24px;padding:18px 0;border-bottom:var(--rule);font-size:14px;text-decoration:none;color:var(--ink)}
+.res-row:last-child{border-bottom:none}
+.res-row .n{width:240px;flex:none;font-weight:600}
+.res-row .d{width:520px;flex:none;color:var(--muted)}
+.res-row .s{margin-left:auto;display:flex;gap:8px}
+.res-row:hover .n{color:var(--accent)}
+
+/* ── now line ─────────────────────────────── */
+.nowbar{display:flex;align-items:center;gap:24px;padding:24px 64px;border-bottom:var(--rule);font-size:13px;color:var(--muted)}
+.nowbar .lbl{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.nowbar .items{display:flex;gap:20px}
+.nowbar .items span b{color:var(--ink);font-weight:500}
+.nowbar .arrow{margin-left:auto;color:var(--faint)}
+.nowbar .arrow b{color:var(--accent)}
+
+/* ── footer ───────────────────────────────── */
+.foot{padding:28px 64px 40px 64px;font-size:12px;color:var(--faint);display:flex;justify-content:space-between;align-items:baseline}
+.foot .l b{color:var(--muted);font-weight:600}
+.foot .r a{color:var(--muted);text-decoration:none;margin-left:20px}
+.foot .r a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- path bar -->
+  <nav class="pathbar">
+    <div class="p">
+      <span>~</span><a href="#"><b>walker.sh</b></a><span>/</span>
+      <a href="#">projects</a><span>/</span>
+      <a href="#">research</a><span>/</span>
+      <a href="#">experience</a><span>/</span>
+      <a href="#">about</a><span>/</span>
+      <a href="#">now</a>
+    </div>
+    <div class="meta">v1.0.0 · build 2026-12-28</div>
+  </nav>
+
+  <!-- hero -->
+  <header class="hero">
+    <div class="hero-main">
+      <div class="hero-id">WALKER(1)&nbsp;&nbsp;·&nbsp;&nbsp;<span class="dim">USER COMMANDS</span></div>
+      <h1 class="masthead">walker<span class="sh">.sh</span></h1>
+      <p class="lede">Independent systems engineer. I build <b>sensing</b>, <b>simulation</b> and <b>learning</b> systems from the physics up — and I publish the measurements, including the failures.</p>
+      <div class="hero-chips">
+        <span class="chip ok">measured, not claimed</span>
+        <span class="chip warn">open source</span>
+        <span class="chip">agent-first workflow</span>
+        <span class="chip">Diwakar&nbsp;"walker"&nbsp;Bhadriraju · Hyderabad</span>
+      </div>
+    </div>
+    <div class="man">
+      <div class="row"><div class="key">NAME</div><div class="val">walker.sh — home of an independent systems engineer</div></div>
+      <div class="row"><div class="key">SYNOPSIS</div><div class="val">build <i>from the physics up</i> · measure · publish <span class="dim">— including the walls</span></div></div>
+      <div class="row"><div class="key">FIELDS</div><div class="val">AI/ML · systems · embedded · simulation · cyber&nbsp;security</div></div>
+      <div class="row"><div class="key">SEE ALSO</div><div class="val">github.com/diwakar-bhadriraju · linkedin.com/in/diwakar-bhadriraju</div></div>
+    </div>
+  </header>
+
+  <!-- projects -->
+  <div class="sec">
+    <div class="no"><b>01</b> / PORTFOLIO</div>
+    <div class="t">~/projects</div>
+    <a class="more" href="#">full index →</a>
+  </div>
+
+  <div class="tree">
+    <div class="tree-head">
+      <div class="h-name">NAME</div><div class="h-desc">PURPOSE</div><div class="tags">STATUS · EVIDENCE</div>
+    </div>
+
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>ruview/</div>
+      <div class="desc">WiFi sensing platform — presence, vitals &amp; pose from CSI, no cameras</div>
+      <div class="tags">
+        <span class="chip ok">active</span><span class="chip">322 ADRs · 3,128 tests</span>
+      </div>
+      <div class="go">→</div>
+    </div>
+
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>orbis/</div>
+      <div class="desc">Earth-system model in Julia — own spectral dycore, conservation ≤1e-14</div>
+      <div class="tags">
+        <span class="chip ok">active</span><span class="chip">255 commits · 31 retractions kept</span>
+      </div>
+      <div class="go">→</div>
+    </div>
+
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>anima/</div>
+      <div class="desc">Self-organizing spiking organism that forages — white paper, measured walls</div>
+      <div class="tags">
+        <span class="chip warn">frozen</span><span class="chip">⭐ 1 · paper: 2 walls measured</span>
+      </div>
+      <div class="go">→</div>
+    </div>
+
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>tgp/</div>
+      <div class="desc">Judgment-support system — evidence-bounded, never recommends</div>
+      <div class="tags">
+        <span class="chip ok">done</span><span class="chip">30,246 claims · 1,898/1,898 checks</span>
+      </div>
+      <div class="go">→</div>
+    </div>
+
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>gate-isekai/</div>
+      <div class="desc">Exam-prep RPG — learning is the power system</div>
+      <div class="tags">
+        <span class="chip ok">done</span><span class="chip">7,107 questions · 3,891 concepts</span>
+      </div>
+      <div class="go">→</div>
+    </div>
+
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>aeroforge/</div>
+      <div class="desc">6-DOF quadrotor simulator — physics → sensors → EKF/UKF/NMPC → RL</div>
+      <div class="tags">
+        <span class="chip ok">done</span><span class="chip">136 tests · 4cm RMSE</span>
+      </div>
+      <div class="go">→</div>
+    </div>
+
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>cratey/</div>
+      <div class="desc">Native AppImage manager for Linux — import, integrate, update</div>
+      <div class="tags">
+        <span class="chip ok">active</span><span class="chip">Rust · GTK4 · 17 commits</span>
+      </div>
+      <div class="go">→</div>
+    </div>
+
+    <div class="tree-row">
+      <div class="name"><span class="path">~/</span>kiss-os/</div>
+      <div class="desc">Operating system from scratch — 512-byte boot sector, minimal FS</div>
+      <div class="tags">
+        <span class="chip fail">seed</span><span class="chip">x86 asm · QEMU</span>
+      </div>
+      <div class="go">→</div>
+    </div>
+  </div>
+
+  <!-- research -->
+  <div class="sec">
+    <div class="no"><b>02</b> / RESEARCH</div>
+    <div class="t">Experiments &amp; investigations</div>
+    <a class="more" href="#">all experiments →</a>
+  </div>
+
+  <div class="res">
+    <a class="res-row" href="#">
+      <div class="n">skynet/</div>
+      <div class="d">ANIMA evolution campaign — dead-genome credit, basin archives, falsified hypotheses</div>
+      <div class="s"><span class="chip">pre-registered</span><span class="chip fail">2 hypotheses falsified</span></div>
+    </a>
+    <a class="res-row" href="#">
+      <div class="n">echo-mini-re/</div>
+      <div class="d">Firmware reverse engineering — DSP bass mod, hardware-verified on device</div>
+      <div class="s"><span class="chip">thumbv7m · Unicorn</span><span class="chip ok">verified on hw</span></div>
+    </a>
+    <a class="res-row" href="#">
+      <div class="n">papers/</div>
+      <div class="d">anima white paper · ORBiS living record — retractions as evidence</div>
+      <div class="s"><span class="chip">2 documents</span></div>
+    </a>
+  </div>
+
+  <!-- now -->
+  <div class="nowbar">
+    <div class="lbl">now</div>
+    <div class="items">
+      <span><b>ORBiS</b> — milestone M8, GPU path</span>
+      <span><b>RuView</b> — v3 release</span>
+      <span><b>KISS OS</b> — filesystem stage</span>
+    </div>
+    <div class="arrow">→ <b>/now</b></div>
+  </div>
+
+  <!-- footer -->
+  <footer class="foot">
+    <div class="l"><b>walker.sh(1)</b> · personal engineering site · build 2026-12-28</div>
+    <div class="r">
+      <a href="#">github</a><a href="#">linkedin</a><a href="#">email</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

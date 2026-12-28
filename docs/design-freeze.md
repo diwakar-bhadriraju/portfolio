@@ -1,0 +1,46 @@
+# DESIGN FREEZE — walker.sh v1 (2026-12-29)
+
+Status: **FROZEN** — frontend implementation may begin. This gate records that every
+pre-implementation condition from the project brief is met.
+
+## Milestone record
+
+- Creative direction selected: **man(1) grammar, instrumented with real numbers** (from 3 rendered
+  concepts: man(1) · workbench · notebook).
+- Independent review: **2 full cycles** completed with an independent model (llava:7b, local;
+  preferred Claude Code unavailable — OAuth expired; note in reviews/README) + OCR/pixel ground
+  truth on every render.
+- Major issues: none open at freeze. All accepted feedback applied (contrast, marginalia size,
+  metric columns).
+- Required screens, all rendered and inspected:
+  1. Home — desktop (`exports/home-v2-desktop.png`)
+  2. Home — mobile (`exports/home-v2-mobile.png`)
+  3. Projects listing (`projects-index.png`)
+  4. Individual project page (`project-ruview.png` — the specimen all 8 share)
+  5. Experience (`experience.png`)
+  6. About (`about.png`)
+  7. Research & experiments (`research.png`)
+  8. Notes → replaced by `/now` (no writing inventory exists — verified in research/)
+  9. Contact (`contact.png`)
+  10. Navigation (path bar — every render)
+  11. Hover/focus states (specified in design-system/README §6)
+  12. WebMCP catalogue page (`webmcp.png`) — first-class capability surface
+- Design system + tokens: `design/design-system/README.md`, `tokens.css`.
+- Native sources preserved: `design/source/*.fig` (10 documents; OpenPencil 0.19.0).
+- Authoring sources preserved: `design/authoring/*.html` (editable design source of truth).
+
+## Implementation contracts (from the freeze)
+
+1. Tokens → `src/styles/tokens.css`, byte-equivalent values.
+2. Pages: `/` `/projects` `/projects/[slug]` `/research` `/experience` `/about` `/now` `/contact` `/webmcp`.
+3. Content lives in `content/` and feeds BOTH pages and WebMCP tools.
+4. WebMCP: register exactly the 16 tools documented on `/webmcp` (SecureContext-only,
+   graceful degradation, no fake endpoints).
+5. All project numbers from `research/project-inventory.md` — measured, not invented.
+6. Typefaces self-hosted (Archivo · IBM Plex Mono · IBM Plex Serif).
+
+## Risks carried into implementation
+
+- Browser WebMCP support is nascent — feature-detect, never assume.
+- `RuView` numbers come from the public repo; auto-sync not in v1 (documented source links).
+- Domain (walker.sh vs diwakar.sh) remains configurable — single env var.

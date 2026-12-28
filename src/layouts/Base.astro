@@ -1,0 +1,90 @@
+---
+import "../styles/base.css";
+import "@fontsource-variable/archivo";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
+import "@fontsource/ibm-plex-mono/700.css";
+import "@fontsource/ibm-plex-serif/400.css";
+import "@fontsource/ibm-plex-serif/600.css";
+import "@fontsource/ibm-plex-serif/400-italic.css";
+import { getProfile } from "../lib/content";
+import { TOOL_COUNT } from "../lib/tools";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string; // current section: "" | "projects" | "research" | ...
+  canonical?: string;
+  ogImage?: string;
+}
+
+const { title, description, path = "", canonical = Astro.url.pathname, ogImage = "/og.png" } =
+  Astro.props;
+const profile = (await getProfile())!;
+
+const nav = [
+  { slug: "projects", label: "projects" },
+  { slug: "research", label: "research" },
+  { slug: "experience", label: "experience" },
+  { slug: "about", label: "about" },
+  { slug: "now", label: "now" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(canonical, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.data.site} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(canonical, Astro.site)} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0e0d0b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">skip to content</a>
+    <nav class="pathbar" aria-label="sections">
+      <div class="p">
+        <span class="sp">~</span>
+        <a href="/"><b>{profile.data.handle}.sh</b></a><span class="sp">/</span>
+        {nav.map((n) => (
+          <>
+            <a href={`/${n.slug}/`} class:list={{ on: path === n.slug }}>{n.label}</a>
+            <span class="sp">/</span>
+          </>
+        ))}
+        <a href="/contact/" class:list={{ on: path === "contact" }}>contact</a>
+      </div>
+      <div class="meta" aria-hidden="true">v1.0.0 · build 2026-12-29</div>
+    </nav>
+    <div class="container">
+      <main id="main">
+        <slot />
+      </main>
+      <footer class="foot">
+        <div class="l">
+          <b>{profile.data.handle}.sh(1)</b> · personal engineering site · build 2026-12-29 ·{" "}
+          <span class="chip" style="padding:3px 7px;font-size:10px">webmcp · {TOOL_COUNT} tools registered</span>
+        </div>
+        <div class="r">
+          <a href={profile.data.links.github}>github</a>
+          <a href={profile.data.links.linkedin}>linkedin</a>
+          <a href={`mailto:${profile.data.email}`}>email</a>
+        </div>
+      </footer>
+    </div>
+    <script>
+      import "../scripts/webmcp";
+    </script>
+  </body>
+</html>

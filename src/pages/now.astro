@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import { getNow } from "../lib/content";
+
+const now = (await getNow())!;
+const title = "~/now — walker.sh";
+const description = "What I am building right now. Changes when the work does — nothing here is aspirational.";
+const STATUS: Record<string, string> = { active: "ok", seed: "warn" };
+---
+
+<Base title={title} description={description} path="now">
+  <div class="crumb">
+    <a href="/">~</a> / now
+  </div>
+  <header class="pagehead">
+    <h1 class="title">
+      ~/now<span class="sh">…</span>
+    </h1>
+    <p class="sub">
+      What I am building right now. Changes when the work does — <b>nothing here is aspirational</b>.
+    </p>
+  </header>
+
+  <section class="now-items">
+    {now.data.items.map((item) => (
+      <div class="ni">
+        <div class="nm">
+          <span class="path">~/</span>
+          {item.name}
+        </div>
+        <div class="nd">
+          <span set:html={item.what.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")}></span>
+          <span class="block">next: {item.next}</span>
+        </div>
+        <div class="ns">
+          <span class:list={["chip", STATUS[item.status]]}>{item.status}</span>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <div class="updated">
+    Last updated <b>{now.data.updated}</b>. The honest version of this page:{" "}
+    <a href="https://github.com/diwakar-bhadriraju" style="color:var(--muted);border-bottom:1px solid var(--border-strong);padding-bottom:1px">
+      git log of content/now/
+    </a>
+    .
+  </div>
+</Base>

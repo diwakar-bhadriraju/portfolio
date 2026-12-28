@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FINAL — now · walker.sh · 1440</title>
+<style>
+/* base (shared) */
+:root{--bg:#0E0D0B;--surface:#151310;--surface-2:#1A1814;--border:#2A2722;--border-strong:#3A362E;--ink:#E8E4DC;--muted:#9A9487;--faint:#55524A;--accent:#E0A83C;--accent-dim:#B98A2F;--ok:#7FB069;--fail:#D4574F;--mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Archivo',var(--mono);--serif:'IBM Plex Serif',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+.canvas{width:1440px;margin:0 auto;background:var(--bg)}
+.pathbar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 64px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.pathbar .p a{color:var(--muted);padding:0 6px}
+.pathbar .p a b{color:var(--accent);font-weight:600}
+.pathbar .p a.on{color:var(--ink)}
+.pathbar .p a:hover{color:var(--accent)}
+.pathbar .p .sp{color:var(--faint)}
+.pathbar .meta{color:var(--faint);font-size:12px;letter-spacing:0.08em;text-transform:uppercase}
+.pathbar .meta b{color:var(--accent);font-weight:600}
+.chip{font:600 11px/1 var(--mono);letter-spacing:0.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--border-strong);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--ok);border-color:rgba(127,176,105,.5)}
+.chip.warn{color:var(--accent);border-color:rgba(224,168,60,.45)}
+.chip.fail{color:var(--fail);border-color:rgba(212,87,79,.5)}
+.foot{padding:28px 64px 40px 64px;font-size:12px;color:var(--faint);display:flex;justify-content:space-between;align-items:baseline}
+.foot .l b{color:var(--muted);font-weight:600}
+.foot .r{display:flex;gap:20px}
+.foot .r a{color:var(--muted)}
+.foot .r a:hover{color:var(--accent)}
+
+/* page: now */
+.crumb{padding:28px 64px 0 64px;font-size:12px;color:var(--faint)}
+.crumb a{color:var(--muted)}
+.pagehead{padding:36px 64px 32px 64px;border-bottom:1px solid var(--border)}
+.pagehead .title{font-family:var(--disp);font-weight:900;font-size:64px;letter-spacing:-0.03em;line-height:1}
+.pagehead .title .sh{color:var(--accent)}
+.pagehead .sub{font-size:14px;color:var(--muted);margin-top:14px;max-width:680px}
+.now-items{padding:0 64px}
+.ni{padding:28px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:220px 1fr 190px;gap:32px}
+.ni .nm{font-family:var(--disp);font-weight:800;font-size:22px}
+.ni .nm .path{color:var(--faint);font-weight:400;font-size:15px}
+.ni .nd{font-size:13.5px;color:var(--muted);line-height:1.7}
+.ni .nd b{color:var(--ink);font-weight:500}
+.ni .nd .block{color:var(--faint);display:block;margin-top:6px}
+.ni .ns{text-align:right}
+.updated{padding:20px 64px 40px 64px;font-size:12px;color:var(--faint)}
+.updated b{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <nav class="pathbar">
+    <div class="p">
+      <span class="sp">~</span><a href="#">walker.sh</a><span class="sp">/</span>
+      <a href="#">projects</a><span class="sp">/</span>
+      <a href="#">research</a><span class="sp">/</span>
+      <a href="#">experience</a><span class="sp">/</span>
+      <a href="#">about</a><span class="sp">/</span>
+      <a class="on" href="#"><b>now</b></a>
+    </div>
+    <div class="meta">v1.0.0 · build 2026-12-28</div>
+  </nav>
+
+  <div class="crumb"><a href="#">~</a> / now</div>
+
+  <header class="pagehead">
+    <h1 class="title">~/now<span class="sh">…</span></h1>
+    <p class="sub">What I am building right now. Changes when the work does — nothing here is aspirational.</p>
+  </header>
+
+  <section class="now-items">
+    <div class="ni">
+      <div class="nm"><span class="path">~/</span>orbis</div>
+      <div class="nd"><b>Closing milestone M8</b> — GPU driver validated (G0–G7 ≤1.3e-11, 12.4× speedup, opt-in). The 100-year pre-industrial control (M7.6) is <b>blocked on an HPC allocation</b> — the gate is not faked to pass.<span class="block">next: 100-yr PI control · El Niño twin · T63 feasibility</span></div>
+      <div class="ns"><span class="chip ok">active</span></div>
+    </div>
+    <div class="ni">
+      <div class="nm"><span class="path">~/</span>ruview</div>
+      <div class="nd"><b>v3 shipping</b> — Home Assistant &amp; Matter bridges, 21 entities/node, mmWave fusion (60 GHz + 24 GHz) for vitals. Catalog claims are self-graded measured/claimed.<span class="block">next: v3.x polish · more benchmark-grade measurements</span></div>
+      <div class="ns"><span class="chip ok">active</span></div>
+    </div>
+    <div class="ni">
+      <div class="nm"><span class="path">~/</span>kiss-os</div>
+      <div class="nd"><b>Filesystem stage</b> — 512-byte boot sector done (QEMU-verified), minimal FS skeleton in progress. The slow, honest way.<span class="block">next: disk I/O · memory map</span></div>
+      <div class="ns"><span class="chip warn">seed</span></div>
+    </div>
+    <div class="ni">
+      <div class="nm"><span class="path">~/</span>walker.sh</div>
+      <div class="nd"><b>This site</b> — v1 with a WebMCP tool surface: browser agents can read the same content you can.<span class="block">next: content updates, WebMCP hardening</span></div>
+      <div class="ns"><span class="chip ok">active</span></div>
+    </div>
+  </section>
+
+  <div class="updated">Last updated <b>2026-12-28</b>. The honest version of this page: <a href="#" style="color:var(--muted)">git log of content/now/</a>.</div>
+
+  <footer class="foot">
+    <div class="l"><b>walker.sh(1)</b> · ~/now(1) · build 2026-12-28</div>
+    <div class="r"><a href="#">github</a><a href="#">linkedin</a><a href="#">email</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

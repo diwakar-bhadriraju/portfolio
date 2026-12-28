@@ -1,0 +1,90 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getProjects, DOMAINS } from "../../lib/content";
+import type { Project } from "../../lib/content";
+
+const projects = await getProjects();
+const count = (domain?: string) => (domain ? projects.filter((p) => p.data.domain === domain).length : projects.length);
+const title = "~/projects — walker.sh";
+const description =
+  "Eight builds, one habit: measure what you claim. Every number comes from the repository — tests, decisions, and the walls.";
+const STATUS: Record<string, string> = { active: "ok", done: "ok", frozen: "warn", seed: "fail" };
+---
+
+<Base title={title} description={description} path="projects">
+  <div class="crumb">
+    <a href="/">~</a> / projects
+  </div>
+  <header class="pagehead">
+    <h1 class="title">
+      ~/projects<span class="sh">…</span>
+    </h1>
+    <p class="sub">
+      Eight builds, one habit: <b>measure what I claim.</b> Every number below comes from the
+      repository — tests, decisions, and the walls.
+    </p>
+  </header>
+
+  <form class="filters" role="group" aria-label="filter projects by domain">
+    <button class="filter on" type="button" data-domain="all" aria-pressed="true">
+      all <span class="cnt">{count()}</span>
+    </button>
+    {DOMAINS.map((d) => (
+      <button class="filter" type="button" data-domain={d} aria-pressed="false">
+        {d} <span class="cnt">{count(d)}</span>
+      </button>
+    ))}
+    <noscript>Filtering needs JavaScript; the full list is shown below.</noscript>
+  </form>
+
+  <div class="tree" id="project-tree">
+    <div class="tree-head" aria-hidden="true">
+      <div class="h1">NAME</div>
+      <div class="h2">PURPOSE</div>
+      <div class="h3">EVIDENCE</div>
+      <div class="h4">SCALE</div>
+      <div style="flex:1"></div>
+    </div>
+    {projects.map((p) => (
+      <a class="tree-row" href={`/projects/${p.data.slug}/`} data-domain={p.data.domain}>
+        <div class="name">
+          <span class="path">~/</span>
+          {p.data.dir}/
+        </div>
+        <div class="desc">{p.data.purpose}</div>
+        <div class="ev">
+          <b>{p.data.evidence.split(" ")[0]}</b> {p.data.evidence.split(" ").slice(1).join(" ")}
+        </div>
+        <div class="sc">
+          <b>{p.data.scale.split(" ")[0]}</b> {p.data.scale.split(" ").slice(1).join(" ")}
+        </div>
+        <div class="st">
+          <span class:list={["chip", STATUS[p.data.status]]}>{p.data.status}</span>
+        </div>
+        <div class="go" aria-hidden="true">→</div>
+      </a>
+    ))}
+  </div>
+
+  <p class="notice">
+    <b>Honesty note.</b> anima is a frozen research artifact — its two measured walls are the
+    main finding. kiss-os is a seed. Both stay, because the record is the point.
+  </p>
+</Base>
+
+<script>
+  const tree = document.getElementById("project-tree");
+  const filters = document.querySelectorAll(".filter");
+  if (tree && filters.length) {
+    for (const button of filters) {
+      button.addEventListener("click", () => {
+        const domain = button.getAttribute("data-domain");
+        for (const f of filters) f.classList.toggle("on", f === button);
+        for (const row of tree.querySelectorAll(".tree-row")) {
+          if (!row.hasAttribute("data-domain")) continue;
+          row.hidden = domain !== "all" && row.getAttribute("data-domain") !== domain;
+        }
+      });
+    }
+  }
+</script>
