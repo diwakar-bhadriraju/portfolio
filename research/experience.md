@@ -4,6 +4,16 @@ Source: resume PDF (Diwakar_Bhadriraju_Resume.pdf, diwakar.sh root). Cross-refer
 
 ## Employment
 
+### SDE 1 — Sdaemon Infotech Pvt. Ltd (Pune, on-site, full-time) · 10/2026 – Present
+*[source: LinkedIn screenshots provided by user 2026-12-29; "5 mos" tenure at capture. NOT on the 2026-12-28 resume — resume predates this role.]*
+
+- Solution Engineering: business requirements → technical architectures → tailored solutions.
+- AI & Agentic Systems: LLM-powered applications, agentic workflows, tool orchestration, intelligent automation.
+- Systems Integration: third-party platforms/APIs/services — explicitly including **MCP-based integrations** (nice tie-in with walker.sh's WebMCP surface).
+- Platform Engineering: e-commerce ecosystems, primarily Shopify and WooCommerce.
+- Deployment & Infrastructure: app infra, DevOps workflows, deployment, production troubleshooting.
+- End-to-End Ownership: requirements → architecture → implementation → integration → deployment → iteration.
+
 ### AI & Systems Engineer Intern — Sphere Global (Hyderabad) · 11/2025 – 07/2026
 *[per resume; internship ongoing/finished per resume timeline — resume claims through 07/2026; treat end date as resume-stated]*
 
@@ -48,6 +58,7 @@ Source: resume PDF (Diwakar_Bhadriraju_Resume.pdf, diwakar.sh root). Cross-refer
 
 ## Tone guidance for /experience
 
-- Lead with Sphere (real enterprise work), then Aviators (leadership), then education.
+- Lead with Sdaemon (current, live role), then Sphere (enterprise work), then Aviators (leadership), then education.
 - Certifications/awards: fine to list once resume-stated; do not over-engineer them.
 - Do not claim the CDAC paper or GKN award as repository evidence — they are resume claims.
+- Sdaemon is forward-deployed/AI-integration work: frame as shipping, not research — matches the site's measured-vs-claimed voice.

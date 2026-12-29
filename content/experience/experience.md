@@ -1,5 +1,18 @@
 ---
 roles:
+  - title: SDE 1
+    org: Sdaemon Infotech Pvt. Ltd
+    location: Pune City, Maharashtra — on-site
+    dates: Oct 2026 — Present
+    scope: software engineering · forward-deployed development · AI systems · platform integrations
+    bullets:
+      - "Working across software engineering and forward-deployed development — translating business requirements into production-ready software solutions, AI-powered systems, and platform integrations."
+      - "Solution Engineering: translating business requirements into technical architectures and delivering tailored software solutions."
+      - "AI & Agentic Systems: designing and developing LLM-powered applications, agentic workflows, tool orchestration, and intelligent automation."
+      - "Systems Integration: building integrations across third-party platforms, APIs, and services — including MCP-based integrations."
+      - "Platform Engineering: developing solutions for e-commerce ecosystems, primarily Shopify and WooCommerce."
+      - "Deployment & Infrastructure: managing application infrastructure, DevOps workflows, deployment, and production troubleshooting."
+      - "End-to-End Ownership: from requirement analysis and architectural design through implementation, integration, deployment, and iteration."
   - title: AI & Systems Engineer — Intern
     org: Sphere Global
     location: Hyderabad
@@ -39,4 +52,5 @@ awards:
 
 # experience
 
-Verified from the resume (2026-12-28) — see `research/experience.md` for the evidence chain.
+Verified from the resume (2026-12-28) and LinkedIn (screenshots, 2026-12-29) — see
+`research/experience.md` for the evidence chain. Current role: SDE 1, Sdaemon Infotech.
