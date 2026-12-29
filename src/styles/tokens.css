@@ -44,7 +44,7 @@
   --s6: 64px;
 
   /* layout */
-  --maxw: 1160px;
+  --maxw: 1160px; /* frozen design measure; widens on very wide windows (media below) */
   --gutter: 28px;
   --nav-h: 52px;
   --rule: 1px solid var(--border);
@@ -95,4 +95,12 @@
     --spec-b: #6a4fd0;
     --spec-c: #9a3fdd;
   }
+}
+/* Wide-window measure: keep the frozen 1160px at typical sizes, fill big windows
+   so content doesn't float in a narrow middle column with huge gutters. */
+@media (min-width: 1360px) {
+  :root { --maxw: 1280px; }
+}
+@media (min-width: 1680px) {
+  :root { --maxw: 1420px; }
 }
