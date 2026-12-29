@@ -17,8 +17,8 @@ no creative decisions left to the frontend.
 | `--ink` | `#E8E4DC` | primary text (warm paper) |
 | `--muted` | `#9A9487` | secondary text — interactive targets (≥4.5:1 on bg) |
 | `--faint` | `#55524A` | metadata, non-interactive (decorative only) |
-| `--accent` | `#E0A83C` | amber signal: links on hover, `.sh`, section nos, keys |
-| `--accent-dim` | `#B98A2F` | accent borders, underlines |
+| `--accent` | `#8C66FF` | electric indigo-violet (R2): links on hover, `.sh`, section nos, keys — highest-frequency visible light, 
+| `--accent-dim` | `#714FD1` | dimmed accent: borders, secondary highlights |
 | `--ok` | `#7FB069` | MEASURED / active / verified chips |
 | `--fail` | `#D4574F` | WALL / falsified / seed chips |
 

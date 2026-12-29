@@ -39,6 +39,25 @@ pre-implementation condition from the project brief is met.
 5. All project numbers from `research/project-inventory.md` — measured, not invented.
 6. Typefaces self-hosted (Archivo · IBM Plex Mono · IBM Plex Serif).
 
+---
+
+## Revision R2 — 2026-12-29 (user-directed, post-freeze)
+
+**Accent color shift, amber → indigo-violet.** User: "the more the energy the violet it
+becomes… something near indigo, telling that I am a high energy high frequency guy" —
+grounded in the blackbody radiation scale (red → amber → white → blue → violet; violet is
+the highest-frequency visible light).
+
+- `--accent` `#E0A83C` → `#8C66FF` (electric indigo-violet, hue ≈ 255°); `--accent-dim`
+  `#B98A2F` → `#714FD1`. Contrast on `--bg`: 5.2:1 (AA text) — down from 8.3:1, still passing.
+- Touched surfaces (checker + pixel-verified after rebuild): tokens.css, favicon.svg, og.svg,
+  design-system tokens (README + css); status colors (ok/fail) intentionally unchanged —
+  semantic greens/reds stay semantic.
+- The OpenPencil `.fig` sources retain the amber baseline; R2 is a token-level change and the
+  next OpenPencil round should sync the accent in the documents.
+
+---
+
 ## Risks carried into implementation
 
 - Browser WebMCP support is nascent — feature-detect, never assume.

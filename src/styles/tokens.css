@@ -1,4 +1,4 @@
-/* walker.sh tokens — canonical port of design/design-system/tokens.css (frozen 2026-12-29) */
+/* walker.sh tokens — canonical port of design/design-system/tokens.css (frozen 2026-12-29; R2: accent 2026-12-29) */
 :root {
   /* color */
   --bg: #0e0d0b;
@@ -9,8 +9,8 @@
   --ink: #e8e4dc;
   --muted: #9a9487;
   --faint: #55524a;
-  --accent: #e0a83c;
-  --accent-dim: #b98a2f;
+  --accent: #8c66ff; /* R2: electric indigo-violet — the highest-frequency end of visible light (blackbody scale: red→amber→white→blue→violet). 5.2:1 on bg. */
+  --accent-dim: #714fd1;
   --ok: #7fb069;
   --fail: #d4574f;
 

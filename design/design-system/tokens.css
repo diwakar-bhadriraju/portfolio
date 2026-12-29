@@ -12,8 +12,8 @@
   --ink:           #E8E4DC;  /* warm paper */
   --muted:         #8C877B;
   --faint:         #55524A;
-  --accent:        #E0A83C;  /* amber phosphor */
-  --accent-dim:    #B98A2F;
+  --accent:        #8C66FF;  /* R2 electric indigo-violet */
+  --accent-dim:    #714FD1;
   --ok:            #7FB069;  /* MEASURED / verified */
   --fail:          #D4574F;  /* WALL / retracted / excluded */
   --link:          var(--ink);
