@@ -12,7 +12,7 @@ const profile = defineCollection({
     handle: z.string(),
     legal: z.string(),
     site: z.string(),
-    location: z.string(),
+    location: z.string().optional(),
     email: z.string().email(),
     occupation: z.string(),
     statement: z.string(),
@@ -91,7 +91,7 @@ const experience = defineCollection({
       z.object({
         title: z.string(),
         org: z.string(),
-        location: z.string(),
+        location: z.string().optional(),
         dates: z.string(),
         scope: z.string(),
         bullets: z.array(z.string()),

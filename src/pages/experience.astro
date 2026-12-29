@@ -25,7 +25,7 @@ const description = "Where the systems met reality — and which parts are publi
         <div class="role-top">
           <h2 class="rt">{r.title}</h2>
           <span class="org">
-            {r.org} · <b>{r.location}</b>
+            {r.org}{r.location && <> · <b>{r.location}</b></>}
           </span>
           <span class="dates">{r.dates}</span>
         </div>

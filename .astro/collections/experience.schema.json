@@ -32,7 +32,6 @@
         "required": [
           "title",
           "org",
-          "location",
           "dates",
           "scope",
           "bullets"

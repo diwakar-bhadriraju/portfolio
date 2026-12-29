@@ -25,7 +25,7 @@ const ProfilePayload = z.object({
   handle: z.string(),
   legal: z.string(),
   site: z.string(),
-  location: z.string(),
+  location: z.string().optional(),
   occupation: z.string(),
   statement: z.string(),
   email: z.string(),
@@ -70,7 +70,7 @@ const ExperiencePayload = z.object({
     z.object({
       title: z.string(),
       org: z.string(),
-      location: z.string(),
+      location: z.string().optional(),
       dates: z.string(),
       scope: z.string(),
       bullets: z.array(z.string()),

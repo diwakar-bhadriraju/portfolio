@@ -3,7 +3,6 @@ name: Diwakar Bhadriraju
 handle: diwakar
 legal: Diwakar Bhadriraju
 site: diwakar.sh
-location: Hyderabad, India
 email: diwakar_bhadriraju@outlook.com
 occupation: Independent systems engineer
 statement: "Independent systems engineer. I build sensing, simulation and learning systems from the physics up — and I publish the measurements, including the failures."
@@ -20,7 +19,7 @@ chips:
     kind: warn
   - text: agent-first workflow
     kind: neutral
-  - text: Diwakar Bhadriraju · Hyderabad
+  - text: Diwakar Bhadriraju
     kind: neutral
 links:
   github: https://github.com/diwakar-bhadriraju

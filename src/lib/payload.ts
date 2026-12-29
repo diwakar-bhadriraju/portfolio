@@ -32,7 +32,6 @@ export async function buildPayload(): Promise<WebMCPPayload> {
       handle: profile.data.handle,
       legal: profile.data.legal,
       site: profile.data.site,
-      location: profile.data.location,
       occupation: profile.data.occupation,
       statement: profile.data.statement,
       email: profile.data.email,
