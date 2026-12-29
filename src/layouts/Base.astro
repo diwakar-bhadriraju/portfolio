@@ -101,6 +101,7 @@ const nav = [
         var root = document.documentElement;
         var btn = document.getElementById("theme-toggle");
         var mq = matchMedia("(prefers-color-scheme: light)");
+        var meta = document.querySelector('meta[name="theme-color"]');
         var label = function () {
           var cur = root.dataset.theme || (mq.matches ? "light" : "dark");
           return cur === "light" ? "DARK" : "LIGHT";
@@ -109,6 +110,10 @@ const nav = [
           if (btn) {
             btn.textContent = label();
             btn.setAttribute("aria-label", "switch to " + label().toLowerCase() + " theme");
+          }
+          if (meta) {
+            var cur = root.dataset.theme || (mq.matches ? "light" : "dark");
+            meta.setAttribute("content", cur === "light" ? "#f2efe8" : "#0e0d0b");
           }
         };
         if (btn) {
