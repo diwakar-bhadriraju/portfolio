@@ -2,6 +2,7 @@
 roles:
   - title: SDE 1
     org: Sdaemon Infotech Pvt. Ltd
+    location: Pune City, Maharashtra — on-site
     dates: Oct 2026 — Present
     scope: software engineering · forward-deployed development · AI systems · platform integrations
     bullets:
@@ -14,6 +15,7 @@ roles:
       - "End-to-End Ownership: from requirement analysis and architectural design through implementation, integration, deployment, and iteration."
   - title: AI & Systems Engineer — Intern
     org: Sphere Global
+    location: Hyderabad
     dates: 11/2025 — 07/2026
     scope: agentic AI · computer vision · backend · CAD (enterprise — no public repos)
     bullets:
@@ -27,6 +29,7 @@ roles:
       - "SolidWorks + Blender camera-placement design for product engineering reviews."
   - title: Aerodynamics Lead
     org: Team Aviators International
+    location: VIT Chennai
     dates: 10/2023 — 10/2024
     scope: aerospace & embedded systems · team of 10
     bullets:

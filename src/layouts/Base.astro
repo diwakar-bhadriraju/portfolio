@@ -48,6 +48,13 @@ const nav = [
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0e0d0b" />
+    <script is:inline>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -64,7 +71,10 @@ const nav = [
         ))}
         <a href="/contact/" class:list={{ on: path === "contact" }}>contact</a>
       </div>
-      <div class="meta" aria-hidden="true">v1.0.0 · build 2026-12-29</div>
+      <div class="metaside">
+        <button id="theme-toggle" type="button" aria-label="toggle light or dark theme">LIGHT</button>
+        <div class="meta" aria-hidden="true">v1.0.0 · build 2026-12-29</div>
+      </div>
     </nav>
     <div class="container">
       <main id="main">
@@ -85,6 +95,33 @@ const nav = [
     </div>
     <script>
       import "../scripts/webmcp";
+    </script>
+  <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById("theme-toggle");
+        var mq = matchMedia("(prefers-color-scheme: light)");
+        var label = function () {
+          var cur = root.dataset.theme || (mq.matches ? "light" : "dark");
+          return cur === "light" ? "DARK" : "LIGHT";
+        };
+        var sync = function () {
+          if (btn) {
+            btn.textContent = label();
+            btn.setAttribute("aria-label", "switch to " + label().toLowerCase() + " theme");
+          }
+        };
+        if (btn) {
+          btn.addEventListener("click", function () {
+            var next = label() === "LIGHT" ? "light" : "dark";
+            root.dataset.theme = next;
+            try { localStorage.setItem("theme", next); } catch (e) {}
+            sync();
+          });
+        }
+        sync();
+        try { mq.addEventListener("change", sync); } catch (e) {}
+      })();
     </script>
   </body>
 </html>

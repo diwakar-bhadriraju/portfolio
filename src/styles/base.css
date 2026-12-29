@@ -112,6 +112,25 @@ a {
   color: var(--faint);
   flex: none;
 }
+.pathbar .metaside {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pathbar .metaside button {
+  font: 600 var(--fs-11)/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border-strong);
+  padding: 5px 9px;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.pathbar .metaside button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
 .pathbar .meta {
   color: var(--faint);
   font-size: var(--fs-12);
@@ -151,7 +170,7 @@ a {
 /* ── spectrum strip (R3) ─────────────────────── */
 .spectrum {
   height: 3px;
-  background: linear-gradient(90deg, #4f7dff, #8c66ff 55%, #b053ff);
+  background: linear-gradient(90deg, var(--spec-a), var(--spec-b) 55%, var(--spec-c));
   opacity: 0.85;
 }
 
