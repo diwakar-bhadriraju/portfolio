@@ -7,6 +7,12 @@ Evidence methods: local git reflogs/remotes, GitHub public API, README + source 
 | Project | Verdict | Stack | Status | Angle | Value |
 |---|---|---|---|---|---|
 | **RuView** | OWN (user-confirmed; ruvnet/rUv) | Rust (~40 crates), ESP-IDF C, PyO3, TS, WASM | Active/beta | **Flagship** — WiFi→spatial intelligence: CSI from $9 ESP32 nodes; presence/vitals/fall/sleep/pose sensing; 322 ADRs; 3,128 tests; SHA-256 determinism gate; SOTA WiFlow pose 82.7% PCK@20 vs MultiFormer 72.3%; 105-cog edge catalog; HA/Apple/Google/Alexa/Matter bridges | 5 |
+
+> **Superseded 2026-12-29 (R6).** The owner directed RuView's removal from the public
+> catalog: "it was a fork of other project". The local checkout is a shallow 1-commit
+> clone of `ruvnet/RuView`, whose remote history is authored by `rUv`; the earlier
+> ownership assumption is retracted. This row is retained as the historical research
+> record only.
 | **anima** | OWN (public, ⭐1) | Rust (5 crates) | Frozen v0.1.0 | Spiking LIF foraging organism, no hand-designed internals; white paper; **measured walls** (internal-band saturation; fitness ceiling ~137.6) | 5 |
 | **ORBiS** | OWN-local (alias `ORBiS <orbis@orbis.dev>`, 255 commits) | Julia core, Python diag, Rust viz | Active (M8 on roadmap) | Greenfield Earth-system model: own spectral dycore, conservation to 1e-14, 31 retractions in living record, EKP calibration, TCRE 2.419, 14 ADRs; laptop-first | 5 |
 | **TGP** | OWN (64 commits) | Python/FastAPI + SvelteKit | Complete/frozen | Judgment-support system: provenance-preserving, non-directive (never recommends); 30,246 claims / 99 works; adversarial eval 1,898/1,898 checks pass, 320+ tests | 5 |

@@ -29,7 +29,7 @@ const STATUS: Record<string, string> = { active: "ok", done: "ok", frozen: "warn
     <button class="filter on" type="button" data-kind="all" aria-pressed="true">
       all <span class="cnt">{count()}</span>
     </button>
-    {KINDS.map((k) => (
+    {KINDS.filter((k) => count(k) > 0).map((k) => (
       <button class="filter" type="button" data-kind={k} aria-pressed="false">
         {k} <span class="cnt">{count(k)}</span>
       </button>

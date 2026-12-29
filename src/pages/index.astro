@@ -100,7 +100,7 @@ const description = profile.data.statement;
           {r.location ? ` · ${r.location}` : ""}
         </div>
         <div class="ev">
-          <b>{r.dates.split("–")[0].trim()}</b>→{r.dates.split("–")[1]?.trim() ?? "now"}
+          <b>{r.dates.split("—")[0].trim()}</b>→{r.dates.split("—")[1]?.trim() ?? "now"}
         </div>
         <div class="sc">
           <b>{r.scope.split(" ")[0]}</b> {r.scope.split(" ").slice(1).join(" ")}
