@@ -10,6 +10,7 @@ import "@fontsource/ibm-plex-serif/600.css";
 import "@fontsource/ibm-plex-serif/400-italic.css";
 import { getProfile } from "../lib/content";
 import { TOOL_COUNT } from "../lib/tools";
+import { base } from "../lib/base";
 
 interface Props {
   title: string;
@@ -19,7 +20,7 @@ interface Props {
   ogImage?: string;
 }
 
-const { title, description, path = "", canonical = Astro.url.pathname, ogImage = "/og.png" } =
+const { title, description, path = "", canonical = Astro.url.pathname, ogImage = base + "/og.png" } =
   Astro.props;
 const profile = (await getProfile())!;
 
@@ -38,12 +39,12 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(canonical, Astro.site)} />
+    <link rel="canonical" href={new URL(base + canonical, Astro.site)} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.data.site} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={new URL(canonical, Astro.site)} />
+    <meta property="og:url" content={new URL(base + canonical, Astro.site)} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
@@ -55,21 +56,21 @@ const nav = [
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       })();
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={base + "/favicon.svg"} />
   </head>
   <body>
     <a class="skip-link" href="#main">skip to content</a>
     <nav class="pathbar" aria-label="sections">
       <div class="p">
         <span class="sp">~</span>
-        <a href="/"><b>{profile.data.handle}.sh</b></a><span class="sp">/</span>
+        <a href={base + "/"}><b>{profile.data.handle}.sh</b></a><span class="sp">/</span>
         {nav.map((n) => (
           <>
-            <a href={`/${n.slug}/`} class:list={{ on: path === n.slug }}>{n.label}</a>
+            <a href={base + `/${n.slug}/`} class:list={{ on: path === n.slug }}>{n.label}</a>
             <span class="sp">/</span>
           </>
         ))}
-        <a href="/contact/" class:list={{ on: path === "contact" }}>contact</a>
+        <a href={base + "/contact/"} class:list={{ on: path === "contact" }}>contact</a>
       </div>
       <div class="metaside">
         <button id="theme-toggle" type="button" aria-label="toggle light or dark theme">LIGHT</button>
@@ -86,7 +87,7 @@ const nav = [
           <span class="chip" style="padding:3px 7px;font-size:10px">webmcp · {TOOL_COUNT} tools registered</span>
         </div>
         <div class="r">
-          <a href="/research/">research</a>
+          <a href={base + "/research/"}>research</a>
           <a href={profile.data.links.github}>github</a>
           <a href={profile.data.links.linkedin}>linkedin</a>
           <a href={`mailto:${profile.data.email}`}>email</a>

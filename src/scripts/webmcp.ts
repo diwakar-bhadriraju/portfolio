@@ -35,7 +35,7 @@ declare global {
 const manager = window.toolManager;
 if (manager) {
   const ready = (async () => {
-    const raw: unknown = await fetch("/webmcp-content.json").then((r) => {
+    const raw: unknown = await fetch(import.meta.env.BASE_URL + "webmcp-content.json").then((r) => {
       if (!r.ok) throw new Error(`webmcp-content.json: HTTP ${r.status}`);
       return r.json();
     });

@@ -10,18 +10,35 @@ bun install
 SITE_URL=https://diwakar.sh bun run build
 ```
 
-`SITE_URL` drives the canonical/OG URLs and the sitemap index. The default is
-`https://diwakar.sh` — set it to your real domain before publishing. (The repo folder is
-`diwakar.sh`; the brand/domain is configurable precisely because the final domain had not
-been purchased at build time.)
+| Env var | Default | Purpose |
+|---|---|---|
+| `SITE_URL` | `https://diwakar.sh` | Canonical/OG URLs + sitemap. Set to the real deployment URL. |
+| `BASE_PATH` | `/` | Subpath deployments (e.g. `/portfolio/` on GitHub Pages). All internal links, assets and the WebMCP payload fetch are base-aware (`src/lib/base.ts`). Empty/`/` = domain root. |
 
-## Hosts
+## GitHub Pages (CI/CD — the live setup)
+
+`.github/workflows/deploy.yml` builds with Bun and deploys with `actions/deploy-pages`
+on every push to `main` (manual `workflow_dispatch` trigger available).
+
+- **URL:** `https://diwakar-bhadriraju.github.io/portfolio/` (repo `portfolio` on `main`).
+- **Base path:** the workflow sets `BASE_PATH=/portfolio/` (this repo's Pages subpath) and
+  `SITE_URL` to the Pages URL — overridable with repository variables of the same names
+  (Settings → Secrets and variables → Actions), e.g. when a custom domain lands.
+- **Required repo setting (one-time):** Pages must use the workflow source —
+  *Settings → Pages → Build and deployment → Source: GitHub Actions*. The old
+  deployment's setting persists across the history reset, so it should already be wired.
+- **Verification:** after the first run, open the Pages URL: the pathbar brand, footer,
+  project pages and `webmcp-content.json` must all resolve under `/portfolio/`. This was
+  tested locally against a subpath-served build (all links prefixed, payload 200,
+  zero console errors).
+
+## Other hosts
 
 ### Cloudflare Pages / Netlify / Vercel
 
 - Build command: `bun run build`
 - Output directory: `dist`
-- Environment: `SITE_URL=https://<your-domain>`
+- Environment: `SITE_URL=https://<your-domain>` (no `BASE_PATH` at the root)
 - No functions needed; the `webmcp-content.json` endpoint is a static generated file.
 
 ### Nginx (self-host or VPS)
@@ -44,23 +61,18 @@ server {
 ```
 
 `try_files $uri $uri.html $uri/` covers Astro's `page/` + `page.html` emission
-(`/projects/ruview/` → `dist/projects/ruview/index.html`).
-
-### GitHub Pages
-
-`bun run build`, push `dist/` to the Pages branch (or use an action with
-`with: path: dist`). `astro.config.mjs` uses an absolute `site`; a subpath deployment
-would need `base` — not preconfigured.
+(`/projects/orbis/` → `dist/projects/orbis/index.html`).
 
 ## Post-deploy checks
 
-1. `curl -I https://<domain>/` → 200; `/webmcp-content.json` → JSON with 16 tools.
+1. `curl -I https://<domain>/` → 200; `/webmcp-content.json` → JSON with 13 tools.
 2. Sitemap: `https://<domain>/sitemap-index.xml`.
 3. OG image renders (`/og.png`).
 4. WebMCP: open in a WebMCP-capable browser (Chromium with the agent tooling enabled) —
-   `window.toolManager` truthy and 16 tools listed. Browsers without it are unaffected.
+   `window.toolManager` truthy and 13 tools listed. Browsers without it are unaffected.
 
 ## Not deployed yet
 
-No domain has been purchased or any service created — that awaits your authorization
-(see `research/content-gaps.md`).
+The only live deployment until now is the preview server on `localhost:4399`; the
+GitHub Pages workflow will publish the site on the next push once the Pages setting is
+confirmed. Publishing to a custom domain awaits your authorization.

@@ -1,4 +1,5 @@
 ---
+import { base } from "../lib/base";
 import Base from "../layouts/Base.astro";
 import { getProfile } from "../lib/content";
 import { TOOL_COUNT } from "../lib/tools";
@@ -10,7 +11,7 @@ const description = "Fastest path to a reply: email. Fastest path to my code: Gi
 
 <Base title={title} description={description} path="contact">
   <div class="crumb">
-    <a href="/">~</a> / contact
+    <a href={base + "/"}>~</a> / contact
   </div>
   <header class="pagehead">
     <h1 class="title">
@@ -42,7 +43,7 @@ const description = "Fastest path to a reply: email. Fastest path to my code: Gi
       page; agents get the same facts, structured.
     </div>
     <div class="wl">
-      <a href="/webmcp/">/webmcp →</a>
+      <a href={base + "/webmcp/"}>/webmcp →</a>
     </div>
   </div>
 </Base>

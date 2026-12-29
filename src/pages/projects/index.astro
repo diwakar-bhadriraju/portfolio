@@ -1,4 +1,5 @@
 ---
+import { base } from "../../lib/base";
 import Base from "../../layouts/Base.astro";
 import { getProjects, DOMAINS } from "../../lib/content";
 import type { Project } from "../../lib/content";
@@ -13,7 +14,7 @@ const STATUS: Record<string, string> = { active: "ok", done: "ok", frozen: "warn
 
 <Base title={title} description={description} path="projects">
   <div class="crumb">
-    <a href="/">~</a> / projects
+    <a href={base + "/"}>~</a> / projects
   </div>
   <header class="pagehead">
     <h1 class="title">

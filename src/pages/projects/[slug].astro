@@ -1,4 +1,5 @@
 ---
+import { base } from "../../lib/base";
 import Base from "../../layouts/Base.astro";
 import { getProjects, getProject } from "../../lib/content";
 
@@ -20,7 +21,7 @@ const description = p.synopsis.replace(/\s+/g, " ").slice(0, 160);
 
 <Base title={title} description={description} path="projects" canonical={`/projects/${p.slug}/`}>
   <div class="crumb">
-    <a href="/">~</a> / <a href="/projects/">projects</a> / {p.dir} —{" "}
+    <a href={base + "/"}>~</a> / <a href={base + "/projects/"}>projects</a> / {p.dir} —{" "}
     <span style="color:var(--muted)">case study {p.section} of 08</span>
   </div>
 
@@ -119,20 +120,20 @@ const description = p.synopsis.replace(/\s+/g, " ").slice(0, 160);
 
   <nav class="prevnext" aria-label="project navigation">
     {prev ? (
-      <a href={`/projects/${prev.data.slug}/`}>
+      <a href={base + `/projects/${prev.data.slug}/`}>
         ← <span class="dim">{prev.data.dir}</span>
       </a>
     ) : (
-      <a href="/projects/">
+      <a href={base + "/projects/"}>
         ← <span class="dim">~/projects</span>
       </a>
     )}
     {next ? (
-      <a href={`/projects/${next.data.slug}/`}>
+      <a href={base + `/projects/${next.data.slug}/`}>
         next: <b>{next.data.dir}(1)</b> →
       </a>
     ) : (
-      <a href="/projects/">
+      <a href={base + "/projects/"}>
         next: <b>~/projects</b> →
       </a>
     )}

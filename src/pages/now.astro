@@ -1,4 +1,5 @@
 ---
+import { base } from "../lib/base";
 import Base from "../layouts/Base.astro";
 import { getNow } from "../lib/content";
 
@@ -10,7 +11,7 @@ const STATUS: Record<string, string> = { active: "ok", seed: "warn" };
 
 <Base title={title} description={description} path="now">
   <div class="crumb">
-    <a href="/">~</a> / now
+    <a href={base + "/"}>~</a> / now
   </div>
   <header class="pagehead">
     <h1 class="title">

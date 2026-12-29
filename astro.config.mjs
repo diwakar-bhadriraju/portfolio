@@ -6,6 +6,7 @@ const site = process.env.SITE_URL ?? "https://diwakar.sh";
 
 export default defineConfig({
   site,
+  base: process.env.BASE_PATH || "/",
   output: "static",
   integrations: [sitemap()],
   build: { inlineStylesheets: "auto" },

@@ -1,4 +1,5 @@
 ---
+import { base } from "../lib/base";
 import Base from "../layouts/Base.astro";
 import { getResearch } from "../lib/content";
 
@@ -10,7 +11,7 @@ const description =
 
 <Base title={title} description={description} path="research">
   <div class="crumb">
-    <a href="/">~</a> / research
+    <a href={base + "/"}>~</a> / research
   </div>
   <header class="pagehead">
     <h1 class="title">

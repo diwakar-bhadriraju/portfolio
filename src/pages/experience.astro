@@ -1,4 +1,5 @@
 ---
+import { base } from "../lib/base";
 import Base from "../layouts/Base.astro";
 import { getExperience } from "../lib/content";
 
@@ -10,7 +11,7 @@ const description = "Where the systems met reality — and which parts are publi
 
 <Base title={title} description={description} path="experience">
   <div class="crumb">
-    <a href="/">~</a> / experience
+    <a href={base + "/"}>~</a> / experience
   </div>
   <header class="pagehead">
     <h1 class="title">
