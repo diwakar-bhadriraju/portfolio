@@ -37,6 +37,7 @@ const ProjectPayload = z.object({
   dir: z.string(),
   section: z.string(),
   domain: z.enum(["sensing", "simulation", "learning", "systems"]),
+  kind: z.enum(["independent", "research", "experiment", "production"]),
   status: z.enum(["active", "frozen", "done", "seed"]),
   title: z.string(),
   tagline: z.string(),
@@ -95,6 +96,12 @@ export const PayloadSchema = z.object({
     ),
   }),
   experience: ExperiencePayload,
+  activity: z.array(
+    z.object({ date: z.string(), tag: z.enum(["release", "benchmark", "decision", "finding", "experiment", "milestone"]), project: z.string().optional(), text: z.string() })
+  ),
+  notebooks: z.array(
+    z.object({ slug: z.string(), title: z.string(), date: z.string(), project: z.string().optional(), tags: z.array(z.object({ label: z.string(), kind: z.enum(["ok","warn","fail","neutral"]) })), lead: z.string() })
+  ),
   about: z.array(z.string()),
   principles: z.array(z.object({ n: z.string(), t: z.string(), d: z.string() })),
   toolchain: z.record(z.string(), z.string()),

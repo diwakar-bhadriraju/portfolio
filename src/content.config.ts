@@ -35,6 +35,7 @@ const projects = defineCollection({
     dir: z.string(),
     section: z.string(),
     domain: z.enum(["sensing", "simulation", "learning", "systems"]),
+    kind: z.enum(["independent", "research", "experiment", "production"]),
     status: z.enum(["active", "frozen", "done", "seed"]),
     chip: chip.default("neutral"),
     title: z.string(),
@@ -52,6 +53,8 @@ const projects = defineCollection({
     marginalia: z.array(z.object({ ref: z.string(), text: z.string() })),
     architecture: z.array(z.object({ layer: z.string(), text: z.string() })),
     measurements: z.array(z.object({ q: z.string(), a: z.string(), src: z.string() })),
+    decisions: z.array(z.string()).optional(),
+    limitations: z.array(z.string()).optional(),
     statusText: z.string(),
   }),
 });
@@ -65,6 +68,28 @@ const research = defineCollection({
     tags: z.array(z.object({ label: z.string(), kind: chip.default("neutral") })),
     lead: z.string(),
     findings: z.array(z.object({ k: z.string(), v: z.string() })),
+  }),
+});
+
+const activity = defineCollection({
+  loader: glob({ ...markdown, base: "content/activity" }),
+  schema: z.object({
+    date: z.string(), // ISO date, e.g. 2026-12-29 — reverse-chronological on /log
+    tag: z.enum(["release", "benchmark", "decision", "finding", "experiment", "milestone"]),
+    project: z.string().optional(),
+    text: z.string(),
+  }),
+});
+
+const notebooks = defineCollection({
+  loader: glob({ ...markdown, base: "content/notebooks" }),
+  schema: z.object({
+    slug: z.string(),
+    title: z.string(),
+    date: z.string(),
+    project: z.string().optional(),
+    tags: z.array(z.object({ label: z.string(), kind: chip.default("neutral") })),
+    lead: z.string(),
   }),
 });
 
@@ -103,4 +128,4 @@ const experience = defineCollection({
   }),
 });
 
-export const collections = { profile, projects, research, now, experience };
+export const collections = { profile, projects, research, now, experience, activity, notebooks };

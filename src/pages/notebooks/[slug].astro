@@ -1,0 +1,41 @@
+---
+import { base } from "../../lib/base";
+import Base from "../../layouts/Base.astro";
+import { getNotebooks } from "../../lib/content";
+import { render } from "astro:content";
+
+export async function getStaticPaths() {
+  const notebooks = await getNotebooks();
+  return notebooks.map((n) => ({ params: { slug: n.data.slug }, props: { notebook: n } }));
+}
+
+const { notebook } = Astro.props;
+const { Content } = await render(notebook);
+const { data: n } = notebook;
+
+const title = `${n.title} — diwakar.sh`;
+const description = n.lead;
+---
+
+<Base title={title} description={description} path="notebooks" canonical={`/notebooks/${n.slug}/`}>
+  <div class="crumb">
+    <a href={base + "/"}>~</a> / <a href={base + "/notebooks/"}>notebooks</a> / {n.slug}
+  </div>
+  <header class="pagehead">
+    <h1 class="title">
+      {n.slug}<span class="sh">.md</span>
+    </h1>
+    <p class="sub">
+      {n.date}
+      {n.project && (
+        <>
+          {" "}· <a href={base + `/projects/${n.project}/`}>~/projects/{n.project}</a>
+        </>
+      )}
+    </p>
+  </header>
+
+  <article class="nb">
+    <Content />
+  </article>
+</Base>

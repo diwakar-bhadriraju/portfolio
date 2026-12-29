@@ -4,6 +4,7 @@ name: KISS OS
 dir: kiss-os
 section: "08"
 domain: systems
+kind: experiment
 status: seed
 chip: fail
 title: "kiss-os(1)"
@@ -52,6 +53,11 @@ measurements:
   - q: "filesystem"
     a: "skeleton"
     src: "custom-fs (C)"
+decisions:
+  - "512-byte boot sector first: constraints before convenience — a two-stage boot keeps the first sector loadable anywhere."
+limitations:
+  - "QEMU-verified only; no real-hardware boot yet."
+  - "Filesystem stage is a minimal skeleton."
 statusText: "SEED — boot sector boots; filesystem in progress"
 ---
 

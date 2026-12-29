@@ -131,6 +131,41 @@ owner's explicit direction supersedes that.
 
 ---
 
+## Revision R7 — 2026-12-29 (user-directed improvement brief)
+
+**Content, positioning, log, notebooks, WebMCP, responsive hardening.** No redesign:
+every addition reuses frozen components (Sec, tree-row, chip, pagehead) and tokens.
+
+- Content corrections: the stale "Eight builds" copy (projects index) is now an
+  auto-count (`{projects.length}`); /about's empty `base` row removed earlier (R6);
+  hero personal location stays removed per user direction; `of 08` case-study labels
+  → `of {projects.length}`.
+- Positioning: home gains an EXPERIENCE section (Sec 02, compact tree rows) with
+  Sdaemon first; employment stays visually distinct from the project catalog.
+- Projects: `kind` field (independent | research | experiment | production) added to
+  schema, content and WebMCP payload; home tree groups by kind; /projects filters by
+  kind; expandable TECHNICAL DECISIONS / LIMITATIONS &amp; LESSONS sections (native
+  `<details>`) on projects with documented facts only; status chips unchanged.
+- Activity log: `/log` + `content/activity` collection (10 real entries, ISO dates,
+  tags), auto-rendered; WebMCP `list_activity`.
+- Notebooks: `/notebooks` + markdown article layout (tables, code, blockquotes —
+  `.nb` prose) with 2 real notebooks (ORBiS conservation, ANIMA walls) written only
+  from verified facts; project pages auto-link their notebook.
+- WebMCP: 16 → 18 tools (`list_activity`, `list_notebooks`); filter/search support
+  `kind`; /webmcp gains capabilities + error-handling sections; payload carries
+  `activity` + `notebooks`.
+- Responsive: fixed a pre-existing tablet overflow (fixed tree columns
+  220+410+170+170 exceeded sub-1100px containers) and a mobile `.sc` nowrap overflow;
+  verified zero horizontal overflow at 431/768/900/1440.
+- Docs: README/DEPLOYMENT/WEBMCP tool counts → 18; DEPLOYMENT post-deploy checks
+  updated. PWA evaluated and skipped: fully static site, zero runtime deps — a
+  service worker adds offline caching with no real win at this size.
+- OpenPencil note: all additions are frozen-component assemblies; the `.fig` sources
+  do not yet show the experience section, kind groups or the new pages — next OpenPencil
+  round syncs them.
+
+---
+
 ## Revision R1 — 2026-12-29 (user-directed, post-freeze)
 
 Supersedes the home composition only, on explicit user direction ("showcase my projects,

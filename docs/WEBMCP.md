@@ -27,7 +27,7 @@ implements the real API and nothing that pretends to be it.
 
 ## This site's surface
 
-16 read-only tools, one source of truth (`src/lib/tools.ts`), three consumers:
+18 read-only tools, one source of truth (`src/lib/tools.ts`), three consumers:
 
 | Consumer | File |
 |---|---|
@@ -53,15 +53,15 @@ list_papers`.
 - Managed headless Chromium (this test environment): `window.toolManager` is
   **undefined** → the site no-ops with zero errors; everything else works.
 - Registration + execution + validation were verified against a spec-conformant
-  `ToolManager` stub: 16/16 registered, `waitForToolsUntil` completed with no pending
-  errors, all 16 execute paths exercised (incl. error paths).
+  `ToolManager` stub: 18/18 registered, `waitForToolsUntil` completed with no pending
+  errors, all 18 execute paths exercised (incl. error paths).
 - Chromium ships WebMCP behind its agent-tooling path; support is evolving — this site
   feature-detects and never claims universal agent compatibility.
 
 ## Verification record
 
-`browser`-driven tests (this session): routes 200, payload JSON with 16 tools, stub
-registration 16/16, `get_project`/`filter_projects`/`search_projects`/
+`browser`-driven tests (this session): routes 200, payload JSON with 18 tools, stub
+registration 18/18, `get_project`/`filter_projects`/`search_projects`/
 `get_project_architecture`/`get_project_measurements`/`get_now`/`list_papers` correct,
 four rejection paths correct. See the QA transcript in this session's history.
 

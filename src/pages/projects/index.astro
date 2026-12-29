@@ -1,14 +1,13 @@
 ---
 import { base } from "../../lib/base";
 import Base from "../../layouts/Base.astro";
-import { getProjects, DOMAINS } from "../../lib/content";
+import { getProjects, KINDS } from "../../lib/content";
 import type { Project } from "../../lib/content";
 
 const projects = await getProjects();
-const count = (domain?: string) => (domain ? projects.filter((p) => p.data.domain === domain).length : projects.length);
+const count = (kind?: string) => (kind ? projects.filter((p) => p.data.kind === kind).length : projects.length);
 const title = "~/projects — diwakar.sh";
-const description =
-  "Eight builds, one habit: measure what you claim. Every number comes from the repository — tests, decisions, and the walls.";
+const description = `${projects.length} builds, one habit: measure what you claim. Every number comes from the repository — tests, decisions, and the walls.`;
 const STATUS: Record<string, string> = { active: "ok", done: "ok", frozen: "warn", seed: "fail" };
 ---
 
@@ -21,18 +20,18 @@ const STATUS: Record<string, string> = { active: "ok", done: "ok", frozen: "warn
       ~/projects<span class="sh">…</span>
     </h1>
     <p class="sub">
-      Eight builds, one habit: <b>measure what I claim.</b> Every number below comes from the
+      {projects.length} builds, one habit: <b>measure what I claim.</b> Every number below comes from the
       repository — tests, decisions, and the walls.
     </p>
   </header>
 
-  <form class="filters" role="group" aria-label="filter projects by domain">
-    <button class="filter on" type="button" data-domain="all" aria-pressed="true">
+  <form class="filters" role="group" aria-label="filter projects by category">
+    <button class="filter on" type="button" data-kind="all" aria-pressed="true">
       all <span class="cnt">{count()}</span>
     </button>
-    {DOMAINS.map((d) => (
-      <button class="filter" type="button" data-domain={d} aria-pressed="false">
-        {d} <span class="cnt">{count(d)}</span>
+    {KINDS.map((k) => (
+      <button class="filter" type="button" data-kind={k} aria-pressed="false">
+        {k} <span class="cnt">{count(k)}</span>
       </button>
     ))}
     <noscript>Filtering needs JavaScript; the full list is shown below.</noscript>
@@ -47,7 +46,7 @@ const STATUS: Record<string, string> = { active: "ok", done: "ok", frozen: "warn
       <div style="flex:1"></div>
     </div>
     {projects.map((p) => (
-      <a class="tree-row" href={`/projects/${p.data.slug}/`} data-domain={p.data.domain}>
+      <a class="tree-row" href={base + `/projects/${p.data.slug}/`} data-kind={p.data.kind}>
         <div class="name">
           <span class="path">~/</span>
           {p.data.dir}/
@@ -79,11 +78,11 @@ const STATUS: Record<string, string> = { active: "ok", done: "ok", frozen: "warn
   if (tree && filters.length) {
     for (const button of filters) {
       button.addEventListener("click", () => {
-        const domain = button.getAttribute("data-domain");
+        const kind = button.getAttribute("data-kind");
         for (const f of filters) f.classList.toggle("on", f === button);
         for (const row of tree.querySelectorAll(".tree-row")) {
-          if (!row.hasAttribute("data-domain")) continue;
-          row.hidden = domain !== "all" && row.getAttribute("data-domain") !== domain;
+          if (!row.hasAttribute("data-kind")) continue;
+          row.hidden = kind !== "all" && row.getAttribute("data-kind") !== kind;
         }
       });
     }

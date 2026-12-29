@@ -34,9 +34,20 @@ export async function getExperience() {
 }
 
 export const DOMAINS = ["sensing", "simulation", "learning", "systems"] as const;
+export const KINDS = ["independent", "research", "experiment", "production"] as const;
 export const STATUS_CHIP: Record<string, "ok" | "warn" | "fail" | "neutral"> = {
   active: "ok",
   done: "ok",
   frozen: "warn",
   seed: "fail",
 };
+
+export async function getActivity() {
+  const activity = await getCollection("activity");
+  return activity.sort((a, b) => b.data.date.localeCompare(a.data.date));
+}
+
+export async function getNotebooks() {
+  const notebooks = await getCollection("notebooks");
+  return notebooks.sort((a, b) => b.data.date.localeCompare(a.data.date));
+}

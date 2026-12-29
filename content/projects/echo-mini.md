@@ -4,6 +4,7 @@ name: Echo Mini RE
 dir: echo-mini-re
 section: "10"
 domain: systems
+kind: experiment
 status: active
 chip: ok
 title: "echo-mini-re(1)"

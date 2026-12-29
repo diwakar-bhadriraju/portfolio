@@ -4,6 +4,7 @@ name: TimeMachine
 dir: timemachine
 section: "14"
 domain: learning
+kind: experiment
 status: frozen
 chip: warn
 title: "timemachine(1)"

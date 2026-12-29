@@ -4,6 +4,7 @@ name: TGP
 dir: tgp
 section: "04"
 domain: learning
+kind: independent
 status: done
 chip: ok
 title: "tgp(1)"

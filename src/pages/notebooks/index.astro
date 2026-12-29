@@ -1,0 +1,49 @@
+---
+import { base } from "../../lib/base";
+import Base from "../../layouts/Base.astro";
+import { getNotebooks } from "../../lib/content";
+
+const notebooks = await getNotebooks();
+const title = "~/notebooks — architecture write-ups — diwakar.sh";
+const description = "Deep technical write-ups: architecture, trade-offs, measurements and failure analysis.";
+const STATUS: Record<string, string> = { ok: "ok", warn: "warn", fail: "fail", neutral: "neutral" };
+---
+
+<Base title={title} description={description} path="notebooks">
+  <div class="crumb">
+    <a href={base + "/"}>~</a> / notebooks
+  </div>
+  <header class="pagehead">
+    <h1 class="title">
+      ~/notebooks<span class="sh">(1)</span>
+    </h1>
+    <p class="sub">
+      Longer-form engineering write-ups: architecture, trade-offs, measurements and
+      failure analysis. Written when a project has enough documented substance — nobody
+      writes a notebook for a three-commit experiment.
+    </p>
+  </header>
+
+  <div class="tree">
+    {notebooks.map((n) => (
+      <a class="tree-row" href={base + `/notebooks/${n.data.slug}/`}>
+        <div class="name">
+          <span class="path">~/</span>
+          {n.data.slug}/
+        </div>
+        <div class="desc">
+          <b>{n.data.title}</b> — {n.data.lead}
+        </div>
+        <div class="ev">
+          <b>{n.data.date}</b>
+        </div>
+        <div class="st">
+          {n.data.tags.map((t) => (
+            <span class:list={["chip", STATUS[t.kind]]} style="margin-left:4px">{t.label}</span>
+          ))}
+        </div>
+        <div class="go" aria-hidden="true">→</div>
+      </a>
+    ))}
+  </div>
+</Base>

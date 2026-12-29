@@ -34,6 +34,7 @@ content/            ← the single source of truth (profile · projects · resea
   projects/{orbis,anima,tgp,gate-isekai,aeroforge,cratey,kiss-os}.md
   research/{skynet,echo-mini,papers,mom6}.md
   now/now.md   experience/experience.md
+  activity/*.md   notebooks/*.md
 design/             ← OpenPencil design source (native .fig) + exports + review history
   source/  exports/  design-system/  reviews/  authoring/  screenshots/
 research/           ← verified identity + project inventory + content gaps (Phase 1 evidence)
@@ -41,7 +42,7 @@ docs/               ← design-freeze, IA, deployment, webmcp
 src/
   layouts/Base.astro     12 pages · path nav · SEO head · webmcp client
   pages/                 /  /projects/  /projects/[slug]  /research  /experience
-                         /about  /now  /contact  /webmcp  + /webmcp-content.json
+                         /about  /now  /log  /contact  /notebooks  /webmcp  + /webmcp-content.json
   lib/content.ts         collection helpers
   lib/tools.ts           the 16 WebMCP tool definitions (single source)
   lib/payload-schema.ts  shared zod wire contract
@@ -55,7 +56,7 @@ build. No duplicated profile/project data anywhere.
 
 ## WebMCP
 
-- 16 read-only tools: identity (7) · projects (6) · research (3).
+- 18 read-only tools: identity (7) · projects (7) · research (4).
 - Registered client-side via `window.toolManager.registerTool` per
   [webmachinelearning.github.io/webmcp](https://webmachinelearning.github.io/webmcp/).
 - SecureContext-only: works on HTTPS/localhost; feature-detected — browsers without

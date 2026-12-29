@@ -1,0 +1,48 @@
+---
+import { base } from "../lib/base";
+import Base from "../layouts/Base.astro";
+import { getActivity } from "../lib/content";
+
+const activity = await getActivity();
+const title = "~/log — engineering activity — diwakar.sh";
+const description = "Chronological engineering log: releases, benchmarks, decisions, findings and experiments.";
+const TAG_CHIP: Record<string, string> = { release: "ok", benchmark: "ok", decision: "neutral", finding: "warn", experiment: "neutral", milestone: "ok" };
+---
+
+<Base title={title} description={description} path="log">
+  <div class="crumb">
+    <a href={base + "/"}>~</a> / log
+  </div>
+  <header class="pagehead">
+    <h1 class="title">
+      ~/log<span class="sh">(1)</span>
+    </h1>
+    <p class="sub">
+      Chronological engineering log — releases, benchmarks, decisions and findings, in
+      reverse order. Same rule as everywhere: entries name a date and a project, and they
+      do not claim what was not measured.
+    </p>
+  </header>
+
+  <div class="log">
+    {activity.map((a) => (
+      <div class="log-row">
+        <div class="ld">
+          <span class="date">{a.data.date}</span>
+          <span class:list={["chip", TAG_CHIP[a.data.tag]]}>{a.data.tag}</span>
+        </div>
+        <div class="lt">
+          {a.data.project && <b>{a.data.project}</b>}
+          {a.data.project ? " — " : ""}
+          {a.data.text}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <p class="notice">
+    <b>Maintenance.</b> Add a file under <code>content/activity/</code> with
+    <code>date</code>, <code>tag</code>, optional <code>project</code> and <code>text</code>;
+    the page and the WebMCP <code>list_activity</code> tool pick it up automatically.
+  </p>
+</Base>

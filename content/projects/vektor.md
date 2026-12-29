@@ -4,6 +4,7 @@ name: Vektor
 dir: vektor
 section: "11"
 domain: systems
+kind: independent
 status: frozen
 chip: warn
 title: "vektor(1)"

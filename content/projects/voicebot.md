@@ -4,6 +4,7 @@ name: VoiceBot
 dir: voicebot
 section: "12"
 domain: systems
+kind: independent
 status: frozen
 chip: warn
 title: "voicebot(1)"

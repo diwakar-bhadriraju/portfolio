@@ -37,11 +37,21 @@ function summarize(schema: { properties?: Record<string, unknown> }): string {
   </header>
 
   <div class="support">
-    <div class="sk">support</div>
+    <div class="sk">capabilities</div>
     <div class="st">
-      <b>SecureContext only</b> — tools register on localhost and HTTPS deployments. Browsers
-      without WebMCP see this page; the site works normally for everyone. No fake endpoints: if
-      the browser can't run tools, nothing pretends otherwise.
+      An agent can learn, from this page's tools alone: who runs the site and how to
+      contact them (<b>IDENTITY</b>); every project with architecture, measurements and
+      classifications (<b>PROJECTS</b>); the research record and papers (<b>RESEARCH</b>);
+      the chronological engineering log and deep-dive write-ups (<b>ACTIVITY &amp; NOTEBOOKS</b>).
+      All tools are read-only; nothing on this site mutates state.
+    </div>
+  </div>
+  <div class="support">
+    <div class="sk">errors</div>
+    <div class="st">
+      Tools reject invalid calls with actionable messages — a bad slug names the valid
+      choices, a bad status lists the enum. Example:
+      <code>get_project: unknown slug "nope" — choices: aeroforge, anima, cratey, …</code>
     </div>
   </div>
 

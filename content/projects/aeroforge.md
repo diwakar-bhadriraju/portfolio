@@ -4,6 +4,7 @@ name: AeroForge
 dir: aeroforge
 section: "06"
 domain: simulation
+kind: research
 status: done
 chip: ok
 title: "aeroforge(1)"
@@ -73,6 +74,13 @@ measurements:
   - q: "total suite"
     a: "136 passing"
     src: "35 test files"
+decisions:
+  - "The browser renderer never computes motion — it only ever reads simulation telemetry."
+  - "Sensors lie like real sensors: configurable noise, bias and latency — estimation is never tested against perfect data."
+  - "Deterministic, seedable sensors keep every run reproducible."
+limitations:
+  - "~4 cm RMSE on the estimation suite; ~3 cm hold in 5 m/s wind; no outdoor or degraded-sensor validation yet."
+  - "Commit history is shallow (5 commits for 136 tests) — the depth lives in the results/ artifacts."
 statusText: "DONE — v0.3 frozen; v0.5 RL workstream documented in results/"
 ---
 

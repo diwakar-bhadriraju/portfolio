@@ -3,7 +3,7 @@
  *  - /webmcp (catalog page renders from this)
  *  - /webmcp-content.json (payload endpoint)
  *  - src/scripts/webmcp.ts (client registration)
- * Exactly 16 read-only tools. Never add a tool here without adding it
+ * Exactly 18 read-only tools. Never add a tool here without adding it
  * to all three consumers and to the /webmcp page copy.
  */
 
@@ -184,6 +184,25 @@ export const TOOL_DEFS: ToolDef[] = [
     description: "White papers and living records published by the owner.",
     inputSchema: empty(),
     outputSchema: id({ papers: str("array of paper entries") }),
+    annotations: { effectHint: "none", outputTrustHint: "trusted", audienceHint: "user" },
+  },
+  // ── activity & notebooks ──────────────────────────────────
+  {
+    name: "list_activity",
+    category: "PROJECTS",
+    title: "Engineering activity log",
+    description: "Chronological engineering log: releases, benchmarks, decisions, findings and experiments with ISO dates.",
+    inputSchema: empty(),
+    outputSchema: id({ entries: str("array of {date, tag, project?, text}") }),
+    annotations: { effectHint: "none", outputTrustHint: "trusted", audienceHint: "user" },
+  },
+  {
+    name: "list_notebooks",
+    category: "RESEARCH",
+    title: "Architecture notebooks",
+    description: "Deep technical write-ups: architecture, trade-offs, measurements and failure analysis.",
+    inputSchema: empty(),
+    outputSchema: id({ notebooks: str("array of {slug, title, date, project?, tags, lead}") }),
     annotations: { effectHint: "none", outputTrustHint: "trusted", audienceHint: "user" },
   },
 ];

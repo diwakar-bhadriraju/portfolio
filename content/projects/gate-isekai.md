@@ -4,6 +4,7 @@ name: GATE-Isekai
 dir: gate-isekai
 section: "05"
 domain: learning
+kind: independent
 status: done
 chip: ok
 title: "gate-isekai(1)"

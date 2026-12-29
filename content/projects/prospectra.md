@@ -4,6 +4,7 @@ name: Prospectra
 dir: prospectra
 section: "13"
 domain: learning
+kind: independent
 status: frozen
 chip: warn
 title: "prospectra(1)"

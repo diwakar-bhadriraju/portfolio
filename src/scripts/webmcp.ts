@@ -59,6 +59,7 @@ if (manager) {
       slug: p.slug,
       name: p.name,
       domain: p.domain,
+      kind: p.kind,
       status: p.status,
       purpose: p.purpose,
       evidence: p.evidence,
@@ -90,7 +91,7 @@ if (manager) {
         if (typeof input.q !== "string" || !input.q.trim()) fail("search_projects: missing required string \"q\"");
         const q = input.q.toLowerCase();
         const hits = projects.filter((p) =>
-          [p.slug, p.name, p.purpose, p.stack, p.synopsis, p.description, p.domain, p.status]
+          [p.slug, p.name, p.purpose, p.stack, p.synopsis, p.description, p.domain, p.kind, p.status]
             .join(" ")
             .toLowerCase()
             .includes(q)
@@ -99,13 +100,19 @@ if (manager) {
       },
       filter_projects: (input) => {
         const domains = ["sensing", "simulation", "learning", "systems"];
+        const kinds = ["independent", "research", "experiment", "production"];
         const statuses = ["active", "frozen", "done", "seed"];
         if (input.domain !== undefined && typeof input.domain !== "string") fail("filter_projects: domain must be a string");
+        if (input.kind !== undefined && typeof input.kind !== "string") fail("filter_projects: kind must be a string");
         if (input.status !== undefined && typeof input.status !== "string") fail("filter_projects: status must be a string");
         if (input.domain && !domains.includes(input.domain)) fail(`filter_projects: domain must be one of ${domains.join(", ")}`);
+        if (input.kind && !kinds.includes(input.kind)) fail(`filter_projects: kind must be one of ${kinds.join(", ")}`);
         if (input.status && !statuses.includes(input.status)) fail(`filter_projects: status must be one of ${statuses.join(", ")}`);
         const hits = projects.filter(
-          (p) => (!input.domain || p.domain === input.domain) && (!input.status || p.status === input.status)
+          (p) =>
+            (!input.domain || p.domain === input.domain) &&
+            (!input.kind || p.kind === input.kind) &&
+            (!input.status || p.status === input.status)
         );
         return { projects: hits.map(summary) };
       },
@@ -114,6 +121,8 @@ if (manager) {
       list_research: () => ({ research: payload.research }),
       get_research: (input) => ({ research: getResearch(input.slug) }),
       list_papers: () => ({ papers: payload.research.filter((r) => r.slug === "papers") }),
+      list_activity: () => ({ entries: payload.activity }),
+      list_notebooks: () => ({ notebooks: payload.notebooks }),
     };
 
     const registrations = payload.tools.map((tool) =>

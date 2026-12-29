@@ -4,6 +4,7 @@ name: skynet
 dir: skynet
 section: "09"
 domain: learning
+kind: experiment
 status: done
 chip: ok
 title: "skynet(1)"

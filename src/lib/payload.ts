@@ -1,4 +1,4 @@
-import { getProfile, getProjects, getResearch, getNow, getExperience } from "./content";
+import { getProfile, getProjects, getResearch, getNow, getExperience, getActivity, getNotebooks } from "./content";
 import { TOOL_DEFS } from "./tools";
 import { PayloadSchema, type WebMCPPayload } from "./payload-schema";
 
@@ -9,12 +9,14 @@ import { PayloadSchema, type WebMCPPayload } from "./payload-schema";
  * validated against the shared schema at build time.
  */
 export async function buildPayload(): Promise<WebMCPPayload> {
-  const [profile, projects, research, now, experience] = await Promise.all([
+  const [profile, projects, research, now, experience, activity, notebooks] = await Promise.all([
     getProfile(),
     getProjects(),
     getResearch(),
     getNow(),
     getExperience(),
+    getActivity(),
+    getNotebooks(),
   ]);
 
   const raw = {
@@ -43,6 +45,7 @@ export async function buildPayload(): Promise<WebMCPPayload> {
       dir: p.data.dir,
       section: p.data.section,
       domain: p.data.domain,
+      kind: p.data.kind,
       status: p.data.status,
       title: p.data.title,
       tagline: p.data.tagline,
@@ -78,6 +81,20 @@ export async function buildPayload(): Promise<WebMCPPayload> {
       certifications: experience.data.certifications,
       awards: experience.data.awards,
     },
+    activity: activity.map((a) => ({
+      date: a.data.date,
+      tag: a.data.tag,
+      project: a.data.project,
+      text: a.data.text,
+    })),
+    notebooks: notebooks.map((n) => ({
+      slug: n.data.slug,
+      title: n.data.title,
+      date: n.data.date,
+      project: n.data.project,
+      tags: n.data.tags,
+      lead: n.data.lead,
+    })),
     about: profile.data.about ?? [],
     principles: profile.data.principles ?? [],
     toolchain: profile.data.toolchain ?? {},

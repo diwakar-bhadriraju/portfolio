@@ -4,6 +4,7 @@ name: ORBiS
 dir: orbis
 section: "02"
 domain: simulation
+kind: research
 status: active
 chip: ok
 title: "orbis(1)"
@@ -73,6 +74,13 @@ measurements:
   - q: "calibration"
     a: "posterior 4/4 in-band"
     src: "EKP vs observations"
+decisions:
+  - "Own spectral dycore instead of wrapping an existing core — a fixer is a bug report: mass and energy are conserved by construction, never patched in."
+  - "Heavy validated components (MOM6, CICE, GEOS-Chem) are wrapped out-of-process at later milestones, never embedded."
+  - "CMEPS-pattern mediator: central flux computation with conservative TempestRemap weights; per-component fluxes prohibited."
+limitations:
+  - "M7.6 100-year pre-industrial control is blocked on an HPC allocation — the gate is not faked to pass."
+  - "Laptop-class resolution is the operating point; the M8 GPU path (12.4×) exists but is not the default."
 statusText: "ACTIVE — closing M8; M7.6 waits on HPC allocation"
 ---
 

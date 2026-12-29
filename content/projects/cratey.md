@@ -4,6 +4,7 @@ name: Cratey
 dir: cratey
 section: "07"
 domain: systems
+kind: independent
 status: active
 chip: ok
 title: "cratey(1)"

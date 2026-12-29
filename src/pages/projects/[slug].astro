@@ -1,7 +1,7 @@
 ---
 import { base } from "../../lib/base";
 import Base from "../../layouts/Base.astro";
-import { getProjects, getProject } from "../../lib/content";
+import { getProjects, getProject, getNotebooks } from "../../lib/content";
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -14,6 +14,8 @@ const index = projects.findIndex((p) => p.data.slug === project.data.slug);
 const prev = projects[index - 1];
 const next = projects[index + 1];
 const { data: p } = project;
+const notebooks = await getNotebooks();
+const notebook = notebooks.find((n) => n.data.project === p.slug)?.data.slug;
 
 const title = `${p.title} — ${p.tagline}`;
 const description = p.synopsis.replace(/\s+/g, " ").slice(0, 160);
@@ -22,7 +24,7 @@ const description = p.synopsis.replace(/\s+/g, " ").slice(0, 160);
 <Base title={title} description={description} path="projects" canonical={`/projects/${p.slug}/`}>
   <div class="crumb">
     <a href={base + "/"}>~</a> / <a href={base + "/projects/"}>projects</a> / {p.dir} —{" "}
-    <span style="color:var(--muted)">case study {p.section} of 08</span>
+    <span style="color:var(--muted)">case study {p.section} of {projects.length}</span>
   </div>
 
   <header class="man" style="padding:40px 0 20px;border-bottom:var(--rule);display:flex;gap:48px;flex-wrap:wrap">
@@ -63,6 +65,11 @@ const description = p.synopsis.replace(/\s+/g, " ").slice(0, 160);
               {" "}· <a href={p.links.results} class="dim" style="text-decoration:underline;text-underline-offset:3px">results</a>
             </>
           )}
+          {notebook && (
+            <>
+              {" "}· <a href={base + `/notebooks/${notebook}/`} class="dim" style="text-decoration:underline;text-underline-offset:3px">notebook</a>
+            </>
+          )}
         </div>
       </div>
     </div>
@@ -82,6 +89,34 @@ const description = p.synopsis.replace(/\s+/g, " ").slice(0, 160);
           <div class="what">{a.text}</div>
         </div>
       ))}
+      {(p.decisions?.length ?? 0) > 0 && (
+        <details class="xsec">
+          <summary>
+            <span class="h3" style="margin:0">
+              <span class="ref">§1b</span>TECHNICAL DECISIONS
+            </span>
+          </summary>
+          <ul class="xlist">
+            {p.decisions!.map((d) => (
+              <li>{d}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {(p.limitations?.length ?? 0) > 0 && (
+        <details class="xsec">
+          <summary>
+            <span class="h3" style="margin:0">
+              <span class="ref">§1c</span>LIMITATIONS &amp; LESSONS
+            </span>
+          </summary>
+          <ul class="xlist">
+            {p.limitations!.map((l) => (
+              <li>{l}</li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
     <aside class="margin">
       {p.marginalia.map((m) => (

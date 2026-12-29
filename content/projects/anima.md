@@ -4,6 +4,7 @@ name: ANIMA
 dir: anima
 section: "03"
 domain: learning
+kind: research
 status: frozen
 chip: warn
 title: "anima(1)"
@@ -76,6 +77,14 @@ measurements:
   - q: "suite"
     a: "209 passing"
     src: "anima-core + world"
+decisions:
+  - "Only the boundaries are fixed: sensory inputs, motor outputs, a physical world, a survival rule, plasticity laws. The network organizes its own internals."
+  - "Env-gated mechanisms (SL2_* / WL2_* switches): off means a byte-identical baseline."
+  - "Seeded RNG + a frozen identity line keep every run deterministic."
+limitations:
+  - "Wall 1 — internal-band saturation: the internal layer fires at 100% every tick, so reward-gated plasticity becomes a non-selective global wash."
+  - "Wall 2 — fitness-economy ceiling ~137.5–137.6; a homing escape to 179.4 was shown to be a scoring artefact and withdrawn."
+  - "Frozen at v0.1.0 — the walls are characterized, not broken."
 statusText: "FROZEN — research artifact v0.1.0; walls are the finding"
 ---
 

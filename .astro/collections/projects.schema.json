@@ -23,6 +23,15 @@
         "systems"
       ]
     },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "independent",
+        "research",
+        "experiment",
+        "production"
+      ]
+    },
     "status": {
       "type": "string",
       "enum": [
@@ -147,6 +156,18 @@
         ]
       }
     },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "statusText": {
       "type": "string"
     },
@@ -160,6 +181,7 @@
     "dir",
     "section",
     "domain",
+    "kind",
     "status",
     "title",
     "tagline",
