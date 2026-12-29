@@ -1,5 +1,5 @@
 /**
- * walker.sh WebMCP client — registers the 16 read-only tools from the
+ * diwakar.sh WebMCP client — registers the 16 read-only tools from the
  * frozen catalogue (src/lib/tools.ts) on any WebMCP-capable browser.
  *
  * Spec: https://webmachinelearning.github.io/webmcp/

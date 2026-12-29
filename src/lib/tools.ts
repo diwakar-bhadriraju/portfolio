@@ -1,5 +1,5 @@
 /**
- * walker.sh (now diwakar.sh) WebMCP tool catalogue — pure definitions, shared by:
+ * diwakar.sh WebMCP tool catalogue — pure definitions, shared by:
  *  - /webmcp (catalog page renders from this)
  *  - /webmcp-content.json (payload endpoint)
  *  - src/scripts/webmcp.ts (client registration)
@@ -40,7 +40,7 @@ export const TOOL_DEFS: ToolDef[] = [
   {
     name: "get_profile",
     category: "IDENTITY",
-    title: "walker.sh profile",
+    title: "diwakar.sh profile",
     description: "Identity of the site owner: name, handle, location, occupation, statement, and public links.",
     inputSchema: empty(),
     outputSchema: id({ name: str("legal name"), handle: str("public handle"), site: str("domain"), location: str("city"), occupation: str("role"), statement: str("positioning line"), links: str("object of public profile URLs") }),

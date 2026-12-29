@@ -102,4 +102,4 @@ implementation of that freeze; creative changes belong back in the design docume
 
 ## License
 
-Content and site design © 2026 Diwakar "walker" Bhadriraju. Code MIT — see LICENSE.
+Content and site design © 2026 Diwakar Bhadriraju. Code MIT — see LICENSE.

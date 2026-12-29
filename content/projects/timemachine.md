@@ -18,7 +18,7 @@ synopsis: |
   resolve to era-appropriate sources.
 stack: "Python · embeddings · vector search · web UI"
 license: "not stated"
-commitStats: "local repo · two committer identities (Diwakar + walker)"
+commitStats: "local repo · single committer identity"
 order: 14
 links:
   repo: ""

@@ -1,4 +1,4 @@
-# DESIGN FREEZE — walker.sh v1 (2026-12-29)
+# DESIGN FREEZE — diwakar.sh v1 (2026-12-29, branded walker.sh at freeze)
 
 Status: **FROZEN** — frontend implementation may begin. This gate records that every
 pre-implementation condition from the project brief is met.
@@ -67,8 +67,9 @@ kinda not available, can we shift to diwakar.sh").
 - `handle`/`site` → `diwakar`/`diwakar.sh`: masthead, pathbar brand, footer `diwakar.sh(1)`,
   hero-id `DIWAKAR(1)`, page titles, man NAME, favicon (`d.`), og mark, WebMCP titles,
   `SITE_URL` default → `https://diwakar.sh` (still env-configurable), sitemap/robots.
-- The **"walker" nickname is preserved** in the identity row (`name: Diwakar "walker"
-  Bhadriraju`) and the author line — the persona survives as an alias, the domain is the brand.
+- **Pseudonym scrubbed** (user, same session: the "walker" alias is a pseudo name and must not
+  appear): identity rows, author lines, commitStats notes, source comments, README — zero
+  occurrences outside this historical revision record.
 - OpenPencil renders show `WALKER(1)`; the change is a content/token-level find-replace, not
   a composition change — next OpenPencil round syncs the name.
 

@@ -1,5 +1,5 @@
 ---
-name: Diwakar "walker" Bhadriraju
+name: Diwakar Bhadriraju
 handle: diwakar
 legal: Diwakar Bhadriraju
 site: diwakar.sh
@@ -20,7 +20,7 @@ chips:
     kind: warn
   - text: agent-first workflow
     kind: neutral
-  - text: Diwakar "walker" Bhadriraju · Hyderabad
+  - text: Diwakar Bhadriraju · Hyderabad
     kind: neutral
 links:
   github: https://github.com/diwakar-bhadriraju
