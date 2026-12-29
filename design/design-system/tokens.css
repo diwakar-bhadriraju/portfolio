@@ -10,11 +10,12 @@
   --border:        #2A2722;
   --border-strong: #3A362E;
   --ink:           #E8E4DC;  /* warm paper */
-  --muted:         #8C877B;
+  --muted:         #9A9487;
   --faint:         #55524A;
   --accent:        #8C66FF;  /* R2 electric indigo-violet */
   --accent-dim:    #714FD1;
   --ok:            #7FB069;  /* MEASURED / verified */
+  --warn:          #E0A83C;  /* R2 semantic amber: frozen / paused */
   --fail:          #D4574F;  /* WALL / retracted / excluded */
   --link:          var(--ink);
 
@@ -64,4 +65,4 @@
 }
 .chip--ok    { color: var(--ok);   border-color: color-mix(in srgb, var(--ok) 45%, var(--border)); }
 .chip--fail  { color: var(--fail); border-color: color-mix(in srgb, var(--fail) 45%, var(--border)); }
-.chip--warn  { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.chip--warn  { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--border)); }

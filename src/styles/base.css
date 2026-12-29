@@ -130,8 +130,8 @@ a {
   border-color: color-mix(in srgb, var(--ok) 50%, var(--border));
 }
 .chip.warn {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 45%, var(--border));
 }
 .chip.fail {
   color: var(--fail);

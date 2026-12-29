@@ -12,6 +12,7 @@
   --accent: #8c66ff; /* R2: electric indigo-violet — the highest-frequency end of visible light (blackbody scale: red→amber→white→blue→violet). 5.2:1 on bg. */
   --accent-dim: #714fd1;
   --ok: #7fb069;
+  --warn: #e0a83c; /* R2: semantic amber kept for frozen/paused — the lower-energy end of the blackbody scale */
   --fail: #d4574f;
 
   /* type */

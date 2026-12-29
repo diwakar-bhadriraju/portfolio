@@ -20,6 +20,7 @@ no creative decisions left to the frontend.
 | `--accent` | `#8C66FF` | electric indigo-violet (R2): links on hover, `.sh`, section nos, keys — highest-frequency visible light, 
 | `--accent-dim` | `#714FD1` | dimmed accent: borders, secondary highlights |
 | `--ok` | `#7FB069` | MEASURED / active / verified chips |
+| `--warn` | `#E0A83C` (R2) | frozen / paused status — the lower-energy end of the scale |
 | `--fail` | `#D4574F` | WALL / falsified / seed chips |
 
 Rules: no gradients anywhere. Accent is amber; green/red are semantic status only, kept sparse.
