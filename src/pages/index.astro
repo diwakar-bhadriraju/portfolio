@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Chip from "../components/Chip.astro";
 import Sec from "../components/Sec.astro";
-import { getProfile, getProjects, getNow, STATUS_CHIP } from "../lib/content";
+import { getProfile, getProjects, getNow, STATUS_CHIP, DOMAINS } from "../lib/content";
 
 const profile = (await getProfile())!;
 const projects = await getProjects();
@@ -39,29 +39,43 @@ const description = profile.data.statement;
     </aside>
   </header>
 
+  <div class="spectrum" aria-hidden="true"></div>
+
   <!-- projects -->
   <Sec no="01" cat="PORTFOLIO" title="~/projects" href="/projects/" />
-  <div class="tree">
-    {projects.map((p) => (
-      <a class="tree-row" href={`/projects/${p.data.slug}/`}>
-        <div class="name">
-          <span class="path">~/</span>
-          {p.data.dir}/
+  {DOMAINS.map((d) => {
+    const group = projects.filter((p) => p.data.domain === d);
+    if (group.length === 0) return null;
+    return (
+      <>
+        <div class="group">
+          <span class="gl">{d}</span>
+          <span class="gline" aria-hidden="true"></span>
         </div>
-        <div class="desc">{p.data.purpose}</div>
-        <div class="ev">
-          <b>{p.data.evidence.split(" ")[0]}</b> {p.data.evidence.split(" ").slice(1).join(" ")}
+        <div class="tree">
+          {group.map((p) => (
+            <a class="tree-row" href={`/projects/${p.data.slug}/`}>
+              <div class="name">
+                <span class="path">~/</span>
+                {p.data.dir}/
+              </div>
+              <div class="desc">{p.data.purpose}</div>
+              <div class="ev">
+                <b>{p.data.evidence.split(" ")[0]}</b> {p.data.evidence.split(" ").slice(1).join(" ")}
+              </div>
+              <div class="sc">
+                <b>{p.data.scale.split(" ")[0]}</b> {p.data.scale.split(" ").slice(1).join(" ")}
+              </div>
+              <div class="st">
+                <Chip kind={STATUS_CHIP[p.data.status]}>{p.data.status}</Chip>
+              </div>
+              <div class="go" aria-hidden="true">→</div>
+            </a>
+          ))}
         </div>
-        <div class="sc">
-          <b>{p.data.scale.split(" ")[0]}</b> {p.data.scale.split(" ").slice(1).join(" ")}
-        </div>
-        <div class="st">
-          <Chip kind={STATUS_CHIP[p.data.status]}>{p.data.status}</Chip>
-        </div>
-        <div class="go" aria-hidden="true">→</div>
-      </a>
-    ))}
-  </div>
+      </>
+    );
+  })}
 
   <!-- field notes -->
   <div class="fieldnotes">
@@ -80,7 +94,7 @@ const description = profile.data.statement;
     <div class="items">
       {now.data.items.slice(0, 4).map((item) => (
         <span>
-          <b>{item.name}</b> — {item.what.split("—")[1]?.split(".")[0] ?? item.next.split("·")[0]}
+          <b>{item.name}</b> — {item.short ?? item.what.split("—")[1]?.split(".")[0] ?? item.next.split("·")[0]}
         </span>
       ))}
     </div>

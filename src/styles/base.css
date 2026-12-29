@@ -94,6 +94,16 @@ a {
 }
 .pathbar .p a.on {
   color: var(--ink);
+  position: relative;
+}
+.pathbar .p a.on::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
 }
 .pathbar .p a:hover {
   color: var(--accent);
@@ -136,6 +146,56 @@ a {
 .chip.fail {
   color: var(--fail);
   border-color: color-mix(in srgb, var(--fail) 50%, var(--border));
+}
+
+/* ── spectrum strip (R3) ─────────────────────── */
+.spectrum {
+  height: 3px;
+  background: linear-gradient(90deg, #4f7dff, #8c66ff 55%, #b053ff);
+  opacity: 0.85;
+}
+
+/* ── domain groups (R3) ──────────────────────── */
+.group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 30px 0 6px;
+}
+.group .gl {
+  font: 600 var(--fs-11)/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.group .gline {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── selection + scrollbar (R3) ──────────────── */
+::selection {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+  color: var(--ink);
+}
+html {
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 2px solid var(--bg);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-dim);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* ── section head ────────────────────────────── */

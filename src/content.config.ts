@@ -76,6 +76,7 @@ const now = defineCollection({
       z.object({
         name: z.string(),
         what: z.string(),
+        short: z.string().optional(),
         next: z.string(),
         status: z.enum(["active", "seed"]),
       })

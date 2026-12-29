@@ -92,7 +92,7 @@ export const PayloadSchema = z.object({
   now: z.object({
     updated: z.string(),
     items: z.array(
-      z.object({ name: z.string(), what: z.string(), next: z.string(), status: z.enum(["active", "seed"]) })
+      z.object({ name: z.string(), what: z.string(), short: z.string().optional(), next: z.string(), status: z.enum(["active", "seed"]) })
     ),
   }),
   experience: ExperiencePayload,

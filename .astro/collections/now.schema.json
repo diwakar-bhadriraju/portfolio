@@ -16,6 +16,9 @@
           "what": {
             "type": "string"
           },
+          "short": {
+            "type": "string"
+          },
           "next": {
             "type": "string"
           },
