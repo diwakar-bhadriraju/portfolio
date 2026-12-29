@@ -18,7 +18,7 @@ Things that could not be verified with local tools, or that need user input befo
 ## Content decisions made at checkpoint (user input 2026-12-28)
 
 - RuView: flagship. Identity: walker brand + full Diwakar identity on /about & contact.
-- **Excluded from public site**: TimeMachine, voice-assistant, Prospectra, Vektor (contradictory "keep all" tick also present; treating named exclusions as final — flip any back by editing `content/projects` catalog).
+- **REINCLUDED 2026-12-29 (user revision)**: TimeMachine, voice-assistant (as VoiceBot entry), Prospectra, Vektor — the earlier exclusion is superseded by the user's projects-first direction. TimeMachine keeps the corpus private/unlinked (z-lib risk noted).
 - ReChord / kicad-mcp / MOM6: not his authorship; used only as context (MOM6 inside ORBiS story; kicad-mcp possible tools mention).
 
 ## Assets missing for the site

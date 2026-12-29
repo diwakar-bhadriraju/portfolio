@@ -44,3 +44,21 @@ pre-implementation condition from the project brief is met.
 - Browser WebMCP support is nascent — feature-detect, never assume.
 - `RuView` numbers come from the public repo; auto-sync not in v1 (documented source links).
 - Domain (walker.sh vs diwakar.sh) remains configurable — single env var.
+
+---
+
+## Revision R1 — 2026-12-29 (user-directed, post-freeze)
+
+Supersedes the home composition only, on explicit user direction ("showcase my projects,
+not research papers"):
+
+- Home: the research strip (frozen home-v2 render) is replaced by a one-line **field notes**
+  strip under the project tree; `/research` leaves the pathbar (footer + field-notes links
+  keep the route reachable).
+- Catalog grows **8 → 14**: skynet + echo-mini move from research to projects; Vektor,
+  VoiceBot, Prospectra, TimeMachine re-included (superseding the checkpoint exclusion).
+  TimeMachine's corpus stays private and unlinked (z-lib risk).
+- All rendered elements are frozen components (tree rows, chips, nowbar, section markers) —
+  composition change only; the visual system is untouched. The frozen `home-v2-desktop.fig`
+  remains the visual baseline; if the composition is reworked again, do it in OpenPencil
+  first.

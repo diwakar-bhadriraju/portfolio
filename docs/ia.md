@@ -15,6 +15,15 @@
 Routes map 1:1 to content files under `content/`; the WebMCP registry reads the SAME files.
 No /notes route: research/ verified there is no writing inventory; /now carries currency instead.
 
+## Revision R1 (user-directed, 2026-12-29)
+
+- **Projects-first**: /research removed from the main nav; home research section demoted to a
+  one-line "field notes" strip (links to the papers/records). Footer carries the research link.
+- **Catalog 8 → 14**: skynet + echo-mini moved from research to projects; Vektor, VoiceBot,
+  Prospectra, TimeMachine re-included (previously excluded at checkpoint) per user direction.
+- TimeMachine corpus stays private + unlinked (copyright); all four re-inclusions carry honest
+  frozen/paused status and minimal, un-fabricated metrics.
+
 ## Page → content mapping
 
 | Route | Content | WebMCP tools served |

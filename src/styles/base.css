@@ -378,33 +378,39 @@ a {
   color: var(--faint);
 }
 
-/* ── research rows ───────────────────────────── */
-.res .res-row {
+/* ── field notes ─────────────────────────────── */
+.fieldnotes {
   display: flex;
   align-items: baseline;
   gap: var(--s3);
-  padding: 18px 0;
+  padding: 20px 0 12px;
   border-bottom: var(--rule);
-  font-size: var(--fs-14);
+  font-size: var(--fs-13);
 }
-.res .res-row .n {
+.fieldnotes .lbl {
   flex: none;
-  width: 240px;
+  width: 150px;
+  color: var(--accent);
   font-weight: 600;
-  transition: color var(--dur) var(--ease);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: var(--fs-12);
 }
-.res .res-row .d {
-  flex: none;
-  width: 520px;
-  color: var(--muted);
-}
-.res .res-row .s {
-  margin-left: auto;
+.fieldnotes .fn {
   display: flex;
-  gap: 8px;
+  gap: 20px;
   flex-wrap: wrap;
 }
-.res .res-row:hover .n {
+.fieldnotes .fn a {
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.fieldnotes .fn a:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+.fieldnotes .fn .fn-all {
   color: var(--accent);
 }
 

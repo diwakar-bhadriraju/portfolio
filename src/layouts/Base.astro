@@ -25,7 +25,6 @@ const profile = (await getProfile())!;
 
 const nav = [
   { slug: "projects", label: "projects" },
-  { slug: "research", label: "research" },
   { slug: "experience", label: "experience" },
   { slug: "about", label: "about" },
   { slug: "now", label: "now" },
@@ -77,6 +76,7 @@ const nav = [
           <span class="chip" style="padding:3px 7px;font-size:10px">webmcp · {TOOL_COUNT} tools registered</span>
         </div>
         <div class="r">
+          <a href="/research/">research</a>
           <a href={profile.data.links.github}>github</a>
           <a href={profile.data.links.linkedin}>linkedin</a>
           <a href={`mailto:${profile.data.email}`}>email</a>

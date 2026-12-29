@@ -2,11 +2,10 @@
 import Base from "../layouts/Base.astro";
 import Chip from "../components/Chip.astro";
 import Sec from "../components/Sec.astro";
-import { getProfile, getProjects, getResearch, getNow, STATUS_CHIP } from "../lib/content";
+import { getProfile, getProjects, getNow, STATUS_CHIP } from "../lib/content";
 
 const profile = (await getProfile())!;
 const projects = await getProjects();
-const research = await getResearch();
 const now = await getNow();
 
 const lead = profile.data.statement.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
@@ -64,20 +63,15 @@ const description = profile.data.statement;
     ))}
   </div>
 
-  <!-- research -->
-  <Sec no="02" cat="RESEARCH" title="Experiments & investigations" href="/research/" more="all experiments →" />
-  <div class="res">
-    {research.slice(0, 3).map((r, i) => (
-      <a class="res-row" href={`/research/#${r.data.slug}`}>
-        <div class="n">{r.data.name.split("—")[0].trim()}</div>
-        <div class="d">{r.data.lead.split(".")[0]}.</div>
-        <div class="s">
-          {r.data.tags.slice(0, 2).map((t) => (
-            <Chip kind={t.kind}>{t.label}</Chip>
-          ))}
-        </div>
-      </a>
-    ))}
+  <!-- field notes -->
+  <div class="fieldnotes">
+    <div class="lbl">field notes</div>
+    <div class="fn">
+      <a href="/research/#papers">anima white paper &amp; living records</a>
+      <a href="/research/#orbis">ORBiS living record</a>
+      <a href="/research/#mom6">MOM6 build context</a>
+      <a class="fn-all" href="/research/">/research →</a>
+    </div>
   </div>
 
   <!-- now -->
