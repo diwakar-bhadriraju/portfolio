@@ -73,6 +73,40 @@ kinda not available, can we shift to diwakar.sh").
 - OpenPencil renders show `WALKER(1)`; the change is a content/token-level find-replace, not
   a composition change — next OpenPencil round syncs the name.
 
+## Revision R3 — 2026-12-29 (user-directed polish batch, commit 9a940f4)
+
+**Interaction + composition polish**, five items the user approved ("do all the five"):
+
+- Spectral strip: 3px blue→indigo→violet blackbody gradient under the hero (the
+  "more energy, more violet" motif, static, aria-hidden).
+- Home project tree grouped by domain (SENSING / SIMULATION / LEARNING / SYSTEMS),
+  hairline group headers — 14 rows stay, present as content statement.
+- `::selection` indigo wash + thin themed scrollbar.
+- Nowbar `short` field (schema + payload) — no more prose-splitting truncation.
+- Pathbar active-section marker (2px accent underline via `a.on::after`).
+
+---
+
+## Revision R5 — 2026-12-29 (user-directed, post-freeze)
+
+**Light mode + privacy scrubs + mobile nav fix.**
+
+- **Light theme** (user: "light mode too! not too bright or entirely white"): warm
+  paper `#F2EFE8`, darkened ink, indigo accent `#6A4FD0` (4.97:1 light contrast),
+  spectra stops per theme; system-preference default + persisted `LIGHT`/`DARK`
+  toggle (localStorage `theme`); `color-scheme` + `theme-color` follow the theme.
+- **Hero personal location removed** (user: "remove my location as hyderabad … not
+  the job or education ones" — later clarified jobs keep their cities): profile
+  `location` dropped from schema/payload + hero; Sdaemon (Pune), Sphere Global
+  (Hyderabad) and Aviators (VIT Chennai) locations retained.
+- **Wide-window measure** (R5.1): `--maxw` 1160 → 1280/1420 at ≥1360/1680 viewports
+  (user: "compressed to middle" on a ~1580 CSS px window).
+- **Light hairline contrast** (R5.2): `--border`/`--border-strong` darkened for
+  light mode so row separators read; mobile pathbar nav now wraps instead of
+  overflowing (`overflow-x: auto` → wrap at ≤767px).
+- Dead `.res*` mobile rules pruned (R1 removed the research strip).
+- OpenPencil `.fig` sources retain the dark amber baseline; R5 is token/content-level.
+
 ---
 
 ## Risks carried into implementation

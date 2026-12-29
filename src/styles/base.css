@@ -1215,10 +1215,6 @@ html {
   .ni .ns {
     text-align: left;
   }
-  .res .res-row .d {
-    width: auto;
-    flex: 1;
-  }
 }
 
 @media (max-width: 767px) {
@@ -1227,6 +1223,14 @@ html {
     padding-block: 12px;
     gap: 8px;
     flex-wrap: wrap;
+  }
+  .pathbar .p {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 6px;
+  }
+  .pathbar .metaside {
+    margin-left: auto;
   }
   .pathbar .meta {
     display: none;
@@ -1311,16 +1315,6 @@ html {
   }
   .archrow .layer {
     width: auto;
-  }
-  .res .res-row {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .res .res-row .n {
-    width: 100%;
-  }
-  .res .res-row .s {
-    margin-left: 0;
   }
   .nowbar {
     align-items: flex-start;
