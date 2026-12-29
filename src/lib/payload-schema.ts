@@ -25,7 +25,6 @@ const ProfilePayload = z.object({
   handle: z.string(),
   legal: z.string(),
   site: z.string(),
-  location: z.string().optional(),
   occupation: z.string(),
   statement: z.string(),
   email: z.string(),

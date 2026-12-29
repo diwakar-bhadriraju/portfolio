@@ -41,9 +41,9 @@ export const TOOL_DEFS: ToolDef[] = [
     name: "get_profile",
     category: "IDENTITY",
     title: "diwakar.sh profile",
-    description: "Identity of the site owner: name, handle, location, occupation, statement, and public links.",
+    description: "Identity of the site owner: name, handle, occupation, statement, and public links.",
     inputSchema: empty(),
-    outputSchema: id({ name: str("legal name"), handle: str("public handle"), site: str("domain"), location: str("city"), occupation: str("role"), statement: str("positioning line"), links: str("object of public profile URLs") }),
+    outputSchema: id({ name: str("legal name"), handle: str("public handle"), site: str("domain"), occupation: str("role"), statement: str("positioning line"), links: str("object of public profile URLs") }),
     annotations: { effectHint: "none", outputTrustHint: "trusted", audienceHint: "user" },
   },
   {
