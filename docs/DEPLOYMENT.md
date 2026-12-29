@@ -65,11 +65,11 @@ server {
 
 ## Post-deploy checks
 
-1. `curl -I https://<domain>/` → 200; `/webmcp-content.json` → JSON with 13 tools.
+1. `curl -I https://<domain>/` → 200; `/webmcp-content.json` → JSON with 16 tools (13 projects).
 2. Sitemap: `https://<domain>/sitemap-index.xml`.
 3. OG image renders (`/og.png`).
 4. WebMCP: open in a WebMCP-capable browser (Chromium with the agent tooling enabled) —
-   `window.toolManager` truthy and 13 tools listed. Browsers without it are unaffected.
+   `window.toolManager` truthy and 16 tools listed. Browsers without it are unaffected.
 
 ## Not deployed yet
 
