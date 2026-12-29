@@ -84,7 +84,7 @@ const description = profile.data.statement;
   <div class="nowbar">
     <div class="lbl">now</div>
     <div class="items">
-      {now.data.items.slice(0, 3).map((item) => (
+      {now.data.items.slice(0, 4).map((item) => (
         <span>
           <b>{item.name}</b> — {item.what.split("—")[1]?.split(".")[0] ?? item.next.split("·")[0]}
         </span>

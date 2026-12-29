@@ -11,7 +11,7 @@ Things that could not be verified with local tools, or that need user input befo
 
 ## Verification still open
 
-- [ ] **LinkedIn** — public scrape blocked (HTTP 999). Resume used as source; site copy kept to resume-level claims. Read-only browser check possible if user opens LinkedIn in Chrome (QA phase).
+- [x] **LinkedIn** — profile scrape blocked (HTTP 999), but user supplied LinkedIn screenshots 2026-12-29: current role **SDE 1, Sdaemon Infotech Pvt. Ltd (Pune, on-site, Oct 2026–Present)** with six documented contribution areas (solution engineering; AI & agentic systems; systems integration incl. MCP; platform engineering Shopify/WooCommerce; DevOps/deployment; end-to-end ownership). Site experience + now content updated from them. Non-public details (manager names, comp) not requested.
 - [ ] **Certifications** (Azure Admin Associate, AWS CCP) and **awards** (CDAC best paper, GKN 2nd place) — resume-stated only. Site will present them as resume facts, not independently audited facts.
 - [ ] **Sphere Global** details — enterprise work, no public evidence; site copy limited to resume wording, no invented metrics.
 
