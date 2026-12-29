@@ -27,7 +27,7 @@ description: |
   Prospectra is the least glamorous project in the catalog and exactly that honest: a
   personal tool, built for a single user, for a single task — research during the job hunt.
 
-  It is included for one reason: the engineering reflex is the same as in ORBiS or RuView —
+  It is included for one reason: the engineering reflex is the same as in ORBiS or ANIMA —
   when the manual workflow becomes the bottleneck, the answer is a tool. The difference is
   only the blast radius.
 marginalia:

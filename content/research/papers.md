@@ -16,8 +16,6 @@ findings:
     v: 255 commits, 31 retractions filed — the failure ledger is part of the model's provenance.
   - k: journal draft
     v: "Emergent organization and the architectural limits of persistent learning (LaTeX, tectonic)."
-  - k: benchmark honesty
-    v: "RuView PROOF.md: every claim graded MEASURED vs CLAIMED — SOTA tables only where numbers exist."
 ---
 
 # Papers

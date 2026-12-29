@@ -31,7 +31,7 @@ Requires Node ≥ 22 / bun (astro 7). No API keys, no runtime services.
 ```
 content/            ← the single source of truth (profile · projects · research · now · experience)
   profile/profile.md
-  projects/{ruview,orbis,anima,tgp,gate-isekai,aeroforge,cratey,kiss-os}.md
+  projects/{orbis,anima,tgp,gate-isekai,aeroforge,cratey,kiss-os}.md
   research/{skynet,echo-mini,papers,mom6}.md
   now/now.md   experience/experience.md
 design/             ← OpenPencil design source (native .fig) + exports + review history
@@ -98,7 +98,8 @@ implementation of that freeze; creative changes belong back in the design docume
   kiss-os is `seed`.
 - ReChord / kicad-mcp / MOM6 are not presented as authored work (see
   `research/project-inventory.md`); MOM6 carries an explicit clone+build label.
-- RuView is presented under the ruvnet handle per the owner's checkpoint.
+- RuView was removed from the catalog on 2026-12-29 at the owner's direction (a fork of
+  ruvnet/RuView, not authored work).
 
 ## License
 

@@ -11,11 +11,6 @@ items:
     short: "M8 — GPU driver validated, 12.4× speedup"
     next: "100-yr PI control · El Niño twin · T63 feasibility"
     status: active
-  - name: ruview
-    what: "v3 shipping — Home Assistant & Matter bridges, 21 entities/node, mmWave fusion (60 GHz + 24 GHz) for vitals. Catalog claims are self-graded measured/claimed."
-    short: "v3 — HA/Matter bridges, mmWave fusion"
-    next: "v3.x polish · more benchmark-grade measurements"
-    status: active
   - name: kiss-os
     what: "Filesystem stage — 512-byte boot sector done (QEMU-verified), minimal FS skeleton in progress. The slow, honest way."
     short: "boot sector done, FS skeleton in progress"

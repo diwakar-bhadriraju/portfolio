@@ -32,7 +32,7 @@ const id = (fields: Record<string, unknown>, required: string[] = []) => ({
   additionalProperties: false,
 });
 
-const projectSlug = { slug: { type: "string", description: "project slug, e.g. ruview" } };
+const projectSlug = { slug: { type: "string", description: "project slug, e.g. anima" } };
 const str = (description: string) => ({ type: "string", description } as const);
 
 export const TOOL_DEFS: ToolDef[] = [

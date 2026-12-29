@@ -23,9 +23,7 @@ chips:
     kind: neutral
 links:
   github: https://github.com/diwakar-bhadriraju
-  github_ruview: https://github.com/ruvnet/RuView
   linkedin: https://linkedin.com/in/diwakar-bhadriraju
-  huggingface: https://huggingface.co/ruvnet
 about:
   - |
     I build systems from the layer beneath the abstraction: boot sectors, spiking networks,
@@ -66,9 +64,6 @@ contact:
   - channel: github · main
     handle: https://github.com/diwakar-bhadriraju
     desc: anima · cratey · Vektor · the KISS OS seeds — and the forks I study.
-  - channel: github · ruview
-    handle: https://github.com/ruvnet/RuView
-    desc: The WiFi sensing platform lives under the ruvnet handle.
   - channel: linkedin
     handle: https://linkedin.com/in/diwakar-bhadriraju
     desc: Employment history and professional network.

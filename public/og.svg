@@ -7,6 +7,6 @@
   <text x="100" y="430" font-family="'IBM Plex Mono', monospace" font-size="26" fill="#9a9487">built from the physics up. Measured, not claimed.</text>
   <rect x="96" y="478" width="14" height="14" fill="#7fb069"/>
   <text x="122" y="490" font-family="'IBM Plex Mono', monospace" font-size="20" fill="#8c877b">3,128 tests · 322 ADRs · 2 walls measured, published</text>
-  <text x="96" y="534" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#55524a">github.com/diwakar-bhadriraju · github.com/ruvnet/RuView</text>
+  <text x="96" y="534" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#55524a">github.com/diwakar-bhadriraju</text>
   <text x="992" y="534" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#55524a">webmcp · 16 tools</text>
 </svg>

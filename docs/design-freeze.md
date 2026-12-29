@@ -112,8 +112,22 @@ kinda not available, can we shift to diwakar.sh").
 ## Risks carried into implementation
 
 - Browser WebMCP support is nascent — feature-detect, never assume.
-- `RuView` numbers come from the public repo; auto-sync not in v1 (documented source links).
 - Domain (diwakar.sh) remains configurable — single env var (`SITE_URL`).
+
+---
+
+## Revision R6 — 2026-12-29 (user-directed, post-freeze)
+
+**RuView removed from the catalog** (user: "remove ruview from my portfolio, it was a fork
+of other project"). The earlier checkpoint had treated it as owned (ruvnet identity); the
+owner's explicit direction supersedes that.
+
+- Deleted `content/projects/ruview.md`; removed its row from `/now`, the papers listing,
+  profile links (`github_ruview`, huggingface), and contact channels; prospectra cross-ref,
+  tool example, README, DEPLOYMENT updated. Home tree and WebMCP payload now carry 13
+  projects. Research docs retain the historical record.
+- Repo: the site history is force-pushed to the old `portfolio` repo per the owner's
+  direction (old "dumb" portfolio hard-reset; backup mirror preserved locally).
 
 ---
 
