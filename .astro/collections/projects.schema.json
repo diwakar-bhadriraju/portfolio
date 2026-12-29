@@ -80,6 +80,9 @@
         },
         "docs": {
           "type": "string"
+        },
+        "results": {
+          "type": "string"
         }
       }
     },

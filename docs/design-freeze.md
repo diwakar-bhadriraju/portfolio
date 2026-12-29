@@ -113,7 +113,7 @@ kinda not available, can we shift to diwakar.sh").
 
 - Browser WebMCP support is nascent — feature-detect, never assume.
 - `RuView` numbers come from the public repo; auto-sync not in v1 (documented source links).
-- Domain (walker.sh vs diwakar.sh) remains configurable — single env var.
+- Domain (diwakar.sh) remains configurable — single env var (`SITE_URL`).
 
 ---
 

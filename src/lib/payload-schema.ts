@@ -48,7 +48,7 @@ const ProjectPayload = z.object({
   stack: z.string(),
   license: z.string(),
   commitStats: z.string(),
-  links: z.object({ repo: z.string().optional(), docs: z.string().optional() }),
+  links: z.object({ repo: z.string().optional(), docs: z.string().optional(), results: z.string().optional() }),
   description: z.string(),
   marginalia: z.array(z.object({ ref: z.string(), text: z.string() })),
   architecture: z.array(z.object({ layer: z.string(), text: z.string() })),

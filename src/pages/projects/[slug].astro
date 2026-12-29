@@ -47,7 +47,21 @@ const description = p.synopsis.replace(/\s+/g, " ").slice(0, 160);
       <div class="man-row" style="display:flex;padding:11px 0;font-size:13.5px">
         <div class="key" style="flex:none;width:130px;color:var(--accent);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;font-size:11.5px;padding-top:2px">LICENSE</div>
         <div>
-          {p.license} · <span class="dim">{p.links.repo ? p.links.repo.replace("https://", "") : "no public repo"}</span>
+          {p.license} · {p.links.repo ? (
+            <a href={p.links.repo} class="dim" style="text-decoration:underline;text-underline-offset:3px">{p.links.repo.replace("https://", "")}</a>
+          ) : (
+            <span class="dim">no public repo</span>
+          )}
+          {p.links.docs && (
+            <>
+              {" "}· <a href={p.links.docs} class="dim" style="text-decoration:underline;text-underline-offset:3px">docs</a>
+            </>
+          )}
+          {p.links.results && (
+            <>
+              {" "}· <a href={p.links.results} class="dim" style="text-decoration:underline;text-underline-offset:3px">results</a>
+            </>
+          )}
         </div>
       </div>
     </div>
