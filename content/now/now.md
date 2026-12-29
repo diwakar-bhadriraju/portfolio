@@ -21,7 +21,7 @@ items:
     short: "boot sector done, FS skeleton in progress"
     next: "disk I/O · memory map"
     status: seed
-  - name: walker.sh
+  - name: diwakar.sh
     what: "This site — v1 with a WebMCP tool surface: browser agents can read the same content you can."
     short: "this site — content + WebMCP hardening"
     next: "content updates, WebMCP hardening"

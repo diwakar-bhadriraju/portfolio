@@ -1,4 +1,4 @@
-# Deployment — walker.sh
+# Deployment — diwakar.sh
 
 The build output is fully static (`dist/` after `bun run build`) — no server runtime,
 no database, no API keys. Any static host works.
@@ -7,11 +7,11 @@ no database, no API keys. Any static host works.
 
 ```sh
 bun install
-SITE_URL=https://walker.sh bun run build
+SITE_URL=https://diwakar.sh bun run build
 ```
 
 `SITE_URL` drives the canonical/OG URLs and the sitemap index. The default is
-`https://walker.sh` — set it to your real domain before publishing. (The repo folder is
+`https://diwakar.sh` — set it to your real domain before publishing. (The repo folder is
 `diwakar.sh`; the brand/domain is configurable precisely because the final domain had not
 been purchased at build time.)
 
@@ -29,8 +29,8 @@ been purchased at build time.)
 ```nginx
 server {
   listen 443 ssl http2;
-  server_name walker.sh;
-  root /var/www/walker.sh/dist;
+  server_name diwakar.sh;
+  root /var/www/diwakar.sh/dist;
   index index.html;
 
   location / {

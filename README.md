@@ -1,7 +1,7 @@
-# walker.sh
+# diwakar.sh
 
 Personal engineering website — a man-page-grammar portfolio with WebMCP as a first-class
-capability. Working domain **walker.sh** (configurable via `SITE_URL`; the repo lives in
+capability. Working domain **diwakar.sh** (configurable via `SITE_URL`; the repo lives in
 `diwakar.sh`).
 
 > Independent systems engineer. I build sensing, simulation and learning systems from the
@@ -21,7 +21,7 @@ bun install
 bun run dev        # http://localhost:4321
 bun run build      # → dist/
 bun run preview    # serve the build
-SITE_URL=https://walker.sh bun run build   # override the canonical domain
+SITE_URL=https://diwakar.sh bun run build   # override the canonical domain
 ```
 
 Requires Node ≥ 22 / bun (astro 7). No API keys, no runtime services.
@@ -73,7 +73,7 @@ Set `SITE_URL` at build time for canonical/OG URLs. See `docs/DEPLOYMENT.md`.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `SITE_URL` | `https://walker.sh` | canonical domain for sitemap/SEO/OG |
+| `SITE_URL` | `https://diwakar.sh` | canonical domain for sitemap/SEO/OG |
 
 Nothing else is read from the environment — no secrets in this repo.
 

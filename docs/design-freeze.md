@@ -58,6 +58,22 @@ the highest-frequency visible light).
 
 ---
 
+
+## Revision R4 — 2026-12-29 (user-directed, post-freeze)
+
+**Brand domain shift: walker.sh → diwakar.sh** (walker.sh not registered — user: "walker.sh is
+kinda not available, can we shift to diwakar.sh").
+
+- `handle`/`site` → `diwakar`/`diwakar.sh`: masthead, pathbar brand, footer `diwakar.sh(1)`,
+  hero-id `DIWAKAR(1)`, page titles, man NAME, favicon (`d.`), og mark, WebMCP titles,
+  `SITE_URL` default → `https://diwakar.sh` (still env-configurable), sitemap/robots.
+- The **"walker" nickname is preserved** in the identity row (`name: Diwakar "walker"
+  Bhadriraju`) and the author line — the persona survives as an alias, the domain is the brand.
+- OpenPencil renders show `WALKER(1)`; the change is a content/token-level find-replace, not
+  a composition change — next OpenPencil round syncs the name.
+
+---
+
 ## Risks carried into implementation
 
 - Browser WebMCP support is nascent — feature-detect, never assume.

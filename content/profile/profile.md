@@ -1,15 +1,15 @@
 ---
 name: Diwakar "walker" Bhadriraju
-handle: walker
+handle: diwakar
 legal: Diwakar Bhadriraju
-site: walker.sh
+site: diwakar.sh
 location: Hyderabad, India
 email: diwakar_bhadriraju@outlook.com
 occupation: Independent systems engineer
 statement: "Independent systems engineer. I build sensing, simulation and learning systems from the physics up — and I publish the measurements, including the failures."
-headline: WALKER(1) · USER COMMANDS
+headline: DIWAKAR(1) · USER COMMANDS
 man:
-  NAME: "walker.sh — home of an independent systems engineer"
+  NAME: "diwakar.sh — home of an independent systems engineer"
   SYNOPSIS: "build from the physics up · measure · publish — including the walls"
   FIELDS: "AI/ML · systems · embedded · simulation · security"
   "SEE ALSO": "github.com/diwakar-bhadriraju · linkedin.com/in/diwakar-bhadriraju"

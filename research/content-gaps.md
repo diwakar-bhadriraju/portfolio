@@ -23,7 +23,7 @@ Things that could not be verified with local tools, or that need user input befo
 
 ## Assets missing for the site
 
-- [ ] Domain decision: walker.sh (working brand) vs diwakar.sh (current folder). Configurable via single env; ask user before publish.
+- [x] Domain decision 2026-12-29: **diwakar.sh** (walker.sh unregistered). SITE_URL default updated; env-configurable at deploy.
 - [ ] Project screenshots: RuView has rich assets/ (animations, SVGs) — harvest genuine ones; anima has architecture SVG + viz; AeroForge has results/ diagnostic PNGs + live sim; GATE-Isekai frontend can be screenshotted; TGP has excalidraw diagram; cratey needs a screenshot (GTK app — can screenshot locally).
 - [ ] Profile photo: optional; editorial direction can skip it (Unix sites often do) — user decision.
 

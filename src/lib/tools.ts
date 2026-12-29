@@ -1,5 +1,5 @@
 /**
- * walker.sh WebMCP tool catalogue — pure definitions, shared by:
+ * walker.sh (now diwakar.sh) WebMCP tool catalogue — pure definitions, shared by:
  *  - /webmcp (catalog page renders from this)
  *  - /webmcp-content.json (payload endpoint)
  *  - src/scripts/webmcp.ts (client registration)

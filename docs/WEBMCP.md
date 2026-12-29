@@ -1,4 +1,4 @@
-# WebMCP — walker.sh implementation notes
+# WebMCP — diwakar.sh implementation notes
 
 Status: **implemented and functionally verified** (2026-12-29).
 

@@ -1,4 +1,4 @@
-# walker.sh — Design System (frozen 2026-12-29)
+# diwakar.sh — Design System (frozen 2026-12-29)
 
 Direction: **man(1) grammar, instrumented with real numbers** — Unix editorial brutalism.
 Source of truth: `design/source/*.fig` (native OpenPencil) + `design/authoring/*.html` (the
@@ -62,7 +62,7 @@ Mobile is a designed artifact, not a shrink: row = stacked block with inline met
 
 ## 5. Components
 
-- **pathbar** — `~ / walker.sh / <path>`; current section in ink, parent in mono muted; amber for walker.sh root; right slot: build meta.
+- **pathbar** — `~ / diwakar.sh / <path>`; current section in ink, parent in mono muted; amber for diwakar.sh root; right slot: build meta.
 - **chip** — states: neutral, `.ok` (measured/active), `.warn` (frozen/in-progress), `.fail` (wall/seed).
 - **sec** — number + title + hairline + optional "→" link.
 - **tree rows** (projects) — NAME | PURPOSE | EVIDENCE (right-aligned number) | SCALE (right-aligned, amber numeral) | STATUS chip | →; hover: surface bg + amber arrow.

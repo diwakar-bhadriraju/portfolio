@@ -1,4 +1,4 @@
-# Information architecture — walker.sh v1
+# Information architecture — diwakar.sh v1
 
 ```
 /                     home — identity header + instrumented project index + research strip + now
