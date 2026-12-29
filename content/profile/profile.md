@@ -67,9 +67,6 @@ contact:
   - channel: linkedin
     handle: https://linkedin.com/in/diwakar-bhadriraju
     desc: Employment history and professional network.
-  - channel: models
-    handle: https://huggingface.co/ruvnet
-    desc: wifi-densepose-pretrained · WiFlow pose · AETHER arena.
 ---
 
 # profile
