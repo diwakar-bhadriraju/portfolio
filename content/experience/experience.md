@@ -2,7 +2,7 @@
 roles:
   - title: SDE 1
     org: Sdaemon Infotech Pvt. Ltd
-    location: Pune City, Maharashtra — on-site
+    location: Pune City, Maharashtra (on-site)
     dates: Oct 2026 — Present
     scope: software engineering · forward-deployed development · AI systems · platform integrations
     bullets:

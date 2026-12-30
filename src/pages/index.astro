@@ -90,20 +90,19 @@ const description = profile.data.statement;
   <Sec no="02" cat="EXPERIENCE" title="~/experience" href={base + "/experience/"} />
   <div class="tree">
     {experience.data.roles.map((r) => (
-      <a class="tree-row exp" href={base + "/experience/"}>
+      <a class="tree-row" href={base + "/experience/"}>
         <div class="name">
           <span class="path">~/</span>
-          {r.org.split(" ")[0].toLowerCase()}/
+          {r.org.replace(/^(the|team)\s+/i, "").split(" ")[0].toLowerCase()}/
         </div>
         <div class="desc">
-          <b>{r.title}</b> — {r.org}
-          {r.location ? ` · ${r.location}` : ""}
+          <b>{r.title}</b> — {r.location}
         </div>
         <div class="ev">
           <b>{r.dates.split("—")[0].trim()}</b>→{r.dates.split("—")[1]?.trim() ?? "now"}
         </div>
         <div class="sc">
-          <b>{r.scope.split(" ")[0]}</b> {r.scope.split(" ").slice(1).join(" ")}
+          <b>{r.scope.split(" · ")[0].split(" ")[0]}</b> {r.scope.split(" · ")[0].split(" ").slice(1).join(" ")}
         </div>
         <div class="go" aria-hidden="true">→</div>
       </a>
