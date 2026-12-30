@@ -340,6 +340,12 @@ html {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+/* experience rows on the home page: let full org + location wrap instead of truncating */
+.tree-row.exp .desc {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.45;
+}
 .tree-row .ev,
 .tree-row .sc {
   flex: none;
