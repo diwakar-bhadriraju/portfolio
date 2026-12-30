@@ -29,7 +29,8 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://diwakar-bhadriraju.github.io/portfolio/' }}
           # GitHub Pages serves this repo under /portfolio/; Astro prefixing is
           # base-path-aware (see src/lib/base.ts). Override with a repository
-          # variable named BASE_PATH (e.g. "" for a domain root deploy).
+          # variable BASE_PATH=/ for a domain-root deployment ("" would be
+          # falsy here and silently fall back to the subpath).
           BASE_PATH: ${{ vars.BASE_PATH || '/portfolio/' }}
       - uses: actions/upload-pages-artifact@v4
         with:
